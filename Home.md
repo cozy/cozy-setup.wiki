@@ -8,6 +8,10 @@
 
 [[Getting Started]]
 
+[[Tutorial : The Bookmark Application]]
+
+### Architecture
+
 [[Cozy Architecture]]
 
 [[Common Application Architecture]]
