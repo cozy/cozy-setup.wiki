@@ -1,10 +1,10 @@
 ## Hack
 
-### 0. Get tools
+### 0. Get tools and start servers
 
 Read the setup a development environment part before starting development. In a few words, developing a Cozy application requires CouchDB, Cozy Data System, Git, NodeJS, Coffeescript, Stylus and Brunch.
 
-### 0.5. Start CouchDB and Data System
+Then start servers:
  
     supervisorctl start couchdb
     cd /cozydatasystem/folder
