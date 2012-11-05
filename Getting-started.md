@@ -38,7 +38,7 @@ Start your application server:
 
 ### 3. Hack it !
 
-That's all. Now you're ready to modify the code and make some new great web application !
+That's all. Now you're ready to modify the code and make some new great web applications !
 
 ## Deploy
 
