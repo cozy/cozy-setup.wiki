@@ -32,7 +32,7 @@ All application are spawned by Haibu. They don't require to deal with authentica
 
 ## Data
 
-### Files and Data : CouchDB
+### Files and Data : [[CouchDB|http://couchdb.apache.org/]]
 
 All data are stored as JSON documents inside a CouchDB instance. CouchDB handles file attachment too.
 
@@ -42,7 +42,7 @@ We built our own data indexer on top of whoosh, a Python library to manage index
 
 ## Tools 
 
-### Redis
+### [[Redis|http://redis.io/]]
 
 Redis is a key-value store that is useful to handle caching and communication between applications. It also stores the current user session.
 
