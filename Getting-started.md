@@ -22,8 +22,8 @@ Rename folder :
 
 And remove git configuration :
 
-   cd my-app
-   rm -rf .git
+    cd my-app
+    rm -rf .git
 
 ### 2. Prepare modification
 
