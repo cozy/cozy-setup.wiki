@@ -1,5 +1,7 @@
 All applications you deploy in your Cozy Cloud are web applications, so keep in mind you can build it your own way. You will find here the way we make our app at Cozy Cloud.
 
+For now, all apps for Cozy Cloud must be written on top of NodeJS.
+
 ### Single page application
 
 We only make single page-application. That means that the application page is never reloaded, all data required to be displayed are grabbed through AJAX requests. UI is updated with simple javascript commands. To deal with the DOM we use mainly [JQuery](http://jquery.com/).
@@ -31,10 +33,16 @@ Backend is built on a classical MVC Framework. Views are simple HTML templates (
 
 #### ODM
 
-Railway uses JugglingDB as ODM.
+RailwayJS uses JugglingDB as ODM. See project page for details. Juggling is a generic ODM so a specific adapter is required to work with Cozy Cloud Data System.
 
 #### Adapter
 
-We wrote our own little library to manage easily 
+The Cozy Cloud adapter is pretty simple to use. See [[Project Readme|https://github.com/mycozycloud/jugglingdb-cozy-adapter/blob/master/README.md]] for details.
+
+#### Database requests
+
+
 
 ### Initializers
+
+RailwayJS supports the concept of initializers. Initializers are small piece of code that should be run before the server starts. For exemple it is useful to register requests to data-system.
