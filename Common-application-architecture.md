@@ -33,11 +33,11 @@ Backend is built on a classical MVC Framework. Views are simple HTML templates (
 
 #### ODM
 
-RailwayJS uses JugglingDB as ODM. See project page for details. Juggling is a generic ODM so a specific adapter is required to work with Cozy Cloud Data System.
+RailwayJS uses [[JugglingDB|https://github.com/1602/jugglingdb]] as ODM. See project page for details. Juggling is a generic ODM so a specific adapter is required to work with Cozy Cloud Data System.
 
 #### Adapter
 
-The Cozy Cloud adapter is pretty simple to use. See [[Project README|https://github.com/mycozycloud/jugglingdb-cozy-adapter/blob/master/README.md]] for details.
+The Cozy Cloud [[JugglingDB|https://github.com/1602/jugglingdb]] adapter is pretty simple to use. See [[Project README|https://github.com/mycozycloud/jugglingdb-cozy-adapter/blob/master/README.md]] for details.
 
 #### Database requests
 
