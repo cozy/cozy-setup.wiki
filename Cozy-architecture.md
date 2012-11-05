@@ -12,7 +12,7 @@
 
 ### Proxy 
 
-It's the gate to access to the Cozy Platform, it handles authentication and redirect right incoming route to the right application. It can be reset dynamically via an HTTP request. When reset, it takes application data from home app and rebuild all its routes from them.
+It's the gate to access to the Cozy Platform, it handles authentication and redirects incoming requests to the right application. It can be reset dynamically via an HTTP request. When reset, it takes application data from home app and rebuild all its routes from them.
 
 Example: 
 
