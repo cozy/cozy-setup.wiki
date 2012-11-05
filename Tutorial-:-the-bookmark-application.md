@@ -10,7 +10,7 @@
 
 ### Backend
 
-# Delete a bookmark
+## Delete a bookmark
 
 ### Frontend
 
