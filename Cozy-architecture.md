@@ -16,9 +16,11 @@ It's the gate to access to the Cozy Platform, it handles authentication and redi
 
 Example: 
 
-http://mycozy.cozycloud.cc/apps/notes/ is redirected to http://localhost:9202/.
+    http://proxyurl/apps/notes/ is redirected to http://localhost:9202/.
 
 ### Home
+
+
 
 ### Data System
 
