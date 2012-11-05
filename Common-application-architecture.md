@@ -25,7 +25,7 @@ We use [Coffeescript](http://coffeescript.org/) to write ou Javascript code and 
 
 ## Backend
 
-### MVC (RailwayJS)
+### MVC ([[RailwayJS|http://railwayjs.com/]])
 
 Backend is built on a classical MVC Framework. Views are simple HTML templates (we don't use it because we are in a single page app), controllers handles incoming requests and Model manage relation with database and data processing.
 
