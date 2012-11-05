@@ -8,7 +8,14 @@ We only make single page-application. That means that the application page is ne
 
 ### MVCC (BackboneJS)
 
+
 ### Styles (Boostrap Twitter)
+
+To style our application we use the Twitter Bootstrap framework. It gives tons of helpers to build quickly a decent UI.
+
+### How we write it
+
+We use Coffeescript to write ou Javascript code and Stylus to write our CSS code. Both require a compilation time. To make it not painful we use the Brunch Framework wich assemble build our code to JS and CSS and assemble it to one single file (one for each).
 
 ## Backend
 
