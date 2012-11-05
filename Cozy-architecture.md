@@ -12,7 +12,7 @@
 
 ### Proxy 
 
-It's the gate to access to the Cozy Platform, it handles authentication and redirects incoming requests to the right application. It can be reset dynamically via an HTTP request. When reset, it takes application data from home app and rebuild all its routes from them.
+It's the gate for user requests to access to the Cozy Platform, it handles authentication and redirects incoming requests to the right application. It can be reset dynamically via an HTTP request. When reset, it takes application data from home app and rebuild all its routes from them.
 
 Example: 
 
@@ -20,7 +20,7 @@ Example:
 
 ### Home
 
-It is the app used to manage other applications (install/uninstall). There is a REST API and a User interface for that. Users connect to this app to manage their Cozy Cloud.
+It is the app used to manage other applications (install/uninstall/update). There is a REST API and a User interface for that. Users connect to this app to manage their Cozy Cloud.
 
 ### [[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]]
 
