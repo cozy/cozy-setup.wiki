@@ -20,7 +20,7 @@ Example:
 
 ### Home
 
-
+It is the app used to manage other applications (install/uninstall). There is a REST API and a User interface for that. Users connect to this app to manage their Cozy Cloud.
 
 ### Data System
 
