@@ -44,6 +44,7 @@ That's all. Now you're ready to modify the code and make some new great web appl
 
 Make your app available through a public git repository and use the Cozy Home Application Manager to deploy your app and see the result.
 
+If you want to test your app in a real production environment, we suggest you to build a vm with Vagrant and install the full Cozy stack on it. Then use the appmanager.coffee script to install/uninstall/update apps from the command line.
 
 ## Tests
 
