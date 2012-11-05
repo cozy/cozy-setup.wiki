@@ -8,6 +8,8 @@ We only make single page-application. That means that the application page is ne
 
 ### MVCC (BackboneJS)
 
+The front-end is fully written in Javascript and aims to be displayed in a browser.
+Our front-end is based on the Model View Collection Controller pattern, it means you separate your view (html templates) from the logic (controller) and the data (model + collection). There is also object called routers to manage history and URL hash.
 
 ### Styles (Boostrap Twitter)
 
