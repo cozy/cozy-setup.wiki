@@ -4,6 +4,8 @@
 
 ### Build your Cozy Cloud application
 
+[[Setup Cozy Cloud Development environment]]
+
 [[Getting Started]]
 
 [[Cozy Architecture]]
