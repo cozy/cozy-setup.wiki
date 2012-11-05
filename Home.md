@@ -1,1 +1,3 @@
-Welcome to the cozy-setup wiki!
+[[Cozy Architecture]]
+
+[[Common Application Architecture]]
