@@ -31,6 +31,10 @@ Backend is built on a classical MVC Framework. Views are simple HTML templates, 
 
 NB: We don't use views because we are in a single page app. Only a single entry point is required to furnish html base page and JS scripts.
 
+### Initializers
+
+RailwayJS supports the concept of initializers. Initializers are small piece of code that should be run before the server starts. For exemple it is useful to register requests to data-system.
+
 ### Data System Adapter
 
 #### ODM
@@ -44,7 +48,3 @@ The Cozy Cloud [[JugglingDB|https://github.com/1602/jugglingdb]] adapter is pret
 #### Database requests
 
 Because persistence is based on CouchDB, requests must be written in advance. Requests are map/reduce functions that needed to be registered to be executed. More informations in the [[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]] documentation.
-
-### Initializers
-
-RailwayJS supports the concept of initializers. Initializers are small piece of code that should be run before the server starts. For exemple it is useful to register requests to data-system.
