@@ -2,22 +2,22 @@ All applications you deploy in your Cozy Cloud are web applications, so keep in 
 
 ## Single page application
 
-We only make single page-application. That means that the application page is never reloaded, all data required to be displayed are grabbed through AJAX requests. UI is updated with simple javascript commands. To deal with the DOM we use mainly JQuery.
+We only make single page-application. That means that the application page is never reloaded, all data required to be displayed are grabbed through AJAX requests. UI is updated with simple javascript commands. To deal with the DOM we use mainly [JQuery](http://jquery.com/).
 
 ## Front-end 
 
-### MVCC (BackboneJS)
+### MVCC ([Backbone](http://backbonejs.org/))
 
 The front-end is fully written in Javascript and aims to be displayed in a browser.
 Our front-end is based on the Model View Collection Controller pattern, it means you separate your view (html templates) from the logic (controller) and the data (model + collection). There is also object called routers to manage history and URL hash.
 
-### Styles (Boostrap Twitter)
+### Styles ([Bootstrap Twitter](http://twitter.github.com/bootstrap/))
 
 To style our application we use the Twitter Bootstrap framework. It gives tons of helpers to build quickly a decent UI.
 
 ### How we write it
 
-We use Coffeescript to write ou Javascript code and Stylus to write our CSS code. Both require a compilation time. To make it not painful we use the Brunch Framework wich assemble build our code to JS and CSS and assemble it to one single file (one for each).
+We use [Coffeescript](http://coffeescript.org/) to write ou Javascript code and [Stylus](http://learnboost.github.com/stylus/docs/functions.html) to write our CSS code. Both require a compilation time. To make it not painful we use the [Brunch](http://brunch.io/) Framework wich builds our code to JS and CSS and assembles it to one single file (one for each).
 
 ## Backend
 
