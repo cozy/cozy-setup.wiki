@@ -38,7 +38,7 @@ Start your application server:
 
 ### 3. Hack it !
 
-That's all. Now you're ready to modify the code and make some new great web applications !
+That's all. Now you're ready to modify the code and make some new great web applications ! To understand better how to modify the template read our [[tutorial|https://github.com/mycozycloud/cozy-setup/wiki/Tutorial-:-the-bookmark-application]]
 
 ## Deploy
 
