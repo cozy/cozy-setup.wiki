@@ -1,5 +1,6 @@
-Backbone
+Backbone / Coffeescript
 
+* http://arcturo.github.com/library/coffeescript/
 * http://adamjspooner.github.com/coffeescript-meet-backbonejs/
 * http://backbonetutorials.com/
 
@@ -20,3 +21,9 @@ NodeJS
 * http://www.webresourcesdepot.com/the-awesome-node-js-and-its-gang/
 * http://howtonode.org/
 * http://docs.nodejitsu.com/
+
+CouchDB
+
+* http://couchdb.apache.org/
+* http://guide.couchdb.org/
+* https://github.com/mycozycloud/jugglingdb-cozy-adapter
