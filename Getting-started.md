@@ -43,3 +43,8 @@ That's all. Now you're ready to modify the code and make some new great web appl
 ## Deploy
 
 Make your app available through a public git repository and use the Cozy Home Application Manager to deploy your app and see the result.
+
+
+## Tests
+
+We recommend that you write tests before coding. Notably for the backend part. As test framework, we recommend [[Mocha|http://visionmedia.github.com/mocha/]]. Look at existing for examples !
