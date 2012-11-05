@@ -10,6 +10,8 @@
 
 [[Tutorial : The Bookmark Application]]
 
+[[Helpful Resources]]
+
 ### Architecture
 
 [[Cozy Architecture]]
