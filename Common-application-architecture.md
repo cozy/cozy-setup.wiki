@@ -2,6 +2,8 @@ All applications you deploy in your Cozy Cloud are web applications, so keep in 
 
 ## Single page application
 
+We only make single page-application. That means that the application page is never reloaded, all data required to be displayed are grabbed through AJAX requests. UI is updated with simple javascript commands. To deal with the DOM we use mainly JQuery.
+
 ## Front-end 
 
 ### MVCC (BackboneJS)
@@ -12,6 +14,6 @@ All applications you deploy in your Cozy Cloud are web applications, so keep in 
 
 ### MVC (RailwayJS)
 
-### Data System
+### Data System Adapter
 
 ### Initializers
