@@ -2,7 +2,7 @@
 
 [[Setup Cozy Cloud]]
 
-### Build your app for Cozy Cloud
+### Build your Cozy Cloud application
 
 [[Getting Started]]
 
