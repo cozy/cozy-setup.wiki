@@ -1,0 +1,41 @@
+## Hack
+
+### 0. Get tools
+
+Read the setup a development environment part before starting development. In a few words, developing a Cozy application requires CouchDB, Cozy Data System, Git, NodeJS, Coffeescript, Stylus and Brunch.
+
+### 0bis. Start CouchDB and Data System
+ 
+    supervisorctl start couchdb
+    cd /cozydatasystem/folder
+    coffee server
+
+### 1. Get The template
+
+With git, get the base application template we provide to you : 
+
+    git clone https://github.com/mycozycloud/cozy-template
+
+Rename folder :
+
+    mv cozy-template my-app
+
+And remove git configuration :
+
+   cd my-app
+   rm -rf .git
+
+### 2. Prepare modification
+
+Client side requires a compilation after a modification. This painful operation can be executed automatically after each modification. For that just run following commands :
+
+   cd client
+   brunch w
+
+### 3. Hack it !
+
+That's all. Now you're ready to modify the code and make some new great web application !
+
+## Deploy
+
+Make your app available through a public git repository and use the Cozy Home Application Manager to deploy your app and see the result.
