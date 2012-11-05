@@ -22,17 +22,23 @@ Example:
 
 It is the app used to manage other applications (install/uninstall). There is a REST API and a User interface for that. Users connect to this app to manage their Cozy Cloud.
 
-### Data System
+### [[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]]
 
 It is the layer between all the data (DB, filesystem and indexes) and the applications. It makes persistence easier for applications. 
 
-## Data
+### Apps
 
-### Data System
+All application are spawned by Haibu. They don't require to deal with authentication and used Data System to access to the Cozy Cloud data.
+
+## Data
 
 ### Files and Data : CouchDB
 
-### Whoosh
+All data are stored as JSON documents inside a CouchDB instance. CouchDB handles file attachment too.
+
+### [[Data Indexer|https://github.com/mycozycloud/cozy-data-indexer]]
+
+We built our own data indexer on top of whoosh, a Python library to manage indexation. Our data indexer is a simple REST API written with Tornado. The Data System communicates directly with it to manage data indexation.
 
 ## Tools 
 
