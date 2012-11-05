@@ -48,7 +48,7 @@ If you want to test your app in a real production environment, we suggest you to
 
     coffee appmanager install myapp https://github.com/myself/myapp.git --url https://myserver/ --password allsecret
     coffee appmanager update myapp https://github.com/myself/myapp.git --url https://myserver/ --password allsecret
-   coffee appmanager uninstall myapp --url https://myserver/ --password allsecret 
+    coffee appmanager uninstall myapp --url https://myserver/ --password allsecret 
 
 ## Tests
 
