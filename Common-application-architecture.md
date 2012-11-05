@@ -37,11 +37,11 @@ RailwayJS uses JugglingDB as ODM. See project page for details. Juggling is a ge
 
 #### Adapter
 
-The Cozy Cloud adapter is pretty simple to use. See [[Project Readme|https://github.com/mycozycloud/jugglingdb-cozy-adapter/blob/master/README.md]] for details.
+The Cozy Cloud adapter is pretty simple to use. See [[Project README|https://github.com/mycozycloud/jugglingdb-cozy-adapter/blob/master/README.md]] for details.
 
 #### Database requests
 
-
+Because persistence is based on CouchDB, requests must be written in advance. Requests are map/reduce functions that needed to be registered to be executed. More informations in the [[Data System]] documentation.
 
 ### Initializers
 
