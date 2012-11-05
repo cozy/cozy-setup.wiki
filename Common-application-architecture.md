@@ -41,7 +41,7 @@ The Cozy Cloud adapter is pretty simple to use. See [[Project README|https://git
 
 #### Database requests
 
-Because persistence is based on CouchDB, requests must be written in advance. Requests are map/reduce functions that needed to be registered to be executed. More informations in the [[Data System]] documentation.
+Because persistence is based on CouchDB, requests must be written in advance. Requests are map/reduce functions that needed to be registered to be executed. More informations in the [[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]] documentation.
 
 ### Initializers
 
