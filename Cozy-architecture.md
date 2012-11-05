@@ -8,7 +8,7 @@
 
 ### Haibu
 
-[Haibu](https://github.com/nodejitsu/haibu) is the tool used by your Cozy Cloud to install, start and stop applications. It can run applications you build and is used to run the Cozy Cloud stack : Proxy, Home and Data System.
+[Haibu](https://github.com/nodejitsu/haibu) is the tool used by your Cozy Cloud to install, start and stop applications. It can run applications you build and runs the Cozy Cloud stack : Proxy, Home and Data System.
 
 ### Proxy 
 
