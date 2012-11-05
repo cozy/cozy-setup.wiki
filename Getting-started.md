@@ -27,10 +27,14 @@ And remove git configuration :
 
 ### 2. Prepare modification
 
-Client side requires a compilation after a modification. This painful operation can be executed automatically after each modification. For that just run following commands :
+Client side requires a compilation after a modification. This painful operation can be executed automatically after each modification. For that just run following commands:
 
-   cd client
-   brunch w
+    cd client
+    brunch w
+
+Start your application server:
+
+    coffee server
 
 ### 3. Hack it !
 
