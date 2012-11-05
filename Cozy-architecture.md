@@ -44,4 +44,8 @@ We built our own data indexer on top of whoosh, a Python library to manage index
 
 ### Redis
 
+Redis is a key-value store that is useful to handle caching and communication between applications. It also stores the current user session.
+
 ### SMTP Server
+
+SMTP server allows Cozy applications to send emails.
