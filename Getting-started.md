@@ -47,6 +47,8 @@ Make your app available through a public git repository and use the Cozy Home Ap
 If you want to test your app in a real production environment, we suggest you to build a vm with Vagrant and install the full Cozy stack on it. Then use the appmanager.coffee script to install/uninstall/update apps from the command line.
 
     coffee appmanager install myapp https://github.com/myself/myapp.git --url https://myserver/ --password allsecret
+    coffee appmanager update myapp https://github.com/myself/myapp.git --url https://myserver/ --password allsecret
+   coffee appmanager uninstall myapp --url https://myserver/ --password allsecret 
 
 ## Tests
 
