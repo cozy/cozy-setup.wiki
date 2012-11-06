@@ -12,6 +12,8 @@
 
 [[Helpful Resources]]
 
+[[Existing App]]
+
 ### Architecture
 
 [[Cozy Architecture]]
