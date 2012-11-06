@@ -1,6 +1,6 @@
 To setup Cozy Cloud Development, install Fabric:
 
-    sudo apt-get install python python-pip
+    sudo apt-get install python python-pip python-dev
     sudo pip install fabric fabtools
 
 Clone the cozy setup repository:
