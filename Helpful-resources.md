@@ -22,6 +22,7 @@ NodeJS
 * http://www.webresourcesdepot.com/the-awesome-node-js-and-its-gang/
 * http://howtonode.org/
 * http://docs.nodejitsu.com/
+* http://book.mixu.net/
 
 CouchDB
 
