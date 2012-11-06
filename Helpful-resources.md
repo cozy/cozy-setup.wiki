@@ -3,6 +3,7 @@ Backbone / Coffeescript
 * http://arcturo.github.com/library/coffeescript/
 * http://adamjspooner.github.com/coffeescript-meet-backbonejs/
 * http://backbonetutorials.com/
+* http://singlepageappbook.com/
 
 Railway / Brunch
 
