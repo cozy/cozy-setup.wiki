@@ -21,7 +21,7 @@ To style our application we use the Twitter Bootstrap framework. It gives tons o
 
 ### How we write it
 
-We use [Coffeescript](http://coffeescript.org/) to write ou Javascript code and [Stylus](http://learnboost.github.com/stylus/docs/functions.html) to write our CSS code. Both require a compilation time. To make it not painful we use the [Brunch](http://brunch.io/) Framework wich builds our code to JS and CSS and assembles it to one single file (one for each).
+We use [Coffeescript](http://coffeescript.org/) to write ou Javascript code and [Stylus](http://learnboost.github.com/stylus/docs/functions.html) to write our CSS code. Both require a compilation time. To make it not painful we use the [Brunch](http://brunch.io/) Framework wich builds our code to JS and CSS and assembles it in a single file (one for each).
 
 ## Backend
 
