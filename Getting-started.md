@@ -36,6 +36,8 @@ Start your application server:
 
 That's all. Now you're ready to modify the code and make some new great web applications ! To understand better how to modify the template read our [[tutorial|https://github.com/mycozycloud/cozy-setup/wiki/Tutorial-:-the-bookmark-application]]
 
+Database is already configured. To take advantage of Cozy Data system write your schema in the file db/schema.coffee then refer to the Cozy Adapter README and enjoy using your Cozy Cloud.
+
 ## Deploy
 
 Make your app available through a public git repository and use the Cozy Home Application Manager to deploy your app and see the result.
