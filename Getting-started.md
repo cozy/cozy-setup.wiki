@@ -21,6 +21,12 @@ And remove git configuration :
     cd my-app
     rm -rf .git
 
+Or change it to your repository : 
+
+   git remote rm origin
+   git remote add orgin http://github.com/mynickname/myrepo.git
+
+
 ### 2. Prepare modification
 
 Client side requires a compilation after a modification. This painful operation can be executed automatically after each modification. For that just run following commands:
