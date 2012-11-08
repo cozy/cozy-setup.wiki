@@ -18,4 +18,4 @@ Now you are ready for the [[Getting Started Guide|https://github.com/mycozycloud
 
 If you do not want to add too much software on your computer, we recommend you to deploy the cozy stack in a virtual machine. Have a look at [[Vagrant|http://vagrantup.com/]], it's an easy-to-learn tool to manage virtual machines.
 
-If you use that do not forget to update the adapter configuration of your application. More infos [[here|https://github.com/mycozycloud/jugglingdb-cozy-adapter]].
+If you use a VM, do not forget to update the adapter configuration of your application. More infos [[here|https://github.com/mycozycloud/jugglingdb-cozy-adapter]].
