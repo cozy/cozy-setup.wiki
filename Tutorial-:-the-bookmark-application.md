@@ -161,7 +161,7 @@ module.exports = class BookmarkCollection extends Backbone.Collection
 
 Let's finish by adding some styles. Add following line to */client/app/views/styles/application.styl*:
 
-```stylus
+```css
 #content
     padding: 2em
 
