@@ -15,6 +15,8 @@ Then if you want to see the result in production, deploy it:
 
 ### Frontend
 
+#### Templates
+
 To start we are going to modify our entry page. For that modify the file *client/app/views/templates/home.jade* ([[Jade|http://jade-lang.com/]] is a simple templating language inspired by [[HAML|http://haml.info/]]). Let's put our title and prepare our list.
 
 ```jade
@@ -29,6 +31,33 @@ and change title in *client/app/assets/index.html*. Why is there an html file ? 
   <title>My Bookmarks</title>
 ```
 
+#### Views
+
+Let's write our main view :
+
+
+```coffeescript
+View = require '../lib/view'
+AppRouter = require '../routers/app_router'
+BookmarksView  = require './bookmarks_view'
+BookmarkView  = require './bookmark_view'
+BookmarkCollection = require '../collections/bookmark_collection'
+
+module.exports = class AppView extends View
+    el: 'body.application'
+
+    template: ->
+        require './templates/home'
+
+    initialize: ->
+        @router = CozyApp.Routers.AppRouter = new AppRouter()
+
+    afterRender: ->
+        @bookmarksView = new BookmarksView()
+        @bookmarksView.collection.add title: "toto", url: "http://google.fr"
+```
+
+#### Models
 
 ### Backend
 
