@@ -27,7 +27,7 @@ Or change it to your repository :
 
 ### 2. Prepare modification
 
-Client side requires a compilation after a modification. This painful operation can be executed automatically after each modification. For that just run following commands:
+Client side requires a compilation after each modification. This painful operation can be executed automatically after each modification. For that just run following commands:
 
     cd client
     brunch w
