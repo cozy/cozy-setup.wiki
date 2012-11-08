@@ -23,7 +23,7 @@ To start we are going to modify our entry page. For that modify the file *client
      div#bookmark-list
 ```
 
-and change title in *client/app/assets/index.html*. Why is there an html file ? That's our entry point. We need a classical HTML page to load our application script, then only Jade template are required.
+and change title in *client/app/assets/index.html*. Why is there an html file ? That's our entry point. We need a classical HTML page to load our application script, then only Jade templates are required.
 
 ```html
   <title>My Bookmarks</title>
