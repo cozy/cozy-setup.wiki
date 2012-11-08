@@ -122,7 +122,7 @@ That last view requires another template :
 
 #### Models
 
-As you see the view are linked to a model and a collection. A collection is simply an array of models with extra function.
+As you see the views are linked to a model and a collection. A collection is simply an array of models with extra functions.
 
 Let's write the bookmark model,  *client/app/models/bookmark_model.coffee*:
 
