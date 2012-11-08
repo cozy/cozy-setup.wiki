@@ -1,6 +1,6 @@
 ## Hack
 
-### 0. Get tools and start servers
+### 0. Get required tools
 
 Read the "[[Setup a development environment|Setup Cozy Cloud Development environment]]" section before starting development. In a few words, developing a Cozy application requires CouchDB, Cozy Data System, Git, NodeJS, Coffeescript, Stylus and Brunch.
 
