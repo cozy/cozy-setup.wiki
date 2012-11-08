@@ -131,7 +131,30 @@ module.exports = class Bookmark extends Backbone.Model
     # We'll cover it better in the backend part.
     url: 'bookmarks'
 ```
+Now we can finish writing the bookmark part
 
+```coffeescript
+Bookmark = require '../models/bookmark'
+
+module.exports = class BookmarkCollection extends Backbone.Collection
+    # Model that will be contained inside the collection.
+    model: Bookmark
+    url: 'bookmarks'
+
+    # Link view to collection.
+    constructor: (@view) ->
+        super()
+
+        # Event binding:
+        # * When a model is added, the view method renderOne is 
+        #   called with added model as parameter.
+        # * When a collection is reset (after a data fetch), 
+        #   the view renders clear all displayed line then 
+        #   add line corresponding to models newly added to the
+        "   collection.
+        @bind "add", @view.renderOne
+        @bind "reset", @view.renderAll
+```
 
 ### Backend
 
