@@ -14,6 +14,12 @@ To start we are going to modify our entry page. For that modify the file *client
       div#bookmark-list
 ```
 
+and change title in *client/app/assets/index.html*
+
+```html
+   <title>My Bookmarks</title>
+```
+
 ### Backend
 
 ## Create a bookmark
