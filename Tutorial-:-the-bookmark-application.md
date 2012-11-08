@@ -116,8 +116,8 @@ module.exports = class BookmarkView extends View
 That last view requires another template :
 
 ```jade
-#title #{model.title}
-#url #{model.url}
+.title #{model.title}
+.url #{model.url}
 ```
 
 #### Models
@@ -177,11 +177,16 @@ Let's finish by adding some styles. Add following line to */client/app/views/sty
 
 ### Backend
 
+What front end require is an URL from where it could grab the bookmark list. So let's write a resource that do this. We will locate it at "bookmarks/" path. Railway provides an easy way to do that.
+
+First create a route like this, in *config/routes.coffee*:
 
 ```coffeescript
 exports.routes = (map) ->
     map.get 'bookmarks', 'bookmarks#all'
 ```
+
+Then write corresponding action, in *app/controller/bookmarks_controller.coffee*: 
 
 ```coffeescript
 action 'all', ->
@@ -191,6 +196,8 @@ action 'all', ->
         else
             send bookmarks
 ```
+
+Writing the controller make it obvious that we need an "all" method in our model:
 
 ```coffeescript
 Bookmark.all = (params, callback) ->
@@ -215,6 +222,9 @@ Bookmark.defineRequest "all", all, (err) ->
 Bookmark.create
     title: "Cozy Cloud", url: "https://cozycloud.cc/"
 ```
+### Link front-end and backend
+
+
 ## Create a bookmark
 
 ### Frontend
