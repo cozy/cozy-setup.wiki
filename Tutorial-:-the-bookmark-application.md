@@ -18,15 +18,15 @@ Then if you want to see the result in production, deploy it:
 To start we are going to modify our entry page. For that modify the file *client/app/views/templates/home.jade*. Jade is a simple templating language inspired by HAML. Let's put our title and prepare our list.
 
 ```jade
-   #content
-      h1 My bookmarks
-      div#bookmark-list
+  #content
+     h1 My bookmarks
+     div#bookmark-list
 ```
 
 and change title in *client/app/assets/index.html*
 
 ```html
-   <title>My Bookmarks</title>
+  <title>My Bookmarks</title>
 ```
 
 
