@@ -112,17 +112,25 @@ module.exports = class BookmarkView extends View
         template @getRenderData()
 ```
 
-That last view require another template :
+That last view requires another template :
 
 ```jade
 #title #{model.title}
 #url #{model.url}
 ```
 
-
-
-
 #### Models
+
+As you see the view are linked to a model and a collection. A collection is simply an array of models with extra function.
+
+Let's write the bookmark model,  *client/app/models/bookmark_model.coffee*:
+
+module.exports = class Bookmark extends Backbone.Model
+    # This field is required to know from where data should be loaded.
+    # We'll cover it better in the backend part.
+    url: 'bookmarks'
+
+
 
 ### Backend
 
