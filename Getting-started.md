@@ -2,7 +2,7 @@
 
 ### 0. Get tools and start servers
 
-Read the setup a development environment part before starting development. In a few words, developing a Cozy application requires CouchDB, Cozy Data System, Git, NodeJS, Coffeescript, Stylus and Brunch.
+Read the "[[Setup a development environment]]" section before starting development. In a few words, developing a Cozy application requires CouchDB, Cozy Data System, Git, NodeJS, Coffeescript, Stylus and Brunch.
 
 We recommend you to deploy the cozy stack in a virtual machine to not mess up your computer. If you use that do not forget to update the adapter configuration of your application. More infos [[here|https://github.com/mycozycloud/jugglingdb-cozy-adapter]].
 
