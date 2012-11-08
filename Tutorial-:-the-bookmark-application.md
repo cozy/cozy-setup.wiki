@@ -2,6 +2,15 @@
 
 Follow the [[Getting Started Guide|Getting Started]], then update README file of your application.
 
+After each operation you should commit your code. For your information, to deploy your application in your cozy cloud a git repository is mandatory. 
+
+    git commit -a -m "change home page title and entry point template"
+    git push origin master
+
+Then if you want to see the result in production, deploy it:
+
+    coffee appmanager install myapp https://github.com/mycozycloud/cozy-tutorial.git --url https://33.33.33.10/ --password allsecret
+
 ## Display Bookmark list
 
 ### Frontend
@@ -20,16 +29,6 @@ and change title in *client/app/assets/index.html*
    <title>My Bookmarks</title>
 ```
 
-At this point you should commit your code. To deploy your application in your cozy cloud a git repository is mandatory. 
-
-    git commit -a -m "change home page title and entry point template"
-    git push origin master
-
-Then if you want to see the result in production, deploy it:
-
-    coffee appmanager install myapp https://github.com/mycozycloud/cozy-tutorial.git --url https://33.33.33.10/ --password allsecret
-
-Even, if we won't mention commit anymore in this tutorial dont forget to do it after each operation.
 
 ### Backend
 
