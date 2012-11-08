@@ -37,7 +37,6 @@ and change title in *client/app/assets/index.html*. Why is there an html file ? 
 
 Let's write our main view (explainations as comments):
 
-
 ```coffeescript
 # This is where we import required modules
 View = require '../lib/view'
@@ -62,12 +61,47 @@ module.exports = class AppView extends View
     # the bookmark list.
     afterRender: ->
         @bookmarksView = new BookmarksView()
-        @bookmarksView.collection.add [
+        @bookmarksView.bookmarks.add [
             {title: "Cozy Cloud", url: "https://cozycloud.fr"}
             {title: "Cozy Blog", url: "http://blog.cozycloud.fr"}
         ]
 ```
-Then make 
+Then write the bookmark list widget. Here we use a class called ViewCollection that require few configuration to work.
+
+```coffeescript
+ViewCollection = require '../lib/view_collection'
+BookmarkView  = require './bookmark_view'
+BookmarkCollection = require '../collections/bookmark_collection'
+
+module.exports = class BookmarksView extends ViewCollection
+    el: '#bookmark-list'
+
+    # This is the class that will be used to create view needed to render models
+    view: BookmarkView
+
+    # This is the class that will be used to create our collection
+    collection: BookmarkCollection
+
+    # When we create the bookmark collection, we link it with current view.
+    initialize: ->
+        @bookmarks = new @collection @
+```
+
+
+```coffeescript
+View = require '../lib/view'
+
+module.exports = class BookmarkView extends View
+    className: '.bookmark'
+    tagName: 'div'
+
+    constructor: (@model) ->
+        super()
+
+    template: ->
+        template = require './templates/bookmark'
+        template @getRenderData()
+```
 
 
 #### Models
