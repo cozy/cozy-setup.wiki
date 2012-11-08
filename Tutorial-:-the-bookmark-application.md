@@ -1,6 +1,12 @@
 ## Display Bookmark list
 
+### Getting started
+
+Follow the [[Getting Started Guide|Getting Started]], then update README file of your application.
+
 ### Frontend
+
+
 
 ### Backend
 
