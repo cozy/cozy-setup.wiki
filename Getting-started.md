@@ -42,6 +42,10 @@ That's all. Now you're ready to modify the code and make some new great web appl
 
 Database is already configured. To take advantage of Cozy Data system write your schema in the file db/schema.coffee then refer to the [[Cozy Adapter README|https://github.com/mycozycloud/jugglingdb-cozy-adapter/blob/master/README.md]].
 
+#### Customize
+
+Change *client/app/assets/icons/main_icon.png* and *client/app/assets/favicon.ico* to customize the icons of your app.
+
 ## Deploy
 
 Make your app available through a public git repository and use the Cozy Home Application Manager to deploy your app and see the result.
