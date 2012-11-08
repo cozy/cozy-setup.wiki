@@ -15,7 +15,7 @@ Then if you want to see the result in production, deploy it:
 
 ### Frontend
 
-To start we are going to modify our entry page. For that modify the file *client/app/views/templates/home.jade*. Jade is a simple templating language inspired by HAML. Let's put our title and prepare our list.
+To start we are going to modify our entry page. For that modify the file *client/app/views/templates/home.jade* ([[Jade|http://jade-lang.com/]] is a simple templating language inspired by [[HAML|http://haml.info/]]). Let's put our title and prepare our list.
 
 ```jade
   #content
@@ -23,7 +23,7 @@ To start we are going to modify our entry page. For that modify the file *client
      div#bookmark-list
 ```
 
-and change title in *client/app/assets/index.html*
+and change title in *client/app/assets/index.html*. Why is there an html file ? That's our entry point. We need a classical HTML page to load our application script, then only Jade template are required.
 
 ```html
   <title>My Bookmarks</title>
