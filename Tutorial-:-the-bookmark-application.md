@@ -2,6 +2,8 @@
 
 Follow the [[Getting Started Guide|Getting Started]], then update README file of your application.
 
+This tutorial requires you know Coffee-script and JQuery.
+
 After each operation you should commit your code. For your information, to deploy your application in your cozy cloud a git repository is mandatory. 
 
     git commit -a -m "change home page title and entry point template"
@@ -33,7 +35,7 @@ and change title in *client/app/assets/index.html*. Why is there an html file ? 
 
 #### Views
 
-Let's write our main view :
+Let's write our main view (explainations as comments):
 
 
 ```coffeescript
@@ -43,6 +45,7 @@ AppRouter = require '../routers/app_router'
 BookmarksView = require './bookmarks_view'
 
 module.exports = class AppView extends View
+
     # Use a CSS selector to connect your view to a DOM element already rendered.
     el: 'body.application'
 
@@ -55,7 +58,7 @@ module.exports = class AppView extends View
     initialize: ->
         @router = CozyApp.Routers.AppRouter = new AppRouter()
 
-    # When the main view is rendered, we create the bookmarks view, it's the widget that will display
+    # When the main view is rendered, we create the bookmark view, it's the widget that will display
     # the bookmark list.
     afterRender: ->
         @bookmarksView = new BookmarksView()
@@ -64,6 +67,8 @@ module.exports = class AppView extends View
             {title: "Cozy Blog", url: "http://blog.cozycloud.fr"}
         ]
 ```
+Then make 
+
 
 #### Models
 
