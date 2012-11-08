@@ -177,6 +177,44 @@ Let's finish by adding some styles. Add following line to */client/app/views/sty
 
 ### Backend
 
+
+```coffeescript
+exports.routes = (map) ->
+    map.get 'bookmarks', 'bookmarks#all'
+```
+
+```coffeescript
+action 'all', ->
+    Bookmark.all (err, bookmarks) ->
+        if err
+            send error: true, msg: "Server error occured while retrieving data."
+        else
+            send bookmarks
+```
+
+```coffeescript
+Bookmark.all = (params, callback) ->
+    Bookmark.request "all", params, callback
+```
+
+```coffeescript
+Note = define 'Bookmark', ->
+    property 'title', String
+    property 'url', String
+```
+
+```coffeescript
+all = ->
+    emit doc.title, doc
+    
+Bookmark.defineRequest "all", all, (err) ->
+    if err
+        railway.logger.write "Bookmark All requests, cannot be created"
+        railway.logger.write err
+        
+Bookmark.create
+    title: "Cozy Cloud", url: "https://cozycloud.cc/"
+```
 ## Create a bookmark
 
 ### Frontend
