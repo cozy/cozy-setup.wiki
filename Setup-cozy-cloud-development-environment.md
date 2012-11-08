@@ -11,5 +11,5 @@ And in the same directory run Installation scripts:
 
     fab install_dev
 
-
+Now you are ready for the [[Getting Started Guide|https://github.com/mycozycloud/cozy-setup/wiki/Getting-started]] !
 
