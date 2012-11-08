@@ -37,24 +37,32 @@ Let's write our main view :
 
 
 ```coffeescript
+# This is where we import required modules
 View = require '../lib/view'
 AppRouter = require '../routers/app_router'
-BookmarksView  = require './bookmarks_view'
-BookmarkView  = require './bookmark_view'
-BookmarkCollection = require '../collections/bookmark_collection'
+BookmarksView = require './bookmarks_view'
 
 module.exports = class AppView extends View
+    # Use a CSS selector to connect your view to a DOM element already rendered.
     el: 'body.application'
 
+    # This is the template we wrote above
     template: ->
         require './templates/home'
 
+    # We create the router, but we won't cover it for this tutorial.
+    # The router helps you to manage the window location hash tag and the history.
     initialize: ->
         @router = CozyApp.Routers.AppRouter = new AppRouter()
 
+    # When the main view is rendered, we create the bookmarks view, it's the widget that will display
+    # the bookmark list.
     afterRender: ->
         @bookmarksView = new BookmarksView()
-        @bookmarksView.collection.add title: "toto", url: "http://google.fr"
+        @bookmarksView.collection.add [
+            {title: "Cozy Cloud", url: "https://cozycloud.fr"}
+            {title: "Cozy Blog", url: "http://blog.cozycloud.fr"}
+        ]
 ```
 
 #### Models
