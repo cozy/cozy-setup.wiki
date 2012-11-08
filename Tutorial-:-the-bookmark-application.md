@@ -61,6 +61,7 @@ module.exports = class AppView extends View
     # the bookmark list.
     afterRender: ->
         @bookmarksView = new BookmarksView()
+        # Add random data to check that our view-model binding works fine.
         @bookmarksView.bookmarks.add [
             {title: "Cozy Cloud", url: "https://cozycloud.fr"}
             {title: "Cozy Blog", url: "http://blog.cozycloud.fr"}
