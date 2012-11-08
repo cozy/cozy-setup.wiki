@@ -23,8 +23,8 @@ And remove git configuration :
 
 Or change it to your repository : 
 
-   git remote rm origin
-   git remote add orgin http://github.com/mynickname/myrepo.git
+    git remote rm origin
+    git remote add orgin http://github.com/mynickname/myrepo.git
 
 
 ### 2. Prepare modification
