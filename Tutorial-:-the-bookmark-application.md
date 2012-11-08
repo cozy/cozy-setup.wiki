@@ -157,6 +157,24 @@ module.exports = class BookmarkCollection extends Backbone.Collection
         @bind "reset", @view.renderAll
 ```
 
+#### Style
+
+Let's finish by adding some styles. Add following line to */client/app/views/styles/application.styl*:
+
+```stylus
+#content
+    padding: 2em
+
+#bookmark-list
+    padding: 2em
+    
+    .bookmark
+        margin: 1em 0
+
+        .title
+            font-weight: bold
+```
+
 ### Backend
 
 ## Create a bookmark
