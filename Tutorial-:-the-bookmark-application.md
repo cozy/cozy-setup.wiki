@@ -125,11 +125,12 @@ As you see the view are linked to a model and a collection. A collection is simp
 
 Let's write the bookmark model,  *client/app/models/bookmark_model.coffee*:
 
+```coffeescript
 module.exports = class Bookmark extends Backbone.Model
     # This field is required to know from where data should be loaded.
     # We'll cover it better in the backend part.
     url: 'bookmarks'
-
+```
 
 
 ### Backend
