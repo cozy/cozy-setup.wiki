@@ -35,7 +35,7 @@ and change title in *client/app/assets/index.html*. Why is there an html file ? 
 
 #### Views
 
-Let's write our main view (explainations as comments):
+Let's write our main view (explainations as comments), *client/app/views/view.coffee*:
 
 ```coffeescript
 # This is where we import required modules
@@ -66,7 +66,8 @@ module.exports = class AppView extends View
             {title: "Cozy Blog", url: "http://blog.cozycloud.fr"}
         ]
 ```
-Then write the bookmark list widget. Here we use a class called ViewCollection that require few configuration to work.
+
+Then write the bookmark list widget. Here we use a class called ViewCollection that require few configuration to work. *client/app/views/bookmarks_view.coffee*:
 
 ```coffeescript
 ViewCollection = require '../lib/view_collection'
@@ -87,21 +88,38 @@ module.exports = class BookmarksView extends ViewCollection
         @bookmarks = new @collection @
 ```
 
+Now we have a view to link with our collection (that we have not coded yet). Each line of our list 
+will be represented by a bookmark model that require a widget too. Let's write it. 
+ *client/app/views/bookmark_view.coffee*
 
 ```coffeescript
 View = require '../lib/view'
 
 module.exports = class BookmarkView extends View
+    # This time the html component does not exist in the dom. 
+    # So, we don't refer to a DOM element, we just give 
+    # class and tag names to let backbone build the component.
     className: '.bookmark'
     tagName: 'div'
 
+    # We link the model to the current view.
     constructor: (@model) ->
         super()
 
+    # The template render the bookmark with data given by the model
     template: ->
         template = require './templates/bookmark'
         template @getRenderData()
 ```
+
+That last view require another template :
+
+```jade
+#title #{model.title}
+#url #{model.url}
+```
+
+
 
 
 #### Models
