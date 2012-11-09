@@ -246,6 +246,7 @@ To finish the first part of this tutorial we need to display data served by back
         
         # User method fetch to load documents from backend and store them inside collection.
         @bookmarksView.collection.fetch
+            # Hide loading indicator when fecthing is finished.
             success: => @bookmarksView.$el.find('em').remove()
 ```
 
