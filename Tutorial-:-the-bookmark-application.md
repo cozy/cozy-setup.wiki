@@ -83,7 +83,7 @@ module.exports = class BookmarksView extends ViewCollection
 
     # This is the class that will be used to create our collection
     collection: BookmarkCollection
-
+We recommend that you
     # When we create the bookmark collection, we link it with current view.
     initialize: ->
         @bookmarks = new @collection @
@@ -183,6 +183,10 @@ First create a route like this, in *config/routes.coffee*:
 
 ```coffeescript
 exports.routes = (map) ->
+    # This line means is based on a convention that says 
+    # that all GET requests sent to "/bookmarks/ should be routed
+    # to the action "all" written in the file 
+    # "app/controllers/bookmarks_controller.coffee"
     map.get 'bookmarks', 'bookmarks#all'
 ```
 
@@ -205,7 +209,7 @@ Bookmark.all = (params, callback) ->
 ```
 
 ```coffeescript
-Note = define 'Bookmark', ->
+Bookmark = define 'Bookmark', ->
     property 'title', String
     property 'url', String
 ```
