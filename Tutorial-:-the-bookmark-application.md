@@ -194,6 +194,9 @@ Then write corresponding action, in *app/controller/bookmarks_controller.coffee*
 
 ```coffeescript
 action 'all', ->
+    # A good practice is to put all data retrieving logic behind a simple API
+    # which is called the model.
+    # Here we use the method all to retrieve all bookmarks stored.
     Bookmark.all (err, bookmarks) ->
         if err
             send error: true, msg: "Server error occured while retrieving data."
@@ -201,21 +204,19 @@ action 'all', ->
             send bookmarks
 ```
 
-Writing the controller make it obvious that we need an "all" method in our model:
+Now we know that we need an "all" method in our model:
 
 ```coffeescript
 Bookmark.all = (params, callback) ->
+    # Here we use the Data System API, We retrieve our data through a request
+    # defined at application initialization.
     Bookmark.request "all", params, callback
 ```
-
-```coffeescript
-Bookmark = define 'Bookmark', ->
-    property 'title', String
-    property 'url', String
-```
+Here is how we define the request :
 
 ```coffeescript
 all = ->
+    # That means retreive all docs and order them by title.
     emit doc.title, doc
     
 Bookmark.defineRequest "all", all, (err) ->
@@ -223,9 +224,20 @@ Bookmark.defineRequest "all", all, (err) ->
         railway.logger.write "Bookmark All requests, cannot be created"
         railway.logger.write err
         
+# By the way we create a fake bookmark to test that our data are well sent.
 Bookmark.create
     title: "Cozy Cloud", url: "https://cozycloud.cc/"
 ```
+
+# And don't forget to describe the fields of our model, here it is a title and an url.
+
+```coffeescript
+Bookmark = define 'Bookmark', ->
+    property 'title', String
+    property 'url', String
+```
+
+
 ### Link front-end and backend
 
 
