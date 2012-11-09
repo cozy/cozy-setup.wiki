@@ -244,7 +244,7 @@ To finish the first part of this tutorial we need to display data served by back
         # Show loading indicator.
         @bookmarksView.$el.html '<em>loading...</em>'
         
-        # User method fetch to load documents from backend and store them inside collection.
+        # Method fetch loads documents from backend and store them inside collection.
         @bookmarksView.collection.fetch
             # Hide loading indicator when fecthing is finished.
             success: => @bookmarksView.$el.find('em').remove()
@@ -254,7 +254,53 @@ To finish the first part of this tutorial we need to display data served by back
 
 ### Frontend
 
+Let's add two fields and a button to allow user to enter a title and url for this new bookmark.
+Modify *app/client/views/templates/home.jade*:
+
+```jade
+#content 
+    h1 My bookmarks 
+    form#create-bookmark
+        input.title-field(placeholder="title")
+        input.url-field(placeholder="url")
+        button.btn.create-button create
+    div#bookmark-list
+```
+
+Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add following lines to *app/client/views/app_views.coffee*
+
+```coffeescript
+
+    # Register listener
+    events:
+        'click .create-button': 'onCreateClicked'
+
+   onCreateClicked: =>
+        # Grab field data
+        title = $('.title-field').val()
+        url = $('.url-field').val()
+
+        # Validate that data are ok.
+        if title?.length > 0 and url?.length > 0
+            # Create a new model
+            bookmark = new Bookmark
+                title: title
+                url: url
+            
+            # Save it through collection, this will automatically add it to the 
+            # current list when request finishes.
+            @bookmarksView.collection.create bookmark,
+                success: => alert "bookmark added"
+                error: => alert "Server error occured, bookmark was not saved"
+        else
+            alert 'Both fields are required'
+```
+
+NB: Field validation and error displaying are not clean. There are validation libraries that can help you to write it better and error could be displayed in a beautiful field. To keep code simple we didn't do it in this tutorial.
+
 ### Backend
+
+
 
 ## Delete a bookmark
 
