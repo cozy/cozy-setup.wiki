@@ -128,6 +128,16 @@ module.exports = class Bookmark extends Backbone.Model
     # This field is required to know from where data should be loaded.
     # We'll cover it better in the backend part.
     url: 'bookmarks'
+
+    # If model has an id, its url is updated.
+    initialize: ->
+        @url += "/#{@id}"
+
+    # A model is considered as new if it has no ID (useful for save operation 
+    # to determine it its a creation or an update).
+    isNew: () ->
+        not @id?
+
 ```
 Now we can finish writing the bookmark part
 
@@ -255,7 +265,7 @@ To finish the first part of this tutorial we need to display data served by back
 ### Front-end
 
 Let's add two fields and a button to allow user to enter a title and url for this new bookmark.
-Modify *app/client/views/templates/home.jade*:
+Modify *client/app/views/templates/home.jade*:
 
 ```jade
 #content 
@@ -267,7 +277,7 @@ Modify *app/client/views/templates/home.jade*:
     div#bookmark-list
 ```
 
-Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add following lines to *app/client/views/app_views.coffee*
+Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add following lines to *client/app/views/app_views.coffee*
 
 ```coffeescript
     # Register listener
@@ -321,7 +331,19 @@ action 'create', ->
 
 ### Front-end
 
+To allow bookmark deletion you have to add a delete button to the bookmark template, *client/app/views/templates/bookmark.jade*
+
+```jade
+.title #{model.title}
+.url 
+    a(href="#{model.url}") #{model.url}
+button.delete-button delete
+```
+Then in the view, we register the delete button click event and link it to a function that deletes
+the model and remove the view from DOM when deletion succeeds. File *client/app/views/bookmark_view.coffee*
+
 ```coffeescript
+    # Register event
     events:
         'click .delete-button': 'onDeleteClicked'
                                        
@@ -333,23 +355,20 @@ action 'create', ->
                 alert "Server error occured, bookmark was not deleted."
                 @$('.delete-button').html "delete"
 ```
+When you click on delete button you see that it sends a DELETE request to backend on a route composed
+of bookmarks path and model ID.
 
 ### Back-end
 
+So let's add this route to our backend. File *config/routes.coffee*:
+
 ```coffeescript
+    #:id means that this part of the route should be considered 
+    # as a variable called ID.
     map.del 'bookmarks/:id', 'bookmarks#destroy'
 ```
 
-```coffeescript
-before ->
-  Bookmark.find req.params.id, (err, bookmark) =>
-    if err or !bookmark
-      send error: true, msg: "Bookmark not found", 404
-    else
-      @bookmark = bookmark
-      next()
-, only: ['destroy']
-```
+Then add the corresponding action, to controller. File *app/controllers/bookmarks_controller.coffee*:
 
 ```coffeescript
 action 'destroy', ->
@@ -360,3 +379,26 @@ action 'destroy', ->
         else
             send success: 'Bookmark succesfuly deleted'
 ```
+
+With, this time a little particularity, we wrote a pre-function that ensure that bookmark really exists and load it before we use it.  File *app/controllers/bookmarks_controller.coffee*:
+
+```coffeescript
+before ->
+    # Find bookmark
+    Bookmark.find req.params.id, (err, bookmark) =>
+        if err or not bookmark
+            send error: true, msg: "Bookmark not found", 404
+        else
+            @bookmark = bookmark
+            next()
+# Make this pre-treatment only before destroy action.
+, only: ['destroy']
+```
+Hey you know what ? You're done ! You wrote your first cozy app. This one will help you to manage your bookmarks without anyone tracking your interests. Isn't life beautiful ?
+
+By the way all the source of this tutorial can be found [here|https://github.com/mycozycloud/cozy-tutorial] ;)
+
+## Tests
+
+Note that, we didn't cover the test aspect in this tutorial. The purpose to not overload it with too much concepts. But keep in mind that if you need to build a robust web application, tests are mandatory.
+If you think that it requires a tutorial too, feel free to contact us and we'll write one dedicated to tests.
