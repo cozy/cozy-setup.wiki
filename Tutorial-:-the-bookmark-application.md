@@ -152,7 +152,7 @@ module.exports = class BookmarkCollection extends Backbone.Collection
         # * When a collection is reset (after a data fetch), 
         #   the view renders clear all displayed line then 
         #   add line corresponding to models newly added to the
-        "   collection.
+        #   collection.
         @bind "add", @view.renderOne
         @bind "reset", @view.renderAll
 ```
