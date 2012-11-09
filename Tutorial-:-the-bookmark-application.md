@@ -252,7 +252,7 @@ To finish the first part of this tutorial we need to display data served by back
 
 ## Create a bookmark
 
-### Frontend
+### Front-end
 
 Let's add two fields and a button to allow user to enter a title and url for this new bookmark.
 Modify *app/client/views/templates/home.jade*:
@@ -270,7 +270,6 @@ Modify *app/client/views/templates/home.jade*:
 Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add following lines to *app/client/views/app_views.coffee*
 
 ```coffeescript
-
     # Register listener
     events:
         'click .create-button': 'onCreateClicked'
@@ -298,12 +297,28 @@ Then add a listener to app view that create a send a create request to backend a
 
 NB: Field validation and error displaying are not clean. There are validation libraries that can help you to write it better and error could be displayed in a beautiful field. To keep code simple we didn't do it in this tutorial.
 
-### Backend
+### Back-end
 
+Add a new route to *config/routes.coffee*. To save the model BackboneJS send a POST request to the back-end.
+
+```coffeescript
+    map.post 'bookmarks', 'bookmarks#create'
+```
+
+Then add corresponding action to *app/controllers/bookmarks_controller.coffee*.
+
+```coffeescript
+action 'create', ->
+    Bookmark.create req.body, (err, bookmark) =>
+        if err
+            send error: true, msg: "Server error while creating bookmark.", 500
+        else
+            send bookmark
+```
 
 
 ## Delete a bookmark
 
-### Frontend
+### Front-end
 
-### Backend
+### Back-end
