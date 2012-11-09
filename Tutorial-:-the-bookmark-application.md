@@ -177,20 +177,20 @@ Let's finish by adding some styles. Add following line to */client/app/views/sty
 
 ### Backend
 
-What front end require is an URL from where it could grab the bookmark list. So let's write a resource that do this. We will locate it at "bookmarks/" path. Railway provides an easy way to do that.
+Front-end requires  an URL from where it could grabs the bookmark list. So let's write a resource that does this. We will locate it at "bookmarks/" path.
 
 First create a route like this, in *config/routes.coffee*:
 
 ```coffeescript
 exports.routes = (map) ->
-    # This line means is based on a convention that says 
+    # This line is based on a convention that says 
     # that all GET requests sent to "/bookmarks/ should be routed
     # to the action "all" written in the file 
     # "app/controllers/bookmarks_controller.coffee"
     map.get 'bookmarks', 'bookmarks#all'
 ```
 
-Then write corresponding action, in *app/controller/bookmarks_controller.coffee*: 
+Then write corresponding action in *app/controller/bookmarks_controller.coffee*: 
 
 ```coffeescript
 action 'all', ->
@@ -216,7 +216,7 @@ Here is how we define the request, *config/initializers/requets.coffee" :
 
 ```coffeescript
 all = ->
-    # That means retreive all docs and order them by title.
+    # That means retrieve all docs and order them by title.
     emit doc.title, doc
     
 Bookmark.defineRequest "all", all, (err) ->
