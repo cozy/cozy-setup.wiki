@@ -62,7 +62,7 @@ module.exports = class AppView extends View
     afterRender: ->
         @bookmarksView = new BookmarksView()
         # Add random data to check that our view-model binding works fine.
-        @bookmarksView.bookmarks.add [
+        @bookmarksView.collection.add [
             {title: "Cozy Cloud", url: "https://cozycloud.fr"}
             {title: "Cozy Blog", url: "http://blog.cozycloud.fr"}
         ]
@@ -81,12 +81,9 @@ module.exports = class BookmarksView extends ViewCollection
     # This is the class that will be used to create view needed to render models
     view: BookmarkView
 
-    # This is the class that will be used to create our collection
-    collection: BookmarkCollection
-We recommend that you
     # When we create the bookmark collection, we link it with current view.
     initialize: ->
-        @bookmarks = new @collection @
+        @collection = new BookmarkCollection @
 ```
 
 Now we have a view to link with our collection (that we have not coded yet). Each line of our list 
@@ -236,10 +233,21 @@ Bookmark = define 'Bookmark', ->
     property 'title', String
     property 'url', String
 ```
-
-
 ### Link front-end and backend
 
+To finish the first part of this tutorial we need to display data served by backend in our User Interface. For that we just have to modify *app/views/app_view.coffee*:
+
+```coffeescript
+    afterRender: ->
+        @bookmarksView = new BookmarksView()
+        
+        # Show loading indicator.
+        @bookmarksView.$el.html '<em>loading...</em>'
+        
+        # User method fetch to load documents from backend and store them inside collection.
+        @bookmarksView.collection.fetch
+            success: => @bookmarksView.$el.find('em').remove()
+```
 
 ## Create a bookmark
 
