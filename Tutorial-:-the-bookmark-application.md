@@ -321,4 +321,42 @@ action 'create', ->
 
 ### Front-end
 
+```coffeescript
+    events:
+        'click .delete-button': 'onDeleteClicked'
+                                       
+    onDeleteClicked: ->
+        @$('.delete-button').html "deleting..."
+        @model.destroy
+            success: => @destroy()
+            error: =>
+                alert "Server error occured, bookmark was not deleted."
+                @$('.delete-button').html "delete"
+```
+
 ### Back-end
+
+```coffeescript
+    map.del 'bookmarks/:id', 'bookmarks#destroy'
+```
+
+```coffeescript
+before ->
+  Bookmark.find req.params.id, (err, bookmark) =>
+    if err or !bookmark
+      send error: true, msg: "Bookmark not found", 404
+    else
+      @bookmark = bookmark
+      next()
+, only: ['destroy']
+```
+
+```coffeescript
+action 'destroy', ->
+    @bookmark.destroy (err) ->
+        if err
+            railway.logger.write err
+            send error: 'Cannot destroy bookmark', 500
+        else
+            send success: 'Bookmark succesfuly deleted'
+```
