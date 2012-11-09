@@ -56,6 +56,6 @@ If you want to test your app in a real production environment, we suggest you to
     coffee appmanager update myapp https://github.com/myself/myapp.git --url https://mycozy/ --password allsecret
     coffee appmanager uninstall myapp --url https://mycozy/ --password allsecret 
 
-## Tests
+## Test
 
-We recommend that you write tests before coding. Notably for the backend part. As test framework, we recommend [[Mocha|http://visionmedia.github.com/mocha/]]. Look at existing for examples !
+You should write tests before coding. Notably for the backend part. As test framework, we recommend [[Mocha|http://visionmedia.github.com/mocha/]]. Look at existing code for examples !
