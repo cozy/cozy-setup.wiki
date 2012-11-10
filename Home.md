@@ -14,7 +14,7 @@
 
 [[Helpful Resources]]
 
-[[Existing App]]
+[[Existing Apps]]
 
 ### Architecture
 
