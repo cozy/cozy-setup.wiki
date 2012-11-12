@@ -211,7 +211,7 @@ action 'all', ->
             send bookmarks
 ```
 
-Now we know that we need an "all" method in our model, *app/controller/models_controller.coffee*:
+Now we know that we need an "all" method in our model, *app/models/bookmarks_model.coffee*:
 
 ```coffeescript
 Bookmark.all = (params, callback) ->
@@ -219,7 +219,7 @@ Bookmark.all = (params, callback) ->
     # defined at application initialization.
     Bookmark.request "all", params, callback
 ```
-Here is how we define the request, *config/initializers/requets.coffee" :
+Here is how we define the request, *config/initializers/requests.coffee" :
 
 ```coffeescript
 all = ->
