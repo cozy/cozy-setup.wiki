@@ -1,3 +1,15 @@
+NB: This installation is only suited for debian like system.
+
+# Development Environment composition
+
+* NodeJS and modules (coffee-script, brunch)
+* Redis
+* CouchDB
+* Cozy Data System
+* Cozy Data Indexer
+
+# Debian/Ubuntu instructions
+
 To setup Cozy Cloud Development, install Fabric:
 
     sudo apt-get install python python-pip python-dev
