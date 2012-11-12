@@ -24,19 +24,28 @@ Or change it to your repository :
     git remote rm origin
     git remote add orgin http://github.com/mynickname/myrepo.git
 
+### 2. Install dependencies
 
-### 2. Prepare modification
+Inside your app directory, run:
+
+     npm install
+     cd client
+     npm install
+
+### 3. Prepare modification
 
 Client side requires a compilation after each modification. This painful operation can be executed automatically after each modification. For that just run following commands:
 
     cd client
     brunch w
 
-Start your application server:
+This will start a daemon that rebuild your source every time a modification occurs, so it will block your terminal.
+
+Then, start your application server:
 
     coffee server
 
-### 3. Hack it !
+### 4. Hack it !
 
 That's all. Now you're ready to modify the code and make some new great web applications ! To understand better how to modify the template read our [[tutorial|https://github.com/mycozycloud/cozy-setup/wiki/Tutorial-:-the-bookmark-application]]
 
