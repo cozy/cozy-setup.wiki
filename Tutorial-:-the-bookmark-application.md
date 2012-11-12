@@ -97,7 +97,7 @@ module.exports = class BookmarkView extends View
     # This time the html component does not exist in the dom. 
     # So, we don't refer to a DOM element, we just give 
     # class and tag names to let backbone build the component.
-    className: '.bookmark'
+    className: 'bookmark'
     tagName: 'div'
 
     # We link the model to the current view.
