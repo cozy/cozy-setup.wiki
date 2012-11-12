@@ -24,12 +24,16 @@ Now you are ready for the [[Getting Started Guide|https://github.com/mycozycloud
 #### light installation 
 * NodeJS and modules (coffee-script, brunch, stylus, railway)
 
-#### medium installation (add persistence) 
+#### medium installation
+(add persistence) 
+
 * NodeJS and modules (coffee-script, brunch, stylus, railway)
 * CouchDB
 * Cozy Data System
 
-#### full installation (add caching, indexation and data system event subscription)
+#### full installation
+(add caching, indexation and data system event subscription)
+
 * Redis
 * CouchDB
 * Cozy Data System
