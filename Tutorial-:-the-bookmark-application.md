@@ -19,7 +19,7 @@ Then if you want to see the result in production, deploy it:
 
 #### Templates
 
-To start we are going to modify our entry page. For that modify the file *client/app/views/templates/home.jade* ([[Jade|http://jade-lang.com/]] is a simple templating language inspired by [[HAML|http://haml.info/]]). Let's put our title and prepare our list.
+To start we are going to modify our entry page. Let's put our title and prepare our list. For that modify the file *client/app/views/templates/home.jade* ([[Jade|http://jade-lang.com/]] is a simple templating language inspired by [[HAML|http://haml.info/]]). .
 
 ```jade
   #content
