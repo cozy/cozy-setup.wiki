@@ -139,7 +139,7 @@ module.exports = class Bookmark extends Backbone.Model
         not @id?
 
 ```
-Now we can finish writing the bookmark part
+Now we can finish writing the collection part
 
 ```coffeescript
 Bookmark = require '../models/bookmark'
