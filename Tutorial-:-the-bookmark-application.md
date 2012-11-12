@@ -166,7 +166,7 @@ module.exports = class BookmarkCollection extends Backbone.Collection
 
 #### Style
 
-Let's finish by adding some styles. Add following line to */client/app/views/styles/application.styl*:
+Let's finish by adding some styles. Add following line to *client/app/views/styles/application.styl*:
 
 ```css
 #content
@@ -245,7 +245,7 @@ Bookmark = define 'Bookmark', ->
 ```
 ### Link front-end and backend
 
-To finish the first part of this tutorial we need to display data served by backend in our User Interface. For that we just have to modify *app/views/app_view.coffee*:
+To finish the first part of this tutorial we need to display data served by backend in our User Interface. For that we just have to modify *client/app/views/app_view.coffee*:
 
 ```coffeescript
     afterRender: ->
@@ -277,7 +277,7 @@ Modify *client/app/views/templates/home.jade*:
     div#bookmark-list
 ```
 
-Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add following lines to *client/app/views/app_views.coffee*
+Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add following lines to *client/app/views/app_view.coffee*
 
 ```coffeescript
     # Register listener
