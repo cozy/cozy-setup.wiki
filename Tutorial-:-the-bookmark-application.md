@@ -400,5 +400,5 @@ By the way all the source of this tutorial can be found [here|https://github.com
 
 ## Tests
 
-Note that, we didn't cover the test aspect in this tutorial. The purpose to not overload it with too much concepts. But keep in mind that if you need to build a robust web application, tests are mandatory.
+Note that, we didn't cover the test aspect in this tutorial. The purpose is to not overload it with too much concepts. But keep in mind that if you need to build a robust web application, tests are mandatory.
 If you think that it requires a tutorial too, feel free to contact us and we'll write one dedicated to tests.
