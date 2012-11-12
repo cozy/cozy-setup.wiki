@@ -1,12 +1,5 @@
 NB: This installation is only suited for debian like system.
 
-### Development Environment composition
-
-* NodeJS and modules (coffee-script, brunch, stylus, railway)
-* Redis
-* CouchDB
-* Cozy Data System
-* Cozy Data Indexer
 
 ### Debian/Ubuntu instructions
 
@@ -19,11 +12,29 @@ Download the script file:
 
     wget https://raw.github.com/mycozycloud/cozy-setup/master/dev/fabfile.py
 
-And in the same directory run Installation scripts:
+And in the same directory run Installation script:
 
-    fab install_dev
+    fab install_dev # or fab install_light_dev or install_medium_dev
 
 Now you are ready for the [[Getting Started Guide|https://github.com/mycozycloud/cozy-setup/wiki/Getting-started]] !
+
+
+### Development Environment composition
+
+#### light installation 
+* NodeJS and modules (coffee-script, brunch, stylus, railway)
+
+#### meidum installation 
+* NodeJS and modules (coffee-script, brunch, stylus, railway)
+* CouchDB
+* Cozy Data System
+
+#### full installation 
+* Redis
+* CouchDB
+* Cozy Data System
+* Cozy Data Indexer
+* NodeJS and modules (coffee-script, brunch, stylus, railway)
 
 
 #### About virtual machines
