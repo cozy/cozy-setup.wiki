@@ -1,6 +1,6 @@
 NB: This installation is only suited for debian like system.
 
-# Development Environment composition
+### Development Environment composition
 
 * NodeJS and modules (coffee-script, brunch)
 * Redis
@@ -8,7 +8,7 @@ NB: This installation is only suited for debian like system.
 * Cozy Data System
 * Cozy Data Indexer
 
-# Debian/Ubuntu instructions
+### Debian/Ubuntu instructions
 
 To setup Cozy Cloud Development, install Fabric:
 
