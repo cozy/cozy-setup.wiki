@@ -2,7 +2,7 @@ NB: This installation is only suited for debian like system.
 
 ### Development Environment composition
 
-* NodeJS and modules (coffee-script, brunch)
+* NodeJS and modules (coffee-script, brunch, stylus, railway)
 * Redis
 * CouchDB
 * Cozy Data System
