@@ -1,3 +1,10 @@
+
+## Schema
+
+![Cozy Cloud Architecture Diagram](https://www.cozycloud.cc/media/images/wiki/archi_cozy_app.png)
+
+## Principle
+
 All applications you deploy in your Cozy Cloud are web applications, so keep in mind you can build it your own way. You will find here the way we make our app at Cozy Cloud.
 
 For now, all apps for Cozy Cloud must be written on top of NodeJS.
@@ -12,8 +19,8 @@ Backend provides only a data API which give access to resources through HTTP req
 
 ### MVCC ([Backbone](http://backbonejs.org/))
 
-The front-end is fully written in Javascript and aims to be displayed in a browser.
-Our front-end is based on the Model View Collection Controller pattern, it means you separate your view (html templates) from the logic (controller) and the data (model + collection). There is also object called routers to manage history and URL hash.
+The front-end is fully written with Javascript and aims to be displayed in a browser.
+Our front-end is based on the Model View Collection Controller pattern, it means you separate your view (html templates) from the logic (controller) and the data (model + collection). There is also objects called routers to manage history and URL hash.
 
 ### Styles ([Bootstrap Twitter](http://twitter.github.com/bootstrap/))
 
