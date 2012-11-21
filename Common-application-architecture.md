@@ -1,11 +1,10 @@
-
 ## Schema
 
 ![Cozy Cloud Architecture Diagram](https://www.cozycloud.cc/media/images/wiki/archi_cozy_app.png)
 
 ## Principle
 
-All applications you deploy in your Cozy Cloud are web applications, so keep in mind you can build it your own way. You will find here the way we make our app at Cozy Cloud.
+All applications you deploy in your Cozy Cloud are web applications, so keep in mind you can build it your own way. What you will find here is simply the way we make our app at Cozy Cloud. 
 
 For now, all apps for Cozy Cloud must be written on top of NodeJS.
 
