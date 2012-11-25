@@ -15,3 +15,9 @@ repo : https://github.com/mycozycloud/cozy-todos
 A Mail Aggregator (an online "Thunderbird")
 
 repo : https://github.com/mycozycloud/cozy-mails
+
+## Cozy BookMarks
+
+A Bookmark Manager
+
+repo : https://github.com/Piour/cozy-bookmarks
