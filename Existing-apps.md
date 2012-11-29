@@ -1,26 +1,26 @@
-# Maintained by Cozy Cloud
+## Maintained by Cozy Cloud
 
-## Cozy Notes
+### Cozy Notes
 
 A Personal Note Manager
 
 repo : https://github.com/mycozycloud/cozy-notes
 
-## Cozy Todos
+### Cozy Todos
 
 A Todo-List Manager
 
 repo : https://github.com/mycozycloud/cozy-todos
 
-## Cozy Mails
+### Cozy Mails
 
 A Mail Aggregator (an online "Thunderbird")
 
 repo : https://github.com/mycozycloud/cozy-mails
 
-# External contributions
+## Maintained by external contributors
 
-## Cozy BookMarks
+### Cozy BookMarks
 
 A Bookmark Manager
 
