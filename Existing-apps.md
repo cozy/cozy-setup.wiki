@@ -1,3 +1,5 @@
+# Maintained by Cozy Cloud
+
 ## Cozy Notes
 
 A Personal Note Manager
@@ -15,6 +17,8 @@ repo : https://github.com/mycozycloud/cozy-todos
 A Mail Aggregator (an online "Thunderbird")
 
 repo : https://github.com/mycozycloud/cozy-mails
+
+# External contributions
 
 ## Cozy BookMarks
 
