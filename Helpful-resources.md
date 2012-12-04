@@ -23,6 +23,7 @@ NodeJS
 * http://howtonode.org/
 * http://docs.nodejitsu.com/
 * http://book.mixu.net/
+* http://www.smartjava.org/content/tutorial-nodejs-and-expressjs-part-i-getting-started
 
 CouchDB
 
