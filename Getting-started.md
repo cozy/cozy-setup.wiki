@@ -59,17 +59,15 @@ Change *client/app/assets/icons/main_icon.png* and *client/app/assets/favicon.ic
 
 Make your app available through a public git repository and use the Cozy Home Application Manager to deploy your app and see the result.
 
-If you want to test your app in a real production environment, we suggest you to build a vm with Vagrant and install the full Cozy stack on it. Then use the appmanager.coffee script to install/uninstall/update apps from the command line.
+If you want to test your app in a real production environment, we suggest you to build a vm with Vagrant and install the full Cozy stack on it. Then use the cozy manager to install/uninstall/update apps from the command line.
 
     # Setup
-    wget https://raw.github.com/mycozycloud/cozy-setup/master/appmanager.coffee
-    wget https://raw.github.com/mycozycloud/cozy-setup/master/package.json
-    npm install
+    sudo npm install cozy
 
     # Run
-    coffee appmanager install myapp https://github.com/myself/myapp.git --url https://mycozy/ --password allsecret
-    coffee appmanager update myapp https://github.com/myself/myapp.git --url https://mycozy/ --password allsecret
-    coffee appmanager uninstall myapp --url https://mycozy/ --password allsecret 
+    cozy install myapp https://github.com/myself/myapp.git --url https://mycozy/ --password allsecret
+    cozy update myapp https://github.com/myself/myapp.git --url https://mycozy/ --password allsecret
+    cozy uninstall myapp --url https://mycozy/ --password allsecret 
 
 ## Test
 
