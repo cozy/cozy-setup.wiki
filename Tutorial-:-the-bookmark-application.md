@@ -280,6 +280,10 @@ Modify *client/app/views/templates/home.jade*:
 Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add following lines to *client/app/views/app_view.coffee*
 
 ```coffeescript
+    # Add the new required module: Bookmark
+    Bookmark = require '../models/bookmark_model'
+
+
     # Register listener
     events:
         'click .create-button': 'onCreateClicked'
