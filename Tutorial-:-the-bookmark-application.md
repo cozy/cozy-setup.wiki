@@ -110,7 +110,7 @@ module.exports = class BookmarkView extends View
         template @getRenderData()
 ```
 
-That last view requires another template, *client/app/views/template/bookmark.jade* :
+That last view requires another template, *client/app/views/templates/bookmark.jade* :
 
 ```jade
 .title #{model.title}
