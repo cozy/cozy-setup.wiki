@@ -35,7 +35,7 @@ and change title in *client/app/assets/index.html*. Why is there an html file ? 
 
 #### Views
 
-Let's write our main view (explainations as comments), *client/app/views/view.coffee*:
+Let's write our main view (explainations as comments), *client/app/views/app_view.coffee*:
 
 ```coffeescript
 # This is where we import required modules
