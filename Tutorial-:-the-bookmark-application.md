@@ -197,7 +197,7 @@ exports.routes = (map) ->
     map.get 'bookmarks', 'bookmarks#all'
 ```
 
-Then write corresponding action in *app/controller/bookmarks_controller.coffee*: 
+Then write corresponding action in *app/controllers/bookmarks_controller.coffee*: 
 
 ```coffeescript
 action 'all', ->
