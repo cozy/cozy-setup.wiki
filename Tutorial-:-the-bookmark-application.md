@@ -127,11 +127,7 @@ Let's write the bookmark model,  *client/app/models/bookmark_model.coffee*:
 module.exports = class Bookmark extends Backbone.Model
     # This field is required to know from where data should be loaded.
     # We'll cover it better in the backend part.
-    url: 'bookmarks'
-
-    # If model has an id, its url is updated.
-    initialize: ->
-        @url += "/#{@id}"
+    rootUrl: 'bookmarks'
 
     # A model is considered as new if it has no ID (useful for save operation 
     # to determine it its a creation or an update).
