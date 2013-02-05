@@ -142,7 +142,7 @@ module.exports = class Bookmark extends Backbone.Model
 Now we can finish writing the collection part, *client/app/collections/bookmark_collection.coffee*
 
 ```coffeescript
-Bookmark = require '../models/bookmark'
+Bookmark = require '../models/bookmark_model'
 
 module.exports = class BookmarkCollection extends Backbone.Collection
     # Model that will be contained inside the collection.
