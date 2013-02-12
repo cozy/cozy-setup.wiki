@@ -23,8 +23,8 @@ It is important to understand that the development environment is **NOT** a full
 
 For ubuntu users:
 
-   apt-get install virtualbox ruby gem
-   gem install vagrant
+    apt-get install virtualbox ruby gem
+    gem install vagrant
 
 Open a terminal and create a folder to hold the virtual machine.
 ```
