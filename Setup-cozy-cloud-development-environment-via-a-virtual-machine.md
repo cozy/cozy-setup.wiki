@@ -86,7 +86,7 @@ More information about Vagrant packaging [[here|http://docs.vagrantup.com/v1/doc
 ## Testing the virtual machine
 To check that everything is working properly, start the VM and open your browser.
 The following URLs should all be accessible:
-* [[http://localhost:9101]] # the data system
-* [[http://localhost:6379]] # Redis
-* [[http://localhost:5984]] # Couchdb
-* [[http://localhost:9104]] # Cozy Home
+* [[http://localhost:9101]] (the data system)
+* [[http://localhost:6379]] (Redis)
+* [[http://localhost:5984]] (Couchdb)
+* [[http://localhost:9104]] (Cozy Home)
