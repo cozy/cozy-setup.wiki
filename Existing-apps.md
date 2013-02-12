@@ -25,3 +25,10 @@ repo : https://github.com/mycozycloud/cozy-mails
 A Bookmark Manager
 
 repo : https://github.com/Piour/cozy-bookmarks
+
+
+### Cozy BookMarks
+
+A Bookmark Manager
+
+repo : https://github.com/Piour/cozy-feeds
