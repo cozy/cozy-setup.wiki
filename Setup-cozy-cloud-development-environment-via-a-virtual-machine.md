@@ -57,16 +57,16 @@ vagrant init precise64
 vagrant up
 ```
 
-###### 2.Install the software stack
+###### 2.Edit the configuration
+Vagrant configuration is described in the Vagrantfile. Here is the Vagrantfile we recommend to use [ADD LINK HERE].
+For more information about Vagrantfile, [[read its documentation|http://docs.vagrantup.com/v1/docs/vagrantfile.html]].
+
+###### 3.Install the software stack
 ```
 # You will be asked for a password, use "vagrant"
 fab -H vagrant@192.168.33.10 install_dev
 ```
 The development environment has been installed. To check if everything is working properly, please refer to the "Testing the virtual machine" section at the end of this page.
-
-###### 3.Edit the configuration
-Vagrant configuration is described in the Vagrantfile. Here is the Vagrantfile we recommend to use with your virtual machine [ADD LINK HERE].
-For more information about Vagrantfile, [[read its documentation|http://docs.vagrantup.com/v1/docs/vagrantfile.html]].
 
 ###### 4.Packaging the box
 Now you have built a virtual machine with everything you need in it, you can make it reusable thanks to Vagrant.
