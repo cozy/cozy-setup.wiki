@@ -59,16 +59,8 @@ vagrant up
 
 ###### 2.Install the software stack
 ```
-# A password will be required each time you start a command. Use "vagrant"
-fab -H vagrant@192.168.33.10 install_tools
-fab -H vagrant@192.168.33.10 install_node08
-fab -H vagrant@192.168.33.10 install_couchdb
-fab -H vagrant@192.168.33.10 install_redis
-fab -H vagrant@192.168.33.10 pre_install
-fab -H vagrant@192.168.33.10 install_haibu
-fab -H vagrant@192.168.33.10 install_data_system
-fab -H vagrant@192.168.33.10 install_indexer
-fab -H vagrant@192.168.33.10 install_apps
+# You will be asked for a password, use "vagrant"
+fab -H vagrant@192.168.33.10 install_dev
 ```
 The development environment has been installed. To check if everything is working properly, please refer to the "Testing the virtual machine" section at the end of this page.
 
@@ -91,4 +83,5 @@ To check that everything is working properly, start the VM and open your browser
 The following URLs should all be accessible:
 * [[http://localhost:9101]] # the data system
 * [[http://localhost:9102]] # 
+* [[http://localhost:]] # Redis
 * To be completed...
