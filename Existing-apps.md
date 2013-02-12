@@ -39,4 +39,4 @@ repo : https://github.com/Piour/cozy-feeds
 
 A bank account manager (for French people only...)
 
-repo : https://github.com/frankrousseau/cozy-boonk
+repo : https://github.com/frankrousseau/boonk
