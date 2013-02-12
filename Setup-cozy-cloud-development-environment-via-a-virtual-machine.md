@@ -21,6 +21,11 @@ It is important to understand that the development environment is **NOT** a full
 * Download VirtualBox, a free and open-source software Vagrant uses to power virtual machines at [[https://www.virtualbox.org/wiki/Downloads]] and install it.
 * Download the latest version of Vagrant at [[http://downloads.vagrantup.com/]] and install it.
 
+For ubuntu users:
+
+   apt-get install virtualbox ruby gem
+   gem install vagrant
+
 Open a terminal and create a folder to hold the virtual machine.
 ```
 mkdir cozy-dev && cd cozy-dev
