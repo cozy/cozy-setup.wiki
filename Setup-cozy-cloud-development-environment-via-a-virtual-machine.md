@@ -27,7 +27,7 @@ mkdir cozy-dev && cd cozy-dev
 ```
 We are going to deploy a virtual machine here thanks to Vagrant. Keep the [[documentation|http://docs.vagrantup.com/v1/docs/getting-started/index.html]] with you while running the commands, it will help you if you are not used to Vagrant yet.
 ```
-vagrant box add cozycloud-dev http://domain/cozycloud-dev.box
+vagrant box add cozycloud-dev http://files.cozycloud.cc/cozycloud-dev.box
 vagrant init cozycloud-dev
 vagrant up
 ```
@@ -82,6 +82,6 @@ More information about Vagrant packaging [[here|http://docs.vagrantup.com/v1/doc
 To check that everything is working properly, start the VM and open your browser.
 The following URLs should all be accessible:
 * [[http://localhost:9101]] # the data system
-* [[http://localhost:9102]] # 
-* [[http://localhost:]] # Redis
-* To be completed...
+* [[http://localhost:6379]] # Redis
+* [[http://localhost:5984]] # Couchdb
+* [[http://localhost:9104]] # Cozy Home
