@@ -6,6 +6,8 @@
 
 [[Setup Cozy Cloud Development environment]]
 
+[[Setup Cozy Cloud Development environment via a virtual machine]]
+
 [[Getting Started]]
 
 [[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]]
