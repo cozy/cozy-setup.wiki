@@ -4,9 +4,9 @@
 
 ### Build your Cozy Cloud application
 
-[[Setup Cozy Cloud Development environment]]
-
 [[Setup Cozy Cloud Development environment via a virtual machine]]
+
+[[Setup Cozy Cloud Development environment]]
 
 [[Getting Started]]
 
