@@ -18,6 +18,7 @@ A Mail Aggregator (an online "Thunderbird")
 
 repo : https://github.com/mycozycloud/cozy-mails
 
+
 ## Maintained by external contributors
 
 ### Cozy BookMarks
@@ -27,8 +28,15 @@ A Bookmark Manager
 repo : https://github.com/Piour/cozy-bookmarks
 
 
-### Cozy BookMarks
+### Cozy Feeds
 
-A Bookmark Manager
+A Feed Manager
 
 repo : https://github.com/Piour/cozy-feeds
+
+
+### Boonk
+
+A bank account manager (for French people only...)
+
+repo : https://github.com/frankrousseau/cozy-boonk
