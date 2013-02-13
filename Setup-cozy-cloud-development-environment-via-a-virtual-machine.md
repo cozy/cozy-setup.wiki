@@ -32,7 +32,7 @@ mkdir cozy-dev && cd cozy-dev
 ```
 We are going to deploy a virtual machine here thanks to Vagrant. Keep the [[documentation|http://docs.vagrantup.com/v1/docs/getting-started/index.html]] with you while running the commands, it will help you if you are not used to Vagrant yet.
 ```
-vagrant box add cozycloud-dev http://files.cozycloud.cc/cozycloud-dev.box
+vagrant box add cozycloud-dev https://www.cozycloud.cc/media/cozycloud-dev-0.1.0.box
 vagrant init cozycloud-dev
 vagrant up
 ```
