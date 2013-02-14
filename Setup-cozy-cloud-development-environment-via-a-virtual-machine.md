@@ -63,7 +63,7 @@ vagrant up
 ```
 
 ###### 2.Edit the configuration
-Vagrant configuration is described in the Vagrantfile. Here is the Vagrantfile we recommend to use [ADD LINK HERE].
+Vagrant configuration is described in the Vagrantfile. Here is the [[Vagrantfile we recommend to use|https://github.com/mycozycloud/cozy-setup/blob/master/dev/Vagrantfile]].
 For more information about Vagrantfile, [[read its documentation|http://docs.vagrantup.com/v1/docs/vagrantfile.html]].
 
 ###### 3.Install the software stack
