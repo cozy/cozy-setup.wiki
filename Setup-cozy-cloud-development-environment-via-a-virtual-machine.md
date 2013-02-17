@@ -2,10 +2,6 @@ You don’t want to bother installing all the software needed on your computer b
 
 Have a look at [[Vagrant|http://vagrantup.com/]], it's an easy-to-learn tool to manage virtual machines. The following part will explain how you can use Vagrant to start writing code in less than 5 minutes!
 
-You have two documented options:
-* Using the ready-to-rock Vagrant box we have packaged just for you with everything you need to make apps
-* Building your virtual machine by yourself
-
 ***
 
 First, let's have a look at the environment composition.
