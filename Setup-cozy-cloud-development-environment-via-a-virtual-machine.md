@@ -67,7 +67,7 @@ For more information about Vagrantfile, [[read its documentation|http://docs.vag
 # You will be asked for a password, use "vagrant"
 fab -H vagrant@192.168.33.10 install_dev
 ```
-The development environment has been installed. To check if everything is working properly, please refer to the "Testing the virtual machine" section at the end of this page.
+The software stack is now installed.
 
 ###### 4. Updating CouchDB and Redis configuration
 In order to be able to access CouchDB and Redis from your local system, you need to modify their configuration.
@@ -81,6 +81,8 @@ In order to be able to access CouchDB and Redis from your local system, you need
 * edit the file: /etc/redis/cozy.conf
 * find the following line: "bind 127.0.0.1"
 * replace it with: "bind 0.0.0.0"
+
+The development environment has been installed. To check if everything is working properly, please refer to the "Testing the virtual machine" section at the end of this page.
 
 ###### 5.Packaging the box
 Now you have built a virtual machine with everything you need in it, you can make it reusable thanks to Vagrant.
