@@ -1,17 +1,16 @@
 You don’t want to bother installing all the software needed on your computer but you still want to develop a web application for CozyCloud? Then you will a need virtual machine.
 
-Have a look at [[Vagrant|http://vagrantup.com/]], it's an easy-to-learn tool to manage virtual machines. The following part will explain how you can use Vagrant to start writing code in less than 5 minutes!
+Have a look at [[Vagrant|http://vagrantup.com/]], it's an easy-to-learn tool to manage virtual machines. The following sections will explain how you can use Vagrant to start writing code in less than 5 minutes!
 
 ***
 
-First, let's have a look at the environment composition.
 It is important to understand that the development environment is **NOT** a fully functional CozyCloud. It will settle for you everything you need to make applications but will skip the constraints you don't need (ie: authentification). Here are the required softwares:
 
 * NodeJS and some modules (coffee-script, brunch, stylus, railway/compound)
-* CouchDB (for the persistence)
-* Cozy Data System (for the persistence)
-* Cozy Data Indexer (for the indexation)
-* Redis (for the data system event subscription)
+* CouchDB (persistence management)
+* Cozy Data System (persistence management)
+* Cozy Data Indexer (indexation)
+* Redis (data system event subscription)
 
 ## Getting ready in 5 minutes
 * Download VirtualBox, a free and open-source software Vagrant uses to power virtual machines at [[https://www.virtualbox.org/wiki/Downloads]] and install it.
