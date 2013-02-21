@@ -101,3 +101,8 @@ The following URLs should all be accessible:
 * [[http://localhost:9101]] (Data System)
 * [[http://localhost:5984]] (Couchdb)
 * [[http://localhost:6379]] (Redis, just check something's happening when you try to access this URL)
+
+You can also use the CozyManager to perform those checks.
+```
+cozy dev:vm-status
+```
