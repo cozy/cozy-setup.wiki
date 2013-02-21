@@ -42,7 +42,7 @@ This is how we set up the ready-to-dev base box for Vagrant. You can do it by yo
 To run the installation on the virtual machine, you need to:
 * Install [[Python|http://www.python.org/getit/]]
 * Install [[Pip, a package manager for Python|http://www.pip-installer.org/en/latest/installing.html]]
-* Fabric and Fabtools
+* Install Fabric and Fabtools
 ```
 sudo pip install fabric 
 sudo pip install git+https://github.com/frankrousseau/fabtools.git
