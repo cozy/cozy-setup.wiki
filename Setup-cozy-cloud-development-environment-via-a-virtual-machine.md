@@ -25,13 +25,14 @@ Open a terminal and create a folder to hold the virtual machine.
 ```
 mkdir cozy-dev && cd cozy-dev
 ```
-We are going to deploy a virtual machine here thanks to Vagrant. Keep the [[documentation|http://docs.vagrantup.com/v1/docs/getting-started/index.html]] with you while running the commands, it will help you if you are not used to Vagrant yet.
+
+The [[CozyManager|https://github.com/mycozycloud/cozy-manager]] wraps those commands so you don't have to bother with Vagrant anymore:
 ```
-vagrant box add cozycloud-dev https://www.cozycloud.cc/media/cozycloud-dev-0.1.0.box
-vagrant init cozycloud-dev
-vagrant up
+cozy dev:init
+cozy dev:start
+cozy dev:vm-status
 ```
-To ensure everything is working properly, please refer to the "Testing the virtual machine" section at the end of this page.
+More informations about the CozyManager on [[its wiki|https://github.com/mycozycloud/cozy-manager/wiki]].
 
 Now you should have a virtual machine up and running. You can [[read our guide to get started|https://github.com/mycozycloud/cozy-setup/wiki/Getting-started]] and make awesome stuff for CozyCloud!
 
