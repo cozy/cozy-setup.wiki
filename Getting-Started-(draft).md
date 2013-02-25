@@ -1,42 +1,46 @@
 ## Your first application
 
-### 0. Setup development environment
+### 0. Setup the development environment
 
-Install required technologies: Node.js, Coffeescript and Brunch.
+First, you need to install required technologies: [[Node.js|http://nodejs.org/]], [[Coffeescript|http://coffeescript.org/#installation]] and [[Brunch|http://brunch.io/]].
 
-
-
-We have created a CLI tool to ease your life when developing applications for CozyCloud: the [[https://github.com/mycozycloud/cozy-manager/|Cozy Manager]] ([[documentation|hhttps://github.com/mycozycloud/cozy-manager/wiki]]). To install it, just run the following command:
+We have created a CLI tool to ease your life when developing applications for CozyCloud: the [[Cozy Manager|https://github.com/mycozycloud/cozy-manager/]] ([[documentation|https://github.com/mycozycloud/cozy-manager/wiki]]). To install it, just run the following command:
 
 ```
 npm install cozy -g
 ```
-Build
+Then build the environment (you need VirtualBox and Vagrant to use these):
+```
 cd cozy-applications/
 cozy dev:init
 cozy dev:start
-
+```
 Check that all services are running:
-
-    cozy dev:vm-status
-
+```
+cozy dev:vm-status
+```
 
 For more details, read the "[[Setup a development environment via a virtual machine|Setup Cozy Cloud Development environment via a virtual machine]]"
 
 ### 1. Get the template
 
 You can use the Cozy manager to set up a new project:
-	cozy new my-new-awesome-project --github yourgithubname
-
-This command will create the project skeleton and install the dependencies on your local system and create the associated git repository on github. Yes, you need a github account if you want to deploy it in a CozyCloud.
+```
+cozy new my-new-awesome-project --github yourgithubname
+```
+This command will create the project skeleton and install the dependencies on your local system and create the associated git repository on github. Yes, you need a github account if you want to deploy the application into a CozyCloud instance.
 
 ### 2. Prepare your development environment
 
 Open two terminals:
 * The first one will run the server:
+```
 cd my-new-awesome-project && coffee server.coffee
+```
 * The second one will run brunch:
+```
 cd my-new-awesome-project/client && brunch w
+```
 Client side requires a compilation after each modification. This painful operation can be executed automatically after each modification thanks to Brunch.
 
 ### 3. Hack it !
