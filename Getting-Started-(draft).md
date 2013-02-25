@@ -11,12 +11,15 @@ We have created a CLI tool to ease your life when developing applications for Co
 ```
 npm install cozy -g
 ```
-
-```
+Build
 cd cozy-applications/
+cozy dev:init
 cozy dev:start
-cozy dev:vm-status
-```
+
+Check that all services are running:
+
+    cozy dev:vm-status
+
 
 For more details, read the "[[Setup a development environment via a virtual machine|Setup Cozy Cloud Development environment via a virtual machine]]"
 
