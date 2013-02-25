@@ -28,6 +28,7 @@ mkdir cozy-dev && cd cozy-dev
 
 The [[CozyManager|https://github.com/mycozycloud/cozy-manager]] wraps those commands so you don't have to bother with Vagrant anymore:
 ```
+npm install -g cozy
 cozy dev:init
 cozy dev:start
 cozy dev:vm-status
