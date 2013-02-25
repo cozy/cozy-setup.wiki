@@ -11,11 +11,13 @@ Start by opening the following documentation in your browser:
 * [[Jade|http://jade-lang.com/]]
 
 We have created a CLI tool to ease your life when developing applications for CozyCloud: the [[https://github.com/mycozycloud/cozy-manager/|Cozy Manager]] ([[documentation|hhttps://github.com/mycozycloud/cozy-manager/wiki]]). To install it, just run the following command:
+
 ```
 npm install cozy -g
 ```
 
 NB : If you use Vagrant (see [Setup a development environment|Setup Cozy Cloud Development environment]] for more information), don’t forget to start the virtual machine.
+
 ```
 cd cozy-applications/
 cozy dev:start
