@@ -2,6 +2,10 @@
 
 ### 0. Setup development environment
 
+Install required technologies: Node.js, Coffeescript and Brunch.
+
+
+
 We have created a CLI tool to ease your life when developing applications for CozyCloud: the [[https://github.com/mycozycloud/cozy-manager/|Cozy Manager]] ([[documentation|hhttps://github.com/mycozycloud/cozy-manager/wiki]]). To install it, just run the following command:
 
 ```
