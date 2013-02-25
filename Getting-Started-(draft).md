@@ -22,7 +22,7 @@ cozy dev:vm-status
 
 For more details, read the "[[Setup a development environment via a virtual machine|Setup Cozy Cloud Development environment via a virtual machine]]"
 
-### 1. Get the template
+### 1. Initialize your project
 
 You can use the Cozy manager to set up a new project:
 ```
@@ -30,7 +30,7 @@ cozy new my-new-awesome-project --github yourgithubname
 ```
 This command will create the project skeleton and install the dependencies on your local system and create the associated git repository on github. Yes, you need a github account if you want to deploy the application into a CozyCloud instance.
 
-### 2. Prepare your development environment
+### 2. Prepare for developments
 
 Open two terminals:
 * The first one will run the server:
