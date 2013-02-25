@@ -1,14 +1,6 @@
 ## Your first application
 
-### 0. Get the required tools
-
-Read the "[[Setup a development environment|Setup Cozy Cloud Development environment]]" section before starting development. In a few words, developing a Cozy application requires CouchDB, Cozy Data System, Git, NodeJS, Coffeescript, Stylus and Brunch.
-
-Start by opening the following documentation in your browser:
-* [[NodeJS|http://nodejs.org/api/]]
-* [[CoffeeScript|http://coffeescript.org/]]
-* [[Stylus|http://learnboost.github.com/stylus/]]
-* [[Jade|http://jade-lang.com/]]
+### 0. Setup development environment
 
 We have created a CLI tool to ease your life when developing applications for CozyCloud: the [[https://github.com/mycozycloud/cozy-manager/|Cozy Manager]] ([[documentation|hhttps://github.com/mycozycloud/cozy-manager/wiki]]). To install it, just run the following command:
 
@@ -23,6 +15,8 @@ cd cozy-applications/
 cozy dev:start
 cozy dev:vm-status
 ```
+
+For more details, read the "[[Setup a development environment via a virtual machine|Setup Cozy Cloud Development environment via a virtual machine]]"
 
 ### 1. Get the template
 
