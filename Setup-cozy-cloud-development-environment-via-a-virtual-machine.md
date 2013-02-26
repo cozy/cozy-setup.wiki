@@ -50,7 +50,7 @@ sudo pip install fabric
 sudo pip install git+https://github.com/frankrousseau/fabtools.git
 ```
 
-### 1.Initialize the Vagrant instance
+### 1.Initializing the Vagrant instance
 ```
 git clone https://github.com/mycozycloud/cozy-setup.git cozy-packaging
 cd cozy-packaging
@@ -59,18 +59,27 @@ vagrant init precise64
 vagrant up
 ```
 
-### 2.Edit the configuration
+### 2.Editing the Vagrant configuration
 Vagrant configuration is described in the Vagrantfile. Here is the [[Vagrantfile we recommend to use|https://github.com/mycozycloud/cozy-setup/blob/master/dev/Vagrantfile]].
 For more information about Vagrantfile, [[read its documentation|http://docs.vagrantup.com/v1/docs/vagrantfile.html]].
 
-### 3.Install the software stack
+### 3.Installing the software stack
 ```
 # You will be asked for a password, use "vagrant"
 fab -H vagrant@192.168.33.10 install_dev
 ```
 The software stack is now installed.
 
-### 4. Updating CouchDB and Redis configuration
+### 4. Updating the VM configuration
+
+##### Setting up the log files
+```
+sudo -u cozy mkdir /home/cozy/logs
+sudo -u cozy ln -s /var/log/redis/redis-cozy.log /home/cozy/logs/redis.log
+sudo -u cozy ln -s /usr/local/var/log/couchdb/couch.log /home/cozy/logs/couch.log
+```
+
+##### Accessing CouchDB and Redis from the the local system
 In order to be able to access CouchDB and Redis from your local system, you need to modify their configuration.
 
 ######CouchDB
@@ -85,7 +94,15 @@ In order to be able to access CouchDB and Redis from your local system, you need
 
 The development environment has been installed. To check if everything is working properly, please refer to the "Testing the virtual machine" section at the end of this page.
 
-### 5.Packaging the box
+### 5.Cleaning the box
+Before packaging the box we need to clean the installation in order to lower its disk space.
+```
+sudo rm -rf /home/cozy/tmp
+```
+
+**Any contribution to help us here will be highly appreciated**
+
+### 6.Packaging the box
 Now you have built a virtual machine with everything you need in it, you can make it reusable thanks to Vagrant.
 ```
 cd cozy-packaging/
