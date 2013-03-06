@@ -72,11 +72,23 @@ The software stack is now installed.
 
 ### 4. Updating the VM configuration
 
-##### Setting up the log files
+##### Edit couchdb log file target
+Couchdb needs a special treatment because (for an unknown reason) the file can't be read from "tail -f".
+* run the following commands:
+```
+sudo mkdir /var/log/couchdb
+sudo chown couchdb:couchdb /var/log/couchdb
+```
+* edit the file: /usr/local/etc/couchdb/local.ini
+* find the [log] section
+* add the following: file = /var/log/couchdb/couchdb.log
+
+##### Centralizing the log files
 ```
 sudo -u cozy mkdir /home/cozy/logs
 sudo -u cozy ln -s /var/log/redis/redis-cozy.log /home/cozy/logs/redis.log
-sudo -u cozy ln -s /usr/local/var/log/couchdb/couch.log /home/cozy/logs/couch.log
+sudo -u cozy ln -s /var/log/couchdb/couchdb.log /home/cozy/logs/couchdb.log
+sudo -u cozy ln -s /home/cozy/cozy-setup/nodes_modules/haibu/local/cozy/data-system/cozy-data-system/log/production.log /home/cozy/logs/data-system.log
 ```
 
 ##### Accessing CouchDB and Redis from the the local system
