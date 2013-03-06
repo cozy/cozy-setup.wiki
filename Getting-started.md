@@ -49,6 +49,8 @@ That's all. Now you are ready to do your first modifications and make some new g
 
 Database is already configured. To take advantage of Cozy Data system write your schema in the file db/schema.coffee then refer to the [[Cozy Adapter README|https://github.com/mycozycloud/jugglingdb-cozy-adapter/blob/master/README.md]].
 
+NB: We provide a little web UI to see the main logs of the Cozy Cloud daemons. Just connect to http://localhost:9099/ for this.
+
 #### Customize
 
 Change *client/app/assets/icons/main_icon.png* and *client/app/assets/favicon.ico* to customize the icons of your app.
