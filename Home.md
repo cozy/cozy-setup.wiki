@@ -8,6 +8,8 @@
 
 [[Tutorial : The Bookmark Application]]
 
+[[How to persist data in the database]]
+
 [[Helpful Resources]]
 
 [[Existing Apps]]
