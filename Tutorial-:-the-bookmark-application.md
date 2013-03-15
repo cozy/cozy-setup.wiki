@@ -11,7 +11,11 @@ After each operation you should commit your code. For your information, to deplo
 
 Then if you want to see the result in production, deploy it:
 
-    coffee appmanager install myapp https://github.com/mycozycloud/cozy-tutorial.git --url https://33.33.33.10/ --password allsecret
+    cozy deploy
+
+or if you didn't set your deploy configuration:
+
+    cozy install myapp https://github.com/mycozycloud/cozy-tutorial.git --url https://33.33.33.10/
 
 ## Display Bookmark list
 
