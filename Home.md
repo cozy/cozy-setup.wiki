@@ -14,8 +14,6 @@
 
 [[Existing Apps]]
 
-[[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]]
-
 [[Setup Cozy Cloud Development environment via a virtual machine]]
 
 ### Architecture
