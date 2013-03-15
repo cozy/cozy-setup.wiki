@@ -277,36 +277,37 @@ Modify *client/app/views/templates/home.jade*:
     div#bookmark-list
 ```
 
-Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add following lines to *client/app/views/app_view.coffee*
+Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add the following line to the top of *client/app/views/app_view.coffee*
 
 ```coffeescript
     # Add the new required module: Bookmark
     Bookmark = require '../models/bookmark_model'
 
+ Add following lines to the bottom of *client/app/views/app_view.coffee*
 
-    # Register listener
-    events:
-        'click .create-button': 'onCreateClicked'
+        # Register listener
+        events:
+            'click .create-button': 'onCreateClicked'
 
-   onCreateClicked: =>
-        # Grab field data
-        title = $('.title-field').val()
-        url = $('.url-field').val()
+       onCreateClicked: =>
+            # Grab field data
+            title = $('.title-field').val()
+            url = $('.url-field').val()
 
-        # Validate that data are ok.
-        if title?.length > 0 and url?.length > 0
-            # Create a new model
-            bookmark = new Bookmark
-                title: title
-                url: url
+            # Validate that data are ok.
+            if title?.length > 0 and url?.length > 0
+                # Create a new model
+                bookmark = new Bookmark
+                    title: title
+                    url: url
             
-            # Save it through collection, this will automatically add it to the 
-            # current list when request finishes.
-            @bookmarksView.collection.create bookmark,
-                success: => alert "bookmark added"
-                error: => alert "Server error occured, bookmark was not saved"
-        else
-            alert 'Both fields are required'
+                # Save it through collection, this will automatically add it to the 
+                # current list when request finishes.
+                @bookmarksView.collection.create bookmark,
+                    success: => alert "bookmark added"
+                    error: => alert "Server error occured, bookmark was not saved"
+            else
+                alert 'Both fields are required'
 ```
 
 NB: Field validation and error displaying are not clean. There are validation libraries that can help you to write it better and error could be displayed in a beautiful field. To keep code simple we didn't do it in this tutorial.
