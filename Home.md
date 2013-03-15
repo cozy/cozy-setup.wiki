@@ -18,8 +18,6 @@
 
 [[Setup Cozy Cloud Development environment via a virtual machine]]
 
-[[Setup Cozy Cloud Development environment]]
-
 ### Architecture
 
 [[Cozy Architecture]]
