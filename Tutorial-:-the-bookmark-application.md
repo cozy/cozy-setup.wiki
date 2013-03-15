@@ -282,9 +282,11 @@ Then add a listener to app view that create a send a create request to backend a
 ```coffeescript
     # Add the new required module: Bookmark
     Bookmark = require '../models/bookmark_model'
+```
 
- Add following lines to the bottom of *client/app/views/app_view.coffee*
+Add the following lines to the bottom of *client/app/views/app_view.coffee*
 
+```coffeescript
         # Register listener
         events:
             'click .create-button': 'onCreateClicked'
