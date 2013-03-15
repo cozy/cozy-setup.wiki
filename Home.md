@@ -8,7 +8,7 @@
 
 [[Tutorial : The Bookmark Application]]
 
-[[How to persist data in the database]]
+[[How to persist data, index or files in the database]]
 
 [[Helpful Resources]]
 
