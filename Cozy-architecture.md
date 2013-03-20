@@ -10,7 +10,7 @@
 
 [Haibu](https://github.com/nodejitsu/haibu) is the tool used by your Cozy Cloud to install, start and stop applications. It can run applications you build and runs the Cozy Cloud stack : Proxy, Home and Data System.
 
-### Proxy 
+### [[Proxy|https://github.com/mycozycloud/cozy-proxy/wiki]]
 
 It's the gate for user requests to access to the Cozy Platform, it handles authentication and redirects incoming requests to the right application. It can be reset dynamically via an HTTP request. When reset, it takes application data from home app and rebuild all its routes from them.
 
