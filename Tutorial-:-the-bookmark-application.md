@@ -214,26 +214,31 @@ action 'all', ->
 Now we know that we need an "all" method in our model, *app/models/bookmarks_model.coffee*:
 
 ```coffeescript
-Bookmark.all = (params, callback) ->
-    # Here we use the Data System API, We retrieve our data through a request
-    # defined at application initialization.
-    Bookmark.request "all", params, callback
+module.exports = (compound, Bookmark) ->
+    Bookmark.all = (params, callback) ->
+        # Here we use the Data System API, We retrieve our data through a request
+        # defined at application initialization.
+        Bookmark.request "all", params, callback
 ```
 Here is how we define the request, *config/initializers/requests.coffee" :
 
 ```coffeescript
-all = ->
-    # That means retrieve all docs and order them by title.
-    emit doc.title, doc
-    
-Bookmark.defineRequest "all", all, (err) ->
-    if err
-        railway.logger.write "Bookmark All requests, cannot be created"
-        railway.logger.write err
-        
+module.exports = (compound) ->
+
+    Bookmark = compound.models.Bookmark
+
+    all = (doc) ->
+        # That means retrieve all docs and order them by title.
+        emit doc.title, doc
+
+    Bookmark.defineRequest "all", all, (err) ->
+        if err
+            compound.logger.write "Bookmark.All requests, cannot be created"
+            compound.logger.write err
+           
 # By the way we create a fake bookmark to test that our data are well sent.
-Bookmark.create
-    title: "Cozy Cloud", url: "https://cozycloud.cc/"
+    Bookmark.create
+        title: "Cozy Cloud", url: "https://cozycloud.cc/"
 ```
 
 And don't forget to describe the fields of our model, *db/schema.coffee*:
@@ -381,7 +386,7 @@ Then add the corresponding action, to controller. File *app/controllers/bookmark
 action 'destroy', ->
     @bookmark.destroy (err) ->
         if err
-            railway.logger.write err
+            compound.logger.write err
             send error: 'Cannot destroy bookmark', 500
         else
             send success: 'Bookmark succesfuly deleted'
