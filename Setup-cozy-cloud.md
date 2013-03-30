@@ -14,10 +14,10 @@ If you encounter any troubles while installing your Cozy Cloud, you can contact 
 
 Update your system packages to the latest versions :
 
-  apt-get update
-  apt-get upgrade
+    apt-get update
+    apt-get upgrade
 
 Install packages required for building, configuring and starting the Cozy stack:
 
-  apt-get install python python-setuptools python-pip openssl
-  apt-get install libssl-dev libxml2-dev libxslt1-dev build-essential git sudo
+    apt-get install python python-setuptools python-pip openssl
+    apt-get install libssl-dev libxml2-dev libxslt1-dev build-essential git sudo
