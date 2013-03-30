@@ -21,3 +21,15 @@ Install packages required for building, configuring and starting the Cozy stack:
 
     apt-get install python python-setuptools python-pip openssl
     apt-get install libssl-dev libxml2-dev libxslt1-dev build-essential git sudo
+
+### Install Node.js
+
+    wget http://nodejs.org/dist/v0.8.9/node-v0.8.9.tar.gz
+    tar -xzf node-v0.8.9.tar.gz
+    make
+    make install
+    rm -rf node-v0.8.9*
+
+
+
+Work in progress...
