@@ -143,9 +143,9 @@ Work in progress...
     sudo openssl genrsa -out ./server.key 1024
     sudo openssl req -new -x509 -days 3650 -key ./server.key -out ./server.crt
     sudo chmod 640 server.key
-    sudo mv server.key /home/cozy/server.key
-    rsudo mv server.crt /home/cozy/server.crt
-    sudo chown cozy:ssl-cert /home/cozy/server.key
+    sudo mv server.key /etc/cozy/server.key
+    rsudo mv server.crt /etc/cozy/server.crt
+    sudo chown cozy:ssl-cert /etc/cozy/server.key
     apt-get install nginx
 
 Create this configuration file
@@ -154,8 +154,8 @@ Create this configuration file
         listen %(port)s;
         server_name %(server_name)s;
 
-        ssl_certificate /home/cozy/server.crt;
-        ssl_certificate_key /home/cozy/server.key;
+        ssl_certificate /etc/cozy/server.crt;
+        ssl_certificate_key /etc/cozy/server.key;
         ssl_session_cache shared:SSL:10m;
         ssl_session_timeout 10m;
         ssl_protocols SSLv3 TLSv1;
