@@ -7,6 +7,7 @@ Backbone / Coffeescript
 
 Railway / Brunch
 
+* http://compoundjs.com/
 * http://railwayjs.com/
 * http://brunch.io/
 * https://gelnior.wordpress.com/2012/04/28/how-to-quickly-start-a-single-page-application-with-node-js/
