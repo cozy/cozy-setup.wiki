@@ -29,4 +29,5 @@ CouchDB
 
 * http://couchdb.apache.org/
 * http://guide.couchdb.org/
+* https://readthedocs.org/projects/couchdb-13/
 * https://github.com/mycozycloud/jugglingdb-cozy-adapter
