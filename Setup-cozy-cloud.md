@@ -47,7 +47,7 @@ Install packages required for building, configuring and starting the Cozy stack:
     rm -rf apache-couchdb-1.2.1
     rm -rf apache-couchdb-1.2.1.tar.gz
 
-    adduser couchdb --home-dir=/usr/local/var/lib/couchdb
+    adduser couchdb --home /usr/local/var/lib/couchdb
     chown -R couchdb:couchdb /usr/local/etc/couchdb
     chown -R couchdb:couchdb /usr/local/var/lib/couchdb
     chown -R couchdb:couchdb /usr/local/var/log/couchdb
@@ -73,13 +73,15 @@ Run
 
 ### Install Redis (Key-Value store)
 
-    adduser redis --home-dir=/var/lib/redis
+    adduser redis --home /var/lib/redis
+
     mkdir /var/lib/redis
     mkdir /opt/redis-2.4.14
     wget http://redis.googlecode.com/files/redis-2.4.14.tar.gz
     tar -xzf redis-2.4.14.tar.gz
     cd redis-2.4.14
     make
+
     cp -pf src/redis-benchmark /opt/redis-2.4.14/
     chown redis: /opt/redis-2.4.14/redis-benchmark
     cp -pf src/redis-check-dump /opt/redis-2.4.14/
