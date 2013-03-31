@@ -22,13 +22,48 @@ Install packages required for building, configuring and starting the Cozy stack:
     apt-get install python python-setuptools python-pip openssl
     apt-get install libssl-dev libxml2-dev libxslt1-dev build-essential git sudo
 
-### Install Node.js
+### Install Node.js (Execution environment)
 
     wget http://nodejs.org/dist/v0.8.9/node-v0.8.9.tar.gz
     tar -xzf node-v0.8.9.tar.gz
     make
     make install
     rm -rf node-v0.8.9*
+
+### Install Supervisor (Daemonizer)
+
+    apt-get install supervisor
+
+### Install CouchDB (database)
+
+    wget http://apache.mirrors.multidist.eu/couchdb/1.2.1/apache-couchdb-1.2.1.tar.gz
+    tar -xzvf apache-couchdb-1.2.1.tar.gz
+    cd apache-couchdb-1.2.1
+    ./configure 
+    make
+    make install
+    rm -rf apache-couchdb-1.2.1
+    rm -rf apache-couchdb-1.2.1.tar.gz
+
+    adduser couchdb --home-dir=/usr/local/var/lib/couchdb
+    chown -R couchdb:couchdb /usr/local/etc/couchdb
+    chown -R couchdb:couchdb /usr/local/var/lib/couchdb
+    chown -R couchdb:couchdb /usr/local/var/log/couchdb
+    chown -R couchdb:couchdb /usr/local/var/run/couchdb
+    chmod 0770 /usr/local/var/lib/couchdb
+    chmod 0770 /usr/local/var/log/couchdb
+    chmod 0770 /usr/local/var/run/couchdb
+
+#### Daemon
+
+Create supervisor configuration for CouchDB */etc/supervisor/conf.d/couchdb.conf* :
+
+    [program:couchdb]
+    autorestart=true
+    autostart=true
+    command=couchdb
+    environment=HOME=/usr/local/var/lib/couchdb
+    redirect_stderr=true
 
 
 
