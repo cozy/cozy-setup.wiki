@@ -65,6 +65,9 @@ Create supervisor configuration for CouchDB */etc/supervisor/conf.d/couchdb.conf
     environment=HOME=/usr/local/var/lib/couchdb
     redirect_stderr=true
 
+Run 
+    
+    supervisorctl update
 
 ### Install Redis (Key-Value store)
 
@@ -86,9 +89,20 @@ Create supervisor configuration for CouchDB */etc/supervisor/conf.d/couchdb.conf
     chown redis: /opt/redis-2.4.12/redis-sentinel
     cp -pf src/redis-server /opt/redis-2.4.12/
     chown redis: /opt/redis-2.4.12/redis-server
+    mkdir /etc/redis
+    mkdir /var/db/redis
+    mkdir /var/log/redis
+    mkdir /var/run/redis
 
-Work in progress...
+Create config file /etc/redis/cozy.conf
 
+    bind 127.0.0.1
+    dbfilename /var/db/redis/redis-cozy-dump.rdb
+    logfile /var/log/redis/redis-cozy.log
+    loglevel verbose
+    port 6379
+    save 900 1
+    save 300 10
 
 
 #### Daemon
@@ -101,6 +115,9 @@ Create supervisor configuration for CouchDB */etc/supervisor/conf.d/redis.conf* 
     directory=/var/run/redis
     redirect_stderr=true
 
+Then run:
+   
+    supervisorctl update
 ### Install Postifix (mail sender)
 
     apt-get install postfix
