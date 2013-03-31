@@ -68,9 +68,10 @@ Create supervisor configuration for CouchDB */etc/supervisor/conf.d/couchdb.conf
 
 ### Install Redis (Key-Value store)
 
+Create supervisor configuration for CouchDB */etc/supervisor/conf.d/redis.conf* :
 #### Daemon
 
-    [program:redis_cozy]
+    [program:redis]
     autorestart=true
     command=/opt/redis-2.4.14/redis-server /etc/redis/cozy.conf
     directory=/var/run/redis
