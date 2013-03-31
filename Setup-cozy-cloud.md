@@ -81,5 +81,18 @@ Create supervisor configuration for CouchDB */etc/supervisor/conf.d/redis.conf* 
 
     apt-get install postfix
 
+### Install Cozy Controller
+
+Work in progress...
+
+### Install Cozy Data System, Home and Proxy
+
+Work in progress...
+
+### Install default apps
+Work in progress...
+
+
+### Install Nginx (enable HTTPS)
 
 Work in progress...
