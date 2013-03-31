@@ -68,7 +68,28 @@ Create supervisor configuration for CouchDB */etc/supervisor/conf.d/couchdb.conf
 
 ### Install Redis (Key-Value store)
 
+
+    adduser redis --home-dir=/var/lib/redis
+    mkdir /var/lib/redis
+    mkdir /opt/redis-2.4.14
+    wget http://redis.googlecode.com/files/redis-2.4.14.tar.gz
+    tar -xzf redis-2.4.14.tar.gz
+    cd redis-2.4.14
+    make
+    cp -pf src/redis-benchmark /opt/redis-2.4.14/
+    chown redis: /opt/redis-2.4.14/redis-benchmark
+    cp -pf src/redis-check-dump /opt/redis-2.4.14/
+    chown redis: /opt/redis-2.4.14/redis-check-dump
+    cp -pf src/redis-cli /opt/redis-2.4.12/
+    chown redis: /opt/redis-2.4.12/redis-cli
+    cp -pf src/redis-sentinel /opt/redis-2.4.12/
+    chown redis: /opt/redis-2.4.12/redis-sentinel
+    cp -pf src/redis-server /opt/redis-2.4.12/
+    chown redis: /opt/redis-2.4.12/redis-server
+
 Work in progress...
+
+
 
 #### Daemon
 
