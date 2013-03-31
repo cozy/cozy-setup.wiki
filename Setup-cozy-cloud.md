@@ -140,4 +140,37 @@ Work in progress...
 
 ### Install Nginx (enable HTTPS)
 
-Work in progress...
+    sudo openssl genrsa -out ./server.key 1024
+    sudo openssl req -new -x509 -days 3650 -key ./server.key -out ./server.crt
+    sudo chmod 640 server.key
+    sudo mv server.key /home/cozy/server.key
+    rsudo mv server.crt /home/cozy/server.crt
+    sudo chown cozy:ssl-cert /home/cozy/server.key
+    apt-get install nginx
+
+Create this configuration file
+
+    server {
+        listen %(port)s;
+        server_name %(server_name)s;
+
+        ssl_certificate /home/cozy/server.crt;
+        ssl_certificate_key /home/cozy/server.key;
+        ssl_session_cache shared:SSL:10m;
+        ssl_session_timeout 10m;
+        ssl_protocols SSLv3 TLSv1;
+        ssl_ciphers ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv3:+EXP;
+        ssl_prefer_server_ciphers on;
+        ssl on;
+
+        gzip_vary on;
+
+        location / {
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $http_host;
+            proxy_redirect http:// https://;
+            proxy_pass %(proxy_url)s;
+        }
+
+        access_log /var/log/nginx/%(server_name)s.log;
+    }
