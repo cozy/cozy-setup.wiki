@@ -66,5 +66,19 @@ Create supervisor configuration for CouchDB */etc/supervisor/conf.d/couchdb.conf
     redirect_stderr=true
 
 
+### Install Redis (Key-Value store)
+
+#### Daemon
+
+    [program:redis_cozy]
+    autorestart=true
+    command=/opt/redis-2.4.14/redis-server /etc/redis/cozy.conf
+    directory=/var/run/redis
+    redirect_stderr=true
+
+### Install Postifix (mail sender)
+
+    apt-get install postfix
+
 
 Work in progress...
