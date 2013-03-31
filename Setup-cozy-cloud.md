@@ -122,7 +122,7 @@ Then run:
    
     supervisorctl update
 
-### Install Postifix (mail sender)
+### Install Postfix (mail sender)
 
     apt-get install postfix
 
