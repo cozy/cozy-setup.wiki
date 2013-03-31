@@ -8,7 +8,7 @@ Then just refer to the [[README|https://github.com/mycozycloud/cozy-setup/blob/m
 
 If you encounter any troubles while installing your Cozy Cloud, you can contact us through the [[issue page|https://github.com/mycozycloud/cozy-setup/issues]], ou mail contact@cozycloud.cc or via IRC on #cozycloud.
 
-## All installation steps (for Debian/Ubuntu)
+## All installation steps for Debian/Ubuntu (without scripts)
 
 ### Tools
 
