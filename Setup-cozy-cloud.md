@@ -1,3 +1,5 @@
+## Quick install (with scripts)
+
 To setup Cozy Cloud on a remote server, clone the cozy setup repository:
 
     apt-get install git
