@@ -127,15 +127,31 @@ Then run:
 
 ### Install Cozy Controller
 
-Work in progress...
+    npm install cozy-monitor cozy-controller compound coffee-script
+
+#### Daemon
+
+Create supervisor configuration for Cozy Controller */etc/supervisor/conf.d/cozy-controller.conf* :
+
+    [program:redis]
+    autorestart=true
+    command=NODE_ENV="production" cozy-controller -c -u --per 755
+    redirect_stderr=true
+
+### Install Cozy Data Indexer
+
+work in progress...
 
 ### Install Cozy Data System, Home and Proxy
 
-Work in progress...
+    cozy-monitor install data-system
+    cozy-monitor install home
+    cozy-monitor install proxy
 
 ### Install default apps
-Work in progress...
 
+    cozy-monitor install notes
+    cozy-monitor install toodos
 
 ### Install Nginx (enable HTTPS)
 
