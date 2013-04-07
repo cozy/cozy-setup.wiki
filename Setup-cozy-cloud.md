@@ -125,9 +125,13 @@ Then run:
 
     apt-get install postfix
 
+### Install tools
+
+    npm install cozy-monitor compound coffee-script
+
 ### Install Cozy Controller
 
-    npm install cozy-monitor cozy-controller compound coffee-script
+    npm install cozy-controller
 
 #### Daemon
 
