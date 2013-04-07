@@ -133,10 +133,14 @@ Then run:
 
 Create supervisor configuration for Cozy Controller */etc/supervisor/conf.d/cozy-controller.conf* :
 
-    [program:redis]
+    [program:cozy-controller]
     autorestart=true
     command=NODE_ENV="production" cozy-controller -c -u --per 755
     redirect_stderr=true
+
+Then run:
+   
+    supervisorctl update
 
 ### Install Cozy Data Indexer
 
