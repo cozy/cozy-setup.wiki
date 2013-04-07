@@ -6,9 +6,9 @@
 
 ## App Management
 
-### Haibu
+### Cozy Controller
 
-[Haibu](https://github.com/nodejitsu/haibu) is the tool used by your Cozy Cloud to install, start and stop applications. It can run applications you build and runs the Cozy Cloud stack : Proxy, Home and Data System.
+Cozy Controller (based on [Haibu](https://github.com/nodejitsu/haibu)) is the tool used by your Cozy Cloud to install, start and stop applications. It can run applications you build and runs the Cozy Cloud stack : Proxy, Home and Data System.
 
 ### [[Proxy|https://github.com/mycozycloud/cozy-proxy/wiki]]
 
