@@ -47,7 +47,7 @@ To run the installation on the virtual machine, you need to:
 * Install Fabric and Fabtools
 ```
 sudo pip install fabric 
-sudo pip install git+https://github.com/frankrousseau/fabtools.git
+sudo pip install fabtools
 ```
 
 ### 1.Initializing the Vagrant instance
