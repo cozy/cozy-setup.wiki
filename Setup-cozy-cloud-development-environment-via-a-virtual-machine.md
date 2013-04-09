@@ -85,10 +85,12 @@ sudo chown couchdb:couchdb /var/log/couchdb
 
 ##### Centralizing the log files
 ```
-sudo -u cozy mkdir /home/cozy/logs
-sudo -u cozy ln -s /var/log/redis/redis-cozy.log /home/cozy/logs/redis.log
-sudo -u cozy ln -s /var/log/couchdb/couchdb.log /home/cozy/logs/couchdb.log
-sudo -u cozy ln -s /home/cozy/cozy-setup/nodes_modules/haibu/local/cozy/data-system/cozy-data-system/log/production.log /home/cozy/logs/data-system.log
+sudo mkdir /usr/local/var/log/cozy/logs
+sudo ln -s /var/log/redis/redis-cozy.log /usr/local/var/log/cozy/redis.log
+sudo ln -s /var/log/couchdb/couchdb.log /usr/local/var/log/cozy/couchdb.log
+sudo ln -s /usr/local/cozy/apps/data-system/data-system/cozy-data-system/usr/local/var/log/cozy/data-system.log
+sudo chown -R cozy /usr/local/var/log/cozy/
+sudo chmod -R 755 /usr/local/var/log/cozy/
 ```
 
 ##### Accessing CouchDB and Redis from the the local system
