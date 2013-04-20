@@ -31,7 +31,7 @@ We use [Coffeescript](http://coffeescript.org/) to write ou Javascript code and 
 
 ## Backend
 
-### MVC ([[RailwayJS|http://railwayjs.com/]])
+### MVC ([[CompoundJS |http://compoundjs.com/]])
 
 Backend is built on a classical MVC Framework. Views are simple HTML templates, controllers handles incoming requests and Model manage relation with database and data processing.
 
@@ -39,13 +39,13 @@ NB: We don't use views because we are in a single page app. Only a single entry 
 
 ### Initializers
 
-RailwayJS supports the concept of initializers. Initializers are small piece of code that should be run before the server starts. For exemple it is useful to register requests to data-system.
+CompoundJS upports the concept of initializers. Initializers are small piece of code that should be run before the server starts. For exemple it is useful to register requests to data-system.
 
 ### Data System Adapter
 
 #### ODM
 
-RailwayJS uses [[JugglingDB|https://github.com/1602/jugglingdb]] as ODM. See project page for details. Juggling is a generic ODM so a specific adapter is required to work with Cozy Cloud Data System.
+CompoundJS uses [[JugglingDB|https://github.com/1602/jugglingdb]] as ODM. See project page for details. Juggling is a generic ODM so a specific adapter is required to work with Cozy Cloud Data System.
 
 #### Adapter
 
