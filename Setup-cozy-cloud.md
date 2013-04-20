@@ -7,7 +7,7 @@ To setup Cozy Cloud on a remote server, download the fabfile and run it:
     wget https://raw.github.com/mycozycloud/cozy-setup/master/fabfile.py
     fab -H user@ip:port install
 
-If you encounter any troubles while installing your Cozy Cloud, you can contact us through the [[issue page|https://github.com/mycozycloud/cozy-setup/issues]], ou mail contact@cozycloud.cc or via IRC on #cozycloud.
+If you encounter any troubles while installing your Cozy Cloud, you can contact us through the [[issue page|https://github.com/mycozycloud/cozy-setup/issues]], send a mail to contact@cozycloud.cc or via IRC on #cozycloud.
 
 ## All installation steps for Debian/Ubuntu (without scripts)
 
