@@ -12,7 +12,7 @@ For now, all apps for Cozy Cloud must be written on top of NodeJS.
 
 At Cozy, we only make single page-application. That means that the application page is never reloaded, all data required to be displayed are grabbed through AJAX requests. UI is updated with simple javascript commands. To deal with the DOM we use mainly [JQuery](http://jquery.com/).
 
-Backend provides only a data API which give access to resources through HTTP requests. All data are exchanged as JSON.
+The backend provides only a data API which give access to resources through HTTP requests. All data are exchanged following the JSON format.
 
 ## Front-end 
 
