@@ -8,15 +8,19 @@
 
 ### Cozy Controller
 
-Cozy Controller (based on [Haibu](https://github.com/nodejitsu/haibu)) is the tool used by your Cozy Cloud to install, start and stop applications. It can run applications you build and runs the Cozy Cloud stack : Proxy, Home and Data System.
+Cozy Controller (based on [Haibu](https://github.com/nodejitsu/haibu)) is the tool used by your Cozy Cloud to install, start and stop applications. It runs the Cozy Cloud stack : Proxy, Home and Data System and start/stop/install/uninstall user applications.
 
 ### [[Proxy|https://github.com/mycozycloud/cozy-proxy/wiki]]
 
-It's the gate for user requests to access to the Cozy Platform, it handles authentication and redirects incoming requests to the right application. It can be reset dynamically via an HTTP request. When reset, it takes application data from home app and rebuild all its routes from them.
+It's the gate for user requests to access to the Cozy Platform. It handles authentication and redirects incoming requests to the right application. It can be reset dynamically via an HTTP request. When reset, it takes application data from Cozy Home app and rebuild all its routes from them.
 
 Example: 
 
     http://proxyurl/apps/notes/ is redirected to http://localhost:9202/.
+
+There are public routes too (they don't require authentication):
+
+    http://proxyurl/public/notes/ is redirected to http://localhost:9202/public.
 
 ### Home
 
