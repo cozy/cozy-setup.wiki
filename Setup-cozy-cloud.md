@@ -1,4 +1,4 @@
-## Quick install (with scripts)
+## Quick install for Debian Ubuntu (with scripts)
 
 To setup Cozy Cloud on a remote server, download the fabfile and run it:
 
