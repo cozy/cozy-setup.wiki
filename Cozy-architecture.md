@@ -46,9 +46,9 @@ We built our own data indexer on top of whoosh, a Python library to manage index
 
 ## Tools 
 
-### [[Redis|http://redis.io/]]
+### [[Redis|http://redis.io/]], pub/sub
 
-Redis is a key-value store that is useful to handle caching and communication between applications. It also stores the current user session.
+Redis is a key-value store that is useful to handle caching and communication between applications. It also stores the current user session. The data system publishes data changes through Redis. Any applications can subscribe to the right channel (one channel for docType) to be kept informed of the data modifications.
 
 ### SMTP Server
 
