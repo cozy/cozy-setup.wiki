@@ -33,7 +33,7 @@ We use [Coffeescript](http://coffeescript.org/) to write ou Javascript code and 
 
 ### MVC ([[CompoundJS |http://compoundjs.com/]])
 
-Backend is built on a classical MVC Framework. Views are simple HTML templates, controllers handles incoming requests and Model manage relation with database and data processing.
+The backend is built on a classical MVC Framework. Views are simple HTML templates, controllers handles incoming requests and Model manage relation with database and data processing.
 
 NB: We don't use views because we are in a single page app. Only a single entry point is required to furnish html base page and JS scripts.
 
@@ -45,7 +45,7 @@ CompoundJS upports the concept of initializers. Initializers are small piece of 
 
 #### ODM
 
-CompoundJS uses [[JugglingDB|https://github.com/1602/jugglingdb]] as ODM. See project page for details. Juggling is a generic ODM so a specific adapter is required to work with Cozy Cloud Data System.
+CompoundJS uses [[JugglingDB|https://github.com/1602/jugglingdb]] as ODM. See project page for details. Juggling is a generic ODM that requires an adapter for the database you want to use. So we provide a specific adapter to work with the Cozy Cloud Data System. 
 
 #### Adapter
 
