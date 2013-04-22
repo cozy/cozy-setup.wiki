@@ -148,8 +148,29 @@ Then run:
 
 ### Install Cozy Data Indexer
 
-work in progress...
+    sudo mkdir /usr/local/var/cozy-indexer
+    cd /usr/local/var/cozy-indexer
+    git clone git://github.com/mycozycloud/cozy-data-indexer.git
+    sudo pip install virtualenv
+    cd /usr/local/var/cozy-indexer/cozy-data-indexer
+    virtualenv virtualenv
+    . virtualenv/activate/bin
+    pip install --use-mirrors requirements/common.txt
 
+#### Daemon
+
+Create supervisor configuration for Cozy Indexer */etc/supervisor/conf.d/cozy-indexer.conf* :
+
+    [program:cozy-indexer]
+    autorestart=true
+    command=/home/cozy/cozy-data-indexer/virtualenv/bin/python server.py
+    directory=/home/cozy/cozy-data-indexer
+    redirect_stderr=true
+    user=cozy
+
+Then run:
+   
+    supervisorctl update
 ### Install Cozy Data System, Home and Proxy
 
     cozy-monitor install data-system
