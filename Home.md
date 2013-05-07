@@ -1,6 +1,6 @@
-### Install Cozy Cloud
+### Self-Hosting
 
-[[Setup Cozy Cloud]]
+[[Setup your own Cozy Cloud]] (advanced)
 
 ### Build your Cozy Cloud application
 
