@@ -1,3 +1,5 @@
+**WARNING : THIS IS CURRENTLY OUTDATED**
+
 ## Packaging your own stack
 This is how we set up the ready-to-dev base box for Vagrant. You can do it by yourself if you like.
 
