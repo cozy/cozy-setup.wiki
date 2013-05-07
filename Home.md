@@ -6,7 +6,7 @@
 
 [[Getting Started]]
 
-[[Getting Started (new)]] 
+[[Getting Started (new)]] in less than 30 minutes
 
 [[Tutorial : The Bookmark Application]]
 
