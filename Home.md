@@ -5,6 +5,7 @@
 ### Build your Cozy Cloud application
 
 [[Getting Started]]
+
 [[Getting Started (new)]] 
 
 [[Tutorial : The Bookmark Application]]
