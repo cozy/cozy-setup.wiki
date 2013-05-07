@@ -26,7 +26,7 @@ Open a terminal and create a folder to hold the virtual machine.
 mkdir cozy-dev && cd cozy-dev
 ```
 
-The [[CozyManager|https://github.com/mycozycloud/cozy-manager]] wraps those commands so you don't have to bother with Vagrant anymore:
+The [[CozyManager|https://github.com/mycozycloud/cozy-manager]] wraps virtual machine management so you don't have to bother with Vagrant:
 ```
 npm install -g cozy
 cozy dev:init
