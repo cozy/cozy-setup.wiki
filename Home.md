@@ -8,8 +8,6 @@ Since we haven't finalized yet the installation process, you might encounter iss
 
 ### Build your Cozy Cloud application
 If you have good ideas and you know (or want to learn!) Javascript and NodeJS, follow our guides to quickly start your first application.
-* [[Getting Started]]
-
 * [[Getting Started (new)]] in less than 30 minutes
 
 * [[Common Application Architecture]]
@@ -22,7 +20,8 @@ If you have good ideas and you know (or want to learn!) Javascript and NodeJS, f
 
 * [[Existing Apps]]
 
-* [[Setup Cozy Cloud Development environment via a virtual machine]]
+* [[Getting Started]] (deprecated)
+* [[Setup Cozy Cloud Development environment via a virtual machine]] (deprecated)
 
 ### Architecture
 Cozycloud is made of a stack of various softwares. Get on how we've built it.
