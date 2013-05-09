@@ -10,11 +10,11 @@ Since we haven't finalized yet the installation process, you might encounter iss
 If you have good ideas and you know (or want to learn!) Javascript and NodeJS, follow our guides to quickly start your first application.
 * [[Getting Started (new)]] in less than 30 minutes
 
-* [[Common Application Architecture]]
-
 * [[Tutorial : The Bookmark Application]]
 
 * [[How to persist data, index or files in the database]]
+
+* [[Common Application Architecture]]
 
 * [[Helpful Resources]]
 
