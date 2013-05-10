@@ -408,7 +408,7 @@ before ->
 ```
 Hey you know what ? You're done ! You wrote your first cozy app. This one will help you to manage your bookmarks without anyone tracking your interests. Isn't life beautiful ?
 
-By the way all the source of this tutorial can be found [here|https://github.com/mycozycloud/cozy-tutorial] ;)
+By the way all the source of this tutorial can be found [here] (https://github.com/mycozycloud/cozy-tutorial) ;)
 
 ## Tests
 
