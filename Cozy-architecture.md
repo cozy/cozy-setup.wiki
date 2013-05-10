@@ -30,7 +30,7 @@ It is the app used to manage other applications (install/uninstall/update). Ther
 
 It is the layer between all the data (DB, filesystem and indexes) and the applications. It makes persistence easier for applications. 
 
-### Apps
+### [[Apps|https://github.com/mycozycloud/cozy-setup/wiki/Existing-apps]]
 
 All application are spawned by Haibu. They don't require to deal with authentication and used Data System to access to the Cozy Cloud data.
 
