@@ -26,7 +26,7 @@ mkdir cozy-dev && cd cozy-dev
 
 The [[CozyManager|https://github.com/mycozycloud/cozy-manager]] wraps virtual machine management so you don't have to bother with Vagrant:
 ```
-npm install -g cozy
+npm install -g compound brunch
 cozy dev:init
 cozy dev:start
 cozy dev:vm-status
