@@ -4,7 +4,7 @@ If you have any technical issues/inquiries or simply want to speak about Cozy cl
 
 ### Self-Hosting
 Since we haven't finalized yet the installation process, you might encounter issues when installing Cozycloud. 
-* [[Troubleshootings]]
+* [[Trouble Shootings]]
 * [[Setup your own Cozy Cloud]] (advanced)
 
 ### Build your Cozy Cloud application
