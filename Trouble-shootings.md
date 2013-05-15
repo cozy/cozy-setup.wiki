@@ -3,3 +3,9 @@
 The couchdb installation requires a specific version of spidermonkey. To use the right version with Debian 7, change the [line 169](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L169) with: 
 
     'libmozjs185-dev',
+
+### CouchDB password
+
+If you run several time the installation, the db password and the password used by the data-system could become different. To reset the password, comment the last line of `/usr/local/etc/couch/local.ini` in the admin section. Delete the file `/etc/cozy/couchdb.login` Then run installation again or run this command:
+
+    fab config_couchdb
