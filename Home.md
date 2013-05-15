@@ -6,6 +6,7 @@ If you have any technical issues/inquiries or simply want to speak about Cozy cl
 Since we haven't finalized yet the installation process, you might encounter issues when installing Cozycloud. 
 * [[Trouble Shootings]]
 * [[Setup your own Cozy Cloud]] (advanced)
+* [Tutorial 1](http://www.generation-linux.fr/index.php?post/2013/05/14/Lib%C3%A9rons-le-cloud-avec-Cozy) (French), [Tutorial 2](http://idealogeek.fr/2013/installation-cozy-cloud/) (French)
 
 ### Build your Cozy Cloud application
 If you have good ideas and you know (or want to learn!) Javascript and NodeJS, follow our guides to quickly start your first application.
