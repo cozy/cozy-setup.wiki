@@ -9,3 +9,11 @@ The couchdb installation requires a specific version of spidermonkey. To use the
 If you run several time the installation, the db password and the password used by the data-system could become different. To reset the password, comment the last line of `/usr/local/etc/couch/local.ini` in the admin section. Delete the file `/etc/cozy/couchdb.login` Then run installation again or run this command:
 
     fab config_couchdb
+
+### Process duplication
+
+Sometimes a Node.js process duplication occurs. In that the simlest way to go back to normal is to run the following commands:
+
+    sudo supervisorctl stop cozy-controller
+    sudo pkill -9 node
+    sudo supervisorctl start cozy-controller
