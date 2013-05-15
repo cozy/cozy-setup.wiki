@@ -12,7 +12,7 @@ If you run several time the installation, the db password and the password used 
 
 ### Process duplication
 
-Sometimes a Node.js process duplication occurs. In that the simlest way to go back to normal is to run the following commands:
+Sometimes a Node.js process duplication occurs. In that case, the simplest way to go back to normal is to run the following commands:
 
     sudo supervisorctl stop cozy-controller
     sudo pkill -9 node
