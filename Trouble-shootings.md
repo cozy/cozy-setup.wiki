@@ -17,3 +17,11 @@ Sometimes a Node.js process duplication occurs. In that case, the simplest way t
     sudo supervisorctl stop cozy-controller
     sudo pkill -9 node
     sudo supervisorctl start cozy-controller
+
+### Server occured on login
+
+Check that your home is installed. In your browser go to _https://yourcozyurl/status_
+Check that everything is set to true. If Home is marked as false, that means it is not running. To solve this problem type the following commands in a terminal of your remote server:
+
+    cozy-monitor uninstall home
+    cozy-monitor install home
