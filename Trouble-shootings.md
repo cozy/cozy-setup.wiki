@@ -37,8 +37,7 @@ Check that everything is set to true. If Home is marked as false, that means it 
     make #make takes A LOT of time
     sudo make install
  
-Then modify the fabfile downloaded to insall cozy by commenting this line:
-https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L59
+Then modify the fabfile downloaded to insall cozy by commenting [this line](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L59)
 
 After that that you can try again running the Cozy installation with this command (user is your root/sudoer and ip is the IP address of your raspberry) :
 
