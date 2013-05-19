@@ -25,3 +25,23 @@ Check that everything is set to true. If Home is marked as false, that means it 
 
     cozy-monitor uninstall home
     cozy-monitor install home
+
+## Raspberry installation and Node.js (ARM processors)
+
+ Node.js require a specific configuration to be built on an ARM processor. So to make it work a specific package is required ([source](http://oskarhane.com/raspberry-pi-install-node-js-and-npm/)). Run the following command on the target server:
+
+    wget http://nodejs.org/dist/v0.10.4/node-v0.10.4-linux-arm-pi.tar.gz
+    tar xvzf node-v0.10.4-linux-arm-pi.tar.gz
+    cd node-v0.10.4
+    ./configure  
+    make #make takes A LOT of time
+    sudo make install
+ 
+Then modify the fabfile downloaded to insall cozy by commenting this line:
+https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L59
+
+After that that you can try again running the Cozy installation with this command (user is your root/sudoer and ip is the IP address of your raspberry) :
+
+    fab -H user@ip install 
+
+
