@@ -1,4 +1,4 @@
-### Debian 7 (Wheezy)
+### Debian 6 (Squeeze)
 
 The couchdb installation requires a specific version of spidermonkey. To use the right version with Debian 6, change the [line 169](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L169) with: 
 
