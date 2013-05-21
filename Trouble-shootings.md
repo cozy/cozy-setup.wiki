@@ -44,3 +44,15 @@ After that that you can try again running the Cozy installation with this comman
     fab -H user@ip install 
 
 
+### Cozy Controller not started
+
+If you get ECONNRESET when installing apps using the cozy-monitor, check if the cozy-controller is correctly started
+   
+   sudo supervisorctl
+
+and check if the cozy-monitor is using port 9002
+
+   $sudo netstat -plunt | grep 9002
+   tcp        0      0 0.0.0.0:9002            0.0.0.0:*               LISTEN      997/node
+
+
