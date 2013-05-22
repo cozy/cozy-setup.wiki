@@ -59,7 +59,7 @@ Client side requires a compilation after each modification. This painful operati
 
 ### 3. Hack it !
 
-That's all. Now you are ready to do your first modifications and make some new great web applications ! Read our [[tutorial|https://github.com/mycozycloud/cozy-setup/wiki/Tutorial-:-the-bookmark-application]] for a better understanding the development of your first application.
+That's all. Now you are ready to do your first modifications and make some new great web applications ! Read our [[tutorial|https://github.com/mycozycloud/cozy-setup/wiki/Tutorial-:-the-bookmark-application]] for a better understanding of your first application development.
 
 Database is already configured. To take advantage of Cozy Data system write your schema in the file db/schema.coffee then refer to the [[Cozy Adapter README|https://github.com/mycozycloud/jugglingdb-cozy-adapter/blob/master/README.md]].
 
