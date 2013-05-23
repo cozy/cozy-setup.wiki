@@ -62,6 +62,11 @@ After that that you can try again running the Cozy installation with this comman
 
     fab -H user@ip install 
 
+Redis require additional commands:
+
+    sudo mkdir /var/run/redis
+    chown redis:redis /var/run/redis/
+    supervisorctl start redis_cozy
 
 ### Cozy Controller not started
 
