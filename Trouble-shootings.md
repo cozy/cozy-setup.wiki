@@ -30,12 +30,31 @@ Check that everything is set to true. If Home is marked as false, that means it 
 
  Node.js require a specific configuration to be built on an ARM processor. So to make it work a specific package is required ([source](http://oskarhane.com/raspberry-pi-install-node-js-and-npm/)). Run the following command on the target server:
 
+#!/bin/bash
+ 
+#Make a new dir where you'll put the binary
+sudo mkdir /opt/node
+ 
+    #Get it
     wget http://nodejs.org/dist/v0.10.4/node-v0.10.4-linux-arm-pi.tar.gz
+ 
+    #unpack
     tar xvzf node-v0.10.4-linux-arm-pi.tar.gz
-    cd node-v0.10.4
-    ./configure  
-    make #make takes A LOT of time
-    sudo make install
+ 
+    #Copy to the dir you made as the first step
+    sudo cp -r node-v0.10.2-linux-arm-pi/* /opt/node
+ 
+    #Add node to your path so you can call it with just "node"
+    cd ~
+    nano .bash_profile
+ 
+    # Make symbolic links
+    ln -s /opt/node/bin/node  /usr/bin/node
+    ln -s /opt/node/bin/npm  /usr/bin/npm
+    
+    #Test
+    node -v
+    npm -v
  
 Then modify the fabfile downloaded to insall cozy by commenting [this line](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L59).
 
