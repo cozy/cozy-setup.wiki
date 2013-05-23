@@ -39,79 +39,82 @@ and change title in *client/app/assets/index.html*. Why is there an html file ? 
 
 #### Views
 
-Let's write our main view (explainations as comments), *client/app/views/app_view.coffee*:
+Let's write our main view (explainations as comments), *client/app/views/bookmarks_view.coffee*:
 
 ```coffeescript
 # This is where we import required modules
-View = require '../lib/view'
-AppRouter = require '../routers/app_router'
-BookmarksView = require './bookmarks_view'
+BaseView = require '../lib/base_view'
+BookmarkView  = require './bookmark_view'
+BookmarkCollection = require '../collections/bookmark_collection'
 
-module.exports = class AppView extends View
+module.exports = class BookmarksView extends BaseView
+
+    # This is the template we wrote above
+    template: require('./templates/home')
 
     # Use a CSS selector to connect your view to a DOM element already rendered.
     el: 'body.application'
 
-    # This is the template we wrote above
-    template: ->
-        require './templates/home'
-
-    # We create the router, but we won't cover it for this tutorial.
-    # The router helps you to manage the window location hash tag and the history.
+    # Called after the constructor
     initialize: ->
-        @router = CozyApp.Routers.AppRouter = new AppRouter()
 
-    # When the main view is rendered, we create the bookmark view, it's the widget that will display
-    # the bookmark list.
+        # When you overrides a method from the superclass, you should consider
+        # calling "super()"
+        super()
+
+        # To handle the sub views.
+        @views = {}
+
+        # We add listeners to the collection to be notified
+        # when a element is added, removed or the collection reset
+        @listenTo @collection, 'add', @addItem
+        @listenTo @collection, 'remove', @removeItem
+        @listenTo @collection, 'reset', @onReset
+
+    # After DOM elements have been created
     afterRender: ->
-        @bookmarksView = new BookmarksView()
+
         # Add random data to check that our view-model binding works fine.
-        @bookmarksView.collection.add [
+        @collection.add [
             {title: "Cozy Cloud", url: "https://cozycloud.fr"}
             {title: "Cozy Blog", url: "http://blog.cozycloud.fr"}
         ]
+
+    # Handler for event "add" from the collection
+    addItem: (model) ->
+        view = new BookmarkView
+                        model: model
+        @views[model.cid] = view.render()
+        @$('#bookmark-list').append view.$el
+
+    # Handler for event "remove" from the collection
+    removeItem: (model) ->
+        @views[model.cid].remove()
+        delete @views[model.cid]
+
+    # Handler for event "reset" from the collection
+    onReset: (newCollection) ->
+        view.remove() for id, view of @views
+        newcollection.forEach @addItem
 ```
-
-Then write the bookmark list widget. Here we use a class called ViewCollection that require few configuration to work. *client/app/views/bookmarks_view.coffee*:
-
-```coffeescript
-ViewCollection = require '../lib/view_collection'
-BookmarkView  = require './bookmark_view'
-BookmarkCollection = require '../collections/bookmark_collection'
-
-module.exports = class BookmarksView extends ViewCollection
-    el: '#bookmark-list'
-
-    # This is the class that will be used to create view needed to render models
-    view: BookmarkView
-
-    # When we create the bookmark collection, we link it with current view.
-    initialize: ->
-        @collection = new BookmarkCollection @
-```
-
+Don't be afraid of the apparent complexity, managing sub views is not hard but writing we'll see how to improve that at the end of the tutorial.
 Now we have a view to link with our collection (that we have not coded yet). Each line of our list 
-will be represented by a bookmark model that require a widget too. Let's write it. 
+will be represented by a bookmark model that will be displayed in its own view. Basically, these are the sub views of our main BookmarksView view. Let's write it. 
  *client/app/views/bookmark_view.coffee*
 
 ```coffeescript
-View = require '../lib/view'
+BaseView = require '../lib/base_view'
 
-module.exports = class BookmarkView extends View
-    # This time the html component does not exist in the dom. 
-    # So, we don't refer to a DOM element, we just give 
+module.exports = class BookmarkView extends BaseView
+
+    # This time the html component does not exist in the dom.
+    # So, we don't refer to a DOM element, we just give
     # class and tag names to let backbone build the component.
     className: 'bookmark'
     tagName: 'div'
 
-    # We link the model to the current view.
-    constructor: (@model) ->
-        super()
-
     # The template render the bookmark with data given by the model
-    template: ->
-        template = require './templates/bookmark'
-        template @getRenderData()
+    template: require './templates/bookmark'
 ```
 
 That last view requires another template, *client/app/views/templates/bookmark.jade* :
@@ -129,15 +132,10 @@ Let's write the bookmark model,  *client/app/models/bookmark_model.coffee*:
 
 ```coffeescript
 module.exports = class Bookmark extends Backbone.Model
+
     # This field is required to know from where data should be loaded.
     # We'll cover it better in the backend part.
     rootUrl: 'bookmarks'
-
-    # A model is considered as new if it has no ID (useful for save operation 
-    # to determine it its a creation or an update).
-    isNew: () ->
-        not @id?
-
 ```
 Now we can finish writing the collection part, *client/app/collections/bookmark_collection.coffee*
 
@@ -145,23 +143,32 @@ Now we can finish writing the collection part, *client/app/collections/bookmark_
 Bookmark = require '../models/bookmark_model'
 
 module.exports = class BookmarkCollection extends Backbone.Collection
+
     # Model that will be contained inside the collection.
     model: Bookmark
+
+    # This is where ajax requests the backend.
     url: 'bookmarks'
+```
 
-    # Link view to collection.
-    constructor: (@view) ->
-        super()
+This is not over yet, we need to create and render the main view. The router is where you want to do that. We'll tell you more about Backbone routing in another tutorial, so for now just trust us and rewrite *client/app/router.coffee*:
 
-        # Event binding:
-        # * When a model is added, the view method renderOne is 
-        #   called with added model as parameter.
-        # * When a collection is reset (after a data fetch), 
-        #   the view renders clear all displayed line then 
-        #   add line corresponding to models newly added to the
-        #   collection.
-        @bind "add", @view.renderOne
-        @bind "reset", @view.renderAll
+```coffeescript
+BookmarksView = require 'views/bookmarks_view'
+BookmarkCollection = require 'collections/bookmark_collection'
+
+# We'll cover the router in another tutorial.
+module.exports = class Router extends Backbone.Router
+
+    routes:
+        '': 'main'
+
+    main: ->
+        # We create the collection here but do it where it fits the better for
+        # your case.
+        mainView = new BookmarksView
+                            collection: new BookmarkCollection()
+        mainView.render()
 ```
 
 #### Style
@@ -206,12 +213,12 @@ action 'all', ->
     # Here we use the method all to retrieve all bookmarks stored.
     Bookmark.all (err, bookmarks) ->
         if err
-            send error: true, msg: "Server error occured while retrieving data."
+            send error: true, msg: "Server error occured while retrieving data.", 500
         else
-            send bookmarks
+            send bookmarks, 200
 ```
 
-Now we know that we need an "all" method in our model, *app/models/bookmarks_model.coffee*:
+Now we know that we need an "all" method in our model, *app/models/bookmark.coffee*:
 
 ```coffeescript
 module.exports = (compound, Bookmark) ->
@@ -250,19 +257,22 @@ Bookmark = define 'Bookmark', ->
 ```
 ### Link front-end and backend
 
-To finish the first part of this tutorial we need to display data served by backend in our User Interface. For that we just have to modify *client/app/views/app_view.coffee*:
+To finish the first part of this tutorial we need to display data served by backend in our User Interface. For that we just have to modify *client/app/views/bookmarks_view.coffee*:
 
 ```coffeescript
+    # After DOM elements have been created
     afterRender: ->
-        @bookmarksView = new BookmarksView()
-        
-        # Show loading indicator.
-        @bookmarksView.$el.html '<em>loading...</em>'
-        
-        # Method fetch loads documents from backend and store them inside collection.
-        @bookmarksView.collection.fetch
-            # Hide loading indicator when fecthing is finished.
-            success: => @bookmarksView.$el.find('em').remove()
+
+        # Show indiactor
+        $('#bookmark-list').html '<em>loading...</em>'
+
+        # Now we retrieve the data from the backend
+        @collection.fetch
+            success: ->
+                $('#bookmark-list').find('em').remove()
+            error: ->
+                msg = "Bookmarks couldn't be retrieved due to a server error."
+                $('#bookmark-list').find('em').html msg
 ```
 
 ## Create a bookmark
@@ -289,35 +299,41 @@ Then add a listener to app view that create a send a create request to backend a
     Bookmark = require '../models/bookmark_model'
 ```
 
-Add the following lines to the bottom of *client/app/views/app_view.coffee*
+Add the following lines to *client/app/views/app_view.coffee*
 
 ```coffeescript
-        # Register listener
-        events:
-            'click .create-button': 'onCreateClicked'
+    # Register listener
+    events:
+        'click .create-button': 'onCreateClicked'
 
-       onCreateClicked: =>
-            # Grab field data
-            title = $('.title-field').val()
-            url = $('.url-field').val()
+    # Handler for "click" event on the '.create-button'
+    onCreateClicked: =>
+        # Grab field data
+        title = $('.title-field').val()
+        url = $('.url-field').val()
 
-            # Validate that data are ok.
-            if title?.length > 0 and url?.length > 0
-                # Create a new model
-                bookmark = new Bookmark
-                    title: title
-                    url: url
-            
-                # Save it through collection, this will automatically add it to the 
-                # current list when request finishes.
-                @bookmarksView.collection.create bookmark,
-                    success: => alert "bookmark added"
-                    error: => alert "Server error occured, bookmark was not saved"
-            else
-                alert 'Both fields are required'
+        # Validate that data are ok.
+        if title?.length > 0 and url?.length > 0
+
+            # Data to be used to create the new model
+            bookmark =
+                  title: title
+                  url: url
+
+            # Save it through collection, this will automatically add it to the
+            # current list when request finishes.
+            @bookmarksView.collection.create bookmark,
+                success: ->
+                    alert "Bookmark added."
+                    $('.title-field').val ''
+                    $('.url-field').val ''
+                error: -> alert "Server error occured, Bookmark was not saved"
+        else
+          alert 'Both fields are required'
 ```
 
-NB: Field validation and error displaying are not clean. There are validation libraries that can help you to write it better and error could be displayed in a beautiful field. To keep code simple we didn't do it in this tutorial.
+NB: Field validation and error displaying are not clean. There are validation libraries that can help you to write it correctly and nicely display the feedback to the user. To keep code simple we didn't do it in this tutorial.
+Also, Backbone has a mechanism to validate models, please see [[Backbone documentation to have more details about it|http://backbonejs.org/#Model-validate]] when you are used to Backbone enough! (advanced topic)
 
 ### Back-end
 
@@ -335,7 +351,7 @@ action 'create', ->
         if err
             send error: true, msg: "Server error while creating bookmark.", 500
         else
-            send bookmark
+            send bookmark, 200
 ```
 
 
@@ -352,18 +368,17 @@ To allow bookmark deletion you have to add a delete button to the bookmark templ
 button.delete-button delete
 ```
 Then in the view, we register the delete button click event and link it to a function that deletes
-the model and remove the view from DOM when deletion succeeds. File *client/app/views/bookmark_view.coffee*
+the model. The view is removed from the DOM in the BookmarsView thanks to the "remove" event handler. Add the following to *client/app/views/bookmark_view.coffee*
 
 ```coffeescript
     # Register event
     events:
         'click .delete-button': 'onDeleteClicked'
-                                       
+
     onDeleteClicked: ->
         @$('.delete-button').html "deleting..."
         @model.destroy
-            success: => @destroy()
-            error: =>
+          error: ->
                 alert "Server error occured, bookmark was not deleted."
                 @$('.delete-button').html "delete"
 ```
@@ -389,7 +404,7 @@ action 'destroy', ->
             compound.logger.write err
             send error: 'Cannot destroy bookmark', 500
         else
-            send success: 'Bookmark succesfuly deleted'
+            send success: 'Bookmark succesfuly deleted', 200
 ```
 
 With, this time a little particularity, we wrote a pre-function that ensure that bookmark really exists and load it before we use it.  File *app/controllers/bookmarks_controller.coffee*:
@@ -406,9 +421,76 @@ before ->
 # Make this pre-treatment only before destroy action.
 , only: ['destroy']
 ```
-Hey you know what ? You're done ! You wrote your first cozy app. This one will help you to manage your bookmarks without anyone tracking your interests. Isn't life beautiful ?
 
-By the way all the source of this tutorial can be found [here] (https://github.com/mycozycloud/cozy-tutorial) ;)
+# Going further using our utility classes
+You could be done there but there is one more thing we want you to do. Do you remember that big BookmarksView class with sub views management. You probably will have other views that will have to deal with sub views so writing the same code again and again can be tedious. We are programers, we are lazy. Instead of extending BaseView, we are going to extend ViewCollection. Rewrite *client/app/views/bookmarks_view.coffee*:
+```coffeescript
+# This is where we import required modules
+ViewCollection = require '../lib/view_collection'
+BookmarkView  = require './bookmark_view'
+
+module.exports = class BookmarksView extends ViewCollection
+
+    # This is the template we wrote above
+    template: require('./templates/home')
+
+    # This is the class that will be used to create view needed to render models
+    itemview: BookmarkView
+
+    # Use a CSS selector to connect your view to a DOM element already rendered.
+    el: 'body.application'
+
+    # DOM selector to connect the already rendered DOM element where you want to
+    # display the subviews. Not mandatory, default is 'el'
+    collectionEl: '#bookmark-list'
+
+    # After DOM elements have been created
+    afterRender: ->
+
+        # Must be called first
+        super()
+
+        # Show loading indicator.
+        @$collectionEl.html '<em>loading...</em>'
+
+        # Retrieves the data from the database
+        @collection.fetch
+            success: (collection, response, option) =>
+                @$collectionEl.find('em').remove()
+            error: =>
+                msg = "Bookmarks couldn't be retrieved due to a server error."
+                @$collectionEl.find('em').html msg
+
+
+     onCreateClicked: =>
+          # Grab field data
+          title = $('.title-field').val()
+          url = $('.url-field').val()
+
+          # Validate that data are ok.
+          if title?.length > 0 and url?.length > 0
+
+            bookmark =
+                    title: title
+                    url: url
+            # Save it through collection, this will automatically add it to the
+            # current list when request finishes.
+            @collection.create bookmark,
+                success: ->
+                    alert "Bookmark added"
+                    $('.title-field').val ''
+                    $('.url-field').val ''
+                error: -> alert "Server error occured, Bookmark was not saved"
+          else
+              alert 'Both fields are required'
+```
+We strongly encourage you to check out the BaseView (*client/app/lib/base_view.coffee*) and the ViewCollection (*client/app/lib/view_collection.coffee*) to understand the magic behind it (it's not so magic though). Their usage is not mandatory yet recommended for the most simple cases. However, if you plan to do a big application (>10 views), you should consider using other Backbone's tools library like [[Marionette|https://github.com/marionettejs/backbone.marionette]].
+
+***
+
+Hey you know what ? You're really done this time ! You wrote your first cozy app. This one will help you to manage your bookmarks without anyone tracking your interests. Isn't life beautiful ?
+
+All the sources of this tutorial can be found [here] (https://github.com/mycozycloud/cozy-tutorial) ;)
 
 ## Tests
 
