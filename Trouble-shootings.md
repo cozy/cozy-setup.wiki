@@ -30,18 +30,18 @@ Check that everything is set to true. If Home is marked as false, that means it 
 
  Node.js require a specific configuration to be built on an ARM processor. So to make it work a specific package is required ([source](http://oskarhane.com/raspberry-pi-install-node-js-and-npm/)). Run the following command on the target server:
 
-#!/bin/bash
+    #!/bin/bash
  
-#Make a new dir where you'll put the binary
-sudo mkdir /opt/node
+    # Make a new dir where you'll put the binary
+    sudo mkdir /opt/node
  
-    #Get it
+    # Get it
     wget http://nodejs.org/dist/v0.10.4/node-v0.10.4-linux-arm-pi.tar.gz
  
-    #unpack
+    # unpack
     tar xvzf node-v0.10.4-linux-arm-pi.tar.gz
  
-    #Copy to the dir you made as the first step
+    # Copy to the dir you made as the first step
     sudo cp -r node-v0.10.2-linux-arm-pi/* /opt/node
  
     #Add node to your path so you can call it with just "node"
