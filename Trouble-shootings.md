@@ -36,13 +36,13 @@ Check that everything is set to true. If Home is marked as false, that means it 
     sudo mkdir /opt/node
  
     # Get it
-    wget http://nodejs.org/dist/v0.10.4/node-v0.10.4-linux-arm-pi.tar.gz
+    wget http://nodejs.org/dist/v0.8.17/node-v0.8.17-linux-arm-pi.tar.gz
  
     # unpack
-    tar xvzf node-v0.10.4-linux-arm-pi.tar.gz
+    tar xvzf node-v0.8.17-linux-arm-pi.tar.gz
  
     # Copy to the dir you made as the first step
-    sudo cp -r node-v0.10.2-linux-arm-pi/* /opt/node
+    sudo cp -r node-v0.8.17-linux-arm-pi/* /opt/node
  
     #Add node to your path so you can call it with just "node"
     cd ~
