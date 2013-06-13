@@ -28,7 +28,7 @@ It is the app used to manage other applications (install/uninstall/update). Ther
 
 ### [[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]]
 
-It is the layer between all the data (DB, filesystem and indexes) and the applications. It makes persistence easier for applications. 
+It is the layer between all the data (DB, filesystem and indexes) and the applications. It makes persistence easier for applications. It publishes data changes to all applications.
 
 ### [[Apps|https://github.com/mycozycloud/cozy-setup/wiki/Existing-apps]]
 
