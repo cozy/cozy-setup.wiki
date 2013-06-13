@@ -70,57 +70,6 @@ Run
     
     supervisorctl update
 
-### Install Redis (Key-Value store)
-
-    adduser redis --home /var/lib/redis
-
-    mkdir /var/lib/redis
-    mkdir /opt/redis-2.4.14
-    wget http://redis.googlecode.com/files/redis-2.4.14.tar.gz
-    tar -xzf redis-2.4.14.tar.gz
-    cd redis-2.4.14
-    make
-
-    cp -pf src/redis-benchmark /opt/redis-2.4.14/
-    chown redis: /opt/redis-2.4.14/redis-benchmark
-    cp -pf src/redis-check-dump /opt/redis-2.4.14/
-    chown redis: /opt/redis-2.4.14/redis-check-dump
-    cp -pf src/redis-cli /opt/redis-2.4.14/
-    chown redis: /opt/redis-2.4.14/redis-cli
-    cp -pf src/redis-sentinel /opt/redis-2.4.14/
-    chown redis: /opt/redis-2.4.14/redis-sentinel
-    cp -pf src/redis-server /opt/redis-2.4.14/
-    chown redis: /opt/redis-2.4.14/redis-server
-    mkdir /etc/redis
-    mkdir /var/db/redis
-    mkdir /var/log/redis
-    mkdir /var/run/redis
-
-Create config file */etc/redis/cozy.conf* with following content:
-
-    bind 127.0.0.1
-    dbfilename /var/db/redis/redis-cozy-dump.rdb
-    logfile /var/log/redis/redis-cozy.log
-    loglevel verbose
-    port 6379
-    save 900 1
-    save 300 10
-
-
-#### Daemon
-
-Create supervisor configuration for CouchDB */etc/supervisor/conf.d/redis.conf* :
-
-    [program:redis]
-    autorestart=true
-    command=/opt/redis-2.4.14/redis-server /etc/redis/cozy.conf
-    directory=/var/run/redis
-    redirect_stderr=true
-
-Then run:
-   
-    supervisorctl update
-
 ### Install Postfix (mail sender)
 
     apt-get install postfix
