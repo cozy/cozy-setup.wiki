@@ -44,12 +44,6 @@ All data are stored as JSON documents inside a CouchDB instance. CouchDB handles
 
 We built our own data indexer on top of whoosh, a Python library to manage indexation. Our data indexer is a simple REST API written with Tornado. The Data System communicates directly with it to manage data indexation.
 
-## Tools 
-
-### [[Redis|http://redis.io/]], pub/sub
-
-Redis is a key-value store that is useful to handle caching and communication between applications. It also stores the current user session. The data system publishes data changes through Redis. Any applications can subscribe to the right channel (one channel for docType) to be kept informed of the data modifications.
-
 ### SMTP Server
 
 SMTP server allows Cozy applications to send emails.
