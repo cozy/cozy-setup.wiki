@@ -163,6 +163,9 @@ Create this configuration file
             proxy_set_header Host $http_host;
             proxy_redirect http:// https://;
             proxy_pass %(proxy_url)s;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
         }
 
         access_log /var/log/nginx/%(server_name)s.log;
