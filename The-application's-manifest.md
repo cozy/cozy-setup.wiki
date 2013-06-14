@@ -1,6 +1,6 @@
 The last step before publishing your application is to write your application manifest.
 
-The application manifest is where you want to declare what doctypes your application will use and why. Those information will be used by Cozy during the installation process where the user is asked wheter he accepts or not to install your application.
+The application manifest is where you want to declare what doctypes your application will use and why. Those information will be used by Cozy during the installation process where the user is asked whether he accepts or not to install your application.
 
 What we call "the manifest" is actually the package.json file. This file is primarily used by [NPM](https://npmjs.org) to manage your application dependencies.
 You can check out all the [possible fields for NPM](https://npmjs.org/doc/json.html). For a better readability, we advise you to use [the Nodejitsu cheatsheet](http://package.json.nodejitsu.com/).
