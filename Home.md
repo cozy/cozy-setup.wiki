@@ -14,6 +14,7 @@ If you have good ideas and you know (or want to learn!) Javascript and NodeJS, f
 * [[Getting Started (new)]] in less than 30 minutes
 * [[Tutorial : The Bookmark Application]]
 * [[How to persist data, index or files in the database]]
+* [[Manifest]]
 * [[Common Application Architecture]]
 * [[Helpful Resources]]
 * [[Existing Apps]]
