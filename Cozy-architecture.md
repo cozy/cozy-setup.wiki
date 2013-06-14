@@ -6,7 +6,7 @@
 
 ## App Management
 
-### Cozy Controller
+### [[Cozy Controller|https://github.com/mycozycloud/cozy-controller]]
 
 Cozy Controller (based on [Haibu](https://github.com/nodejitsu/haibu)) is the tool used by your Cozy Cloud to install, start and stop applications. It runs the Cozy Cloud stack : Proxy, Home and Data System and start/stop/install/uninstall user applications.
 
@@ -22,19 +22,21 @@ There are public routes too (they don't require authentication):
 
     http://proxyurl/public/notes/ is redirected to http://localhost:9202/public.
 
-### Home
+### [[Home|https://github.com/mycozycloud/cozy-home]]
 
 It is the app used to manage other applications (install/uninstall/update). There is a REST API and a User interface for that. Users connect to this app to manage their Cozy Cloud.
 
-### [[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]]
-
-It is the layer between all the data (DB, filesystem and indexes) and the applications. It makes persistence easier for applications. It publishes data changes to all applications.
-
 ### [[Apps|https://github.com/mycozycloud/cozy-setup/wiki/Existing-apps]]
 
-All application are spawned by Haibu. They don't require to deal with authentication and used Data System to access to the Cozy Cloud data.
+All application are spawned by the Cozy-Controller. They don't require to deal with authentication and used Data System to access to the data.
 
 ## Data
+
+### [[Data System|https://github.com/mycozycloud/cozy-data-system/wiki]]
+
+It is the layer between all the data (DB, filesystem and indexes) and the applications. It makes persistence easier for applications. It checks that applications that request certain doctypes are allowed by the user to do so and it publishes data changes to all applications. We provide a driver for the JugglingDB ORM so using the Data System is dead simple.
+
+You will only access the persisted data through the Data System, not directly from CouchDB.
 
 ### Files and Data : [[CouchDB|http://couchdb.apache.org/]]
 
