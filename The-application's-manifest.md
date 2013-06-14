@@ -40,6 +40,8 @@ The example is self-explanatory:
            }
      }
 
+If you want to access all the doctypes (you should **never** do that anyway), simply use "All" as the doctype name.
+
 More examples with our official applications:
    * [Notes](https://github.com/mycozycloud/cozy-notes/blob/master/package.json)
    * [Todos](https://github.com/mycozycloud/cozy-todos/blob/master/package.json)
