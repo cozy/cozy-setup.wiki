@@ -44,7 +44,7 @@ As an example:
            }
      }
 
-Some other example :
+Some other examples :
    * [Notes](https://github.com/mycozycloud/cozy-notes/blob/master/package.json)
    * [Todos](https://github.com/mycozycloud/cozy-todos/blob/master/package.json)
    * [Photos](https://github.com/mycozycloud/cozy-photos/blob/master/package.json)
