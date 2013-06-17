@@ -1,3 +1,10 @@
+### Install never ends until I refresh the page (F5)
+
+That's because the data-system module is not properly synchronized with the database. Just restart the data system and everything should be back to normal.
+
+    # On the cozy host
+    sudo cozy-monitor restart data-system
+
 ### Nginx and Debian
 
 Actually Nginx is installed through an Ubuntu PPA. Previously, Debian packaged were provided, that's no more the case. So you need to install it manually and set the redirection yourself. We'll provide soon more informations about this issue.
