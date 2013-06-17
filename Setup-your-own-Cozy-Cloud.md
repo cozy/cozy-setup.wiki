@@ -104,7 +104,7 @@ Then run:
     cd /usr/local/var/cozy-indexer/cozy-data-indexer
     virtualenv virtualenv
     . virtualenv/activate/bin
-    pip install --use-mirrors requirements/common.txt
+    pip install --use-mirrors -r requirements/common.txt
 
 #### Daemon
 
