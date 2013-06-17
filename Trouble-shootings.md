@@ -1,3 +1,9 @@
+### I can only install one application
+
+When you try to install an application it is marked as broken and it has the same behaviour for every additional applications. 
+
+Check the amount of RAM available on your system by clicking on the manage button on your home page. If you RAM machine is full, that means your Cozy can't install new applications.
+
 ### Install never ends until I refresh the page (F5)
 
 That's because the data-system module is not properly synchronized with the database. Just restart the data system and everything should be back to normal.
