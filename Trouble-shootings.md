@@ -70,10 +70,6 @@ Check that everything is set to true. If Home is marked as false, that means it 
     # Copy to the dir you made as the first step
     sudo cp -r node-v0.8.17-linux-arm-pi/* /opt/node
  
-    #Add node to your path so you can call it with just "node"
-    cd ~
-    nano .bash_profile
- 
     # Make symbolic links
     ln -s /opt/node/bin/node  /usr/bin/node
     ln -s /opt/node/bin/npm  /usr/bin/npm
