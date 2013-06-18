@@ -93,7 +93,7 @@ Run
 
 #### Create a Couchdb admin
 
-     # generate random login and password then...
+     # Generate a random login and a random password, then...
      curl -X PUT http://127.0.0.1:5984/_config/admins/yourlogin -d '"yourpassword"'
 
      echo yourlogin\nyourpassword >> /etc/cozy/couchdb.login
@@ -102,7 +102,7 @@ Run
 
 #### Prepare controller
 
-     # Generate a random token
+     # Generate a random token, then...
      echo yourtoken >> /etc/cozy/controller.token
      chmod 700 /etc/cozy/controller.token
      chown cozy-home /etc/cozy/controller.token
