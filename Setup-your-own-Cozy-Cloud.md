@@ -76,7 +76,36 @@ Run
 
 ### Install tools
 
-    npm install cozy-monitor compound coffee-script
+    npm install cozy-monitor compound coffee-script brunch
+
+### Prepare Cozy installation
+
+#### Create Cozy users
+
+    adduser cozy --disabled-password
+    adduser cozy-home --disabled-password
+    adduser cozy-data-system --disabled-password
+
+#### Create required directories
+
+     mkdir -p /etc/cozy
+     mkdir -p /etc/cozy/pids
+
+#### Create a Couchdb admin
+
+     # generate random login and password then...
+     curl -X PUT http://127.0.0.1:5984/_config/admins/yourlogin -d '"yourpassword"'
+
+     echo yourlogin\nyourpassword >> /etc/cozy/couchdb.login
+     chmod 700 /etc/cozy/couchdb.login
+     chown cozy-data-system /etc/cozy/couchdb.login
+
+#### Prepare controller
+
+     # Generate a random token
+     echo yourtoken >> /etc/cozy/controller.token
+     chmod 700 /etc/cozy/controller.token
+     chown cozy-home /etc/cozy/controller.token
 
 ### Install Cozy Controller
 
