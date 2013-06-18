@@ -15,6 +15,15 @@ That's because the data-system module is not properly synchronized with the data
 
 Actually Nginx is installed through an Ubuntu PPA. Previously, Debian packaged were provided, that's no more the case. So you need to install it manually and set the redirection yourself. We'll provide soon more informations about this issue.
 
+Add this to your apt sources
+
+    deb http://nginx.org/packages/debian/ squeeze nginx
+    deb-src http://nginx.org/packages/debian/ squeeze nginx
+
+Add this signing key
+
+    curl http://nginx.org/packages/keys/nginx_signing.key | sudo apt-key add -
+
 ### CouchDB and Debian 6 (Squeeze)
 
 The couchdb installation requires a specific version of spidermonkey. To use the right version with Debian 6, change the [line 169](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L169) with: 
