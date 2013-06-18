@@ -103,7 +103,7 @@ Then run:
     sudo pip install virtualenv
     cd /usr/local/var/cozy-indexer/cozy-data-indexer
     virtualenv virtualenv
-    . virtualenv/activate/bin
+    . virtualenv/bin/activate
     pip install --use-mirrors -r requirements/common.txt
 
 #### Daemon
@@ -118,8 +118,9 @@ Create supervisor configuration for Cozy Indexer */etc/supervisor/conf.d/cozy-in
     user=cozy
 
 Then run:
-   
+
     supervisorctl update
+
 ### Install Cozy Data System, Home and Proxy
 
     cozy-monitor install data-system
