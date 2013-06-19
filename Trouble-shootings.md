@@ -40,12 +40,14 @@ Check that everything is set to true. If Home is marked as false, that means it 
     # Make symbolic links
     ln -s /opt/node/bin/node  /usr/bin/node
     ln -s /opt/node/bin/npm  /usr/bin/npm
-    
+    ln -s /opt/node/bin/node  /usr/local/bin/node
+    ln -s /opt/node/bin/npm  /usr/local/bin/npm
+
     #Test
     node -v
     npm -v
  
-Then modify the fabfile downloaded to insall cozy by commenting [this line](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L59).
+Then modify the fabfile downloaded to insall cozy by commenting [this line](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L66).
 
 After that that you can try again running the Cozy installation with this command (user is your root/sudoer and ip is the IP address of your raspberry) :
 
