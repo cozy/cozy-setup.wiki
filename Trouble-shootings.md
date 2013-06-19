@@ -11,26 +11,6 @@ That's because the data-system module is not properly synchronized with the data
     # On the cozy host
     sudo cozy-monitor restart data-system
 
-### CouchDB and Debian 6 (Squeeze)
-
-The couchdb installation requires a specific version of spidermonkey. To use the right version with Debian 6, change the [line 169](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L169) with: 
-
-    'libmozjs-dev',
-
-### CouchDB password
-
-If you run several time the installation, the db password and the password used by the data-system could become different. To reset the password, comment the last line of `/usr/local/etc/couch/local.ini` in the admin section. Delete the file `/etc/cozy/couchdb.login` Then run installation again or run this command:
-
-    fab config_couchdb
-
-### Process duplication
-
-Sometimes a Node.js process duplication occurs. In that case, the simplest way to go back to normal is to run the following commands:
-
-    sudo supervisorctl stop cozy-controller
-    sudo pkill -9 node
-    sudo supervisorctl start cozy-controller
-
 ### Server error occured on login
 
 Check that your home is installed. In your browser go to _https://yourcozyurl/status_
@@ -71,11 +51,6 @@ After that that you can try again running the Cozy installation with this comman
 
     fab -H user@ip install 
 
-Redis require additional commands:
-
-    sudo mkdir /var/run/redis
-    chown redis:redis /var/run/redis/
-    supervisorctl start redis_cozy
 
 ### Cozy Controller not started
 
@@ -88,4 +63,25 @@ and check if the cozy-monitor is using port 9002
     $sudo netstat -plunt | grep 9002
     tcp        0      0 0.0.0.0:9002            0.0.0.0:*               LISTEN      997/node
 
+
+
+### CouchDB and Debian 6 (Squeeze)
+
+The couchdb installation requires a specific version of spidermonkey. To use the right version with Debian 6, change the [line 169](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L169) with: 
+
+    'libmozjs-dev',
+
+### CouchDB password
+
+If you run several time the installation, the db password and the password used by the data-system could become different. To reset the password, comment the last line of `/usr/local/etc/couch/local.ini` in the admin section. Delete the file `/etc/cozy/couchdb.login` Then run installation again or run this command:
+
+    fab config_couchdb
+
+### Process duplication
+
+Sometimes a Node.js process duplication occurs. In that case, the simplest way to go back to normal is to run the following commands:
+
+    sudo supervisorctl stop cozy-controller
+    sudo pkill -9 node
+    sudo supervisorctl start cozy-controller
 
