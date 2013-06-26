@@ -12,7 +12,7 @@ npm install cozy -g
 Then build the environment:
 
 * Download VirtualBox, a free and open-source software Vagrant uses to power virtual machines at [[https://www.virtualbox.org/wiki/Downloads]] and install it.
-* Download the version 1.0.7 of Vagrant (a tool to easily manage VMs as a developer) at [[http://downloads.vagrantup.com/tags/v1.0.7]] and install it.
+* Download the latest version of Vagrant (a tool to easily manage VMs as a developer) at [[http://downloads.vagrantup.com/]] and install it.
 
 For ubuntu users, it's even simpler:
 ```
