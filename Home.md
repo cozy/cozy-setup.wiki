@@ -11,7 +11,7 @@ Since we haven't finalized yet the installation process, you might encounter iss
 ### Build your Cozy Cloud application
 If you have good ideas and you know (or want to learn!) Javascript and NodeJS, follow our guides to quickly start your first application.
 
-* [[Getting Started (new)]] in less than 30 minutes
+* [[Getting Started]] in less than 30 minutes
 * [[Tutorial : The Bookmark Application]]
 * [[How to persist data, index or files in the database]]
 * [[The application's manifest]]
