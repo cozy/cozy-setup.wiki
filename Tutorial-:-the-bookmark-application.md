@@ -444,6 +444,10 @@ module.exports = class BookmarksView extends ViewCollection
     # display the subviews. Not mandatory, default is 'el'
     collectionEl: '#bookmark-list'
 
+    # Register event
+    events:
+        'click .create-button': 'onCreateClicked'
+
     # After DOM elements have been created
     afterRender: ->
 
