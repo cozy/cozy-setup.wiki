@@ -285,7 +285,7 @@ Modify *client/app/views/templates/home.jade*:
 ```jade
 #content 
     h1 My bookmarks 
-    form#create-bookmark
+    form#create-bookmark(action="#")
         input.title-field(placeholder="title")
         input.url-field(placeholder="url")
         button.btn.create-button create
@@ -293,14 +293,6 @@ Modify *client/app/views/templates/home.jade*:
 ```
 
 Then add a listener to app view that create a send a create request to backend and add the result to the current bookmark list. Add the following line to the top of *client/app/views/app_view.coffee*
-
-```coffeescript
-    # Add the new required module: Bookmark
-    Bookmark = require '../models/bookmark_model'
-```
-
-Add the following lines to *client/app/views/app_view.coffee*
-
 ```coffeescript
     # Register listener
     events:
@@ -322,7 +314,7 @@ Add the following lines to *client/app/views/app_view.coffee*
 
             # Save it through collection, this will automatically add it to the
             # current list when request finishes.
-            @bookmarksView.collection.create bookmark,
+            @collection.create bookmark,
                 success: ->
                     alert "Bookmark added."
                     $('.title-field').val ''
