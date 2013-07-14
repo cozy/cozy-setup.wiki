@@ -19,6 +19,10 @@ Check that everything is set to true. If Home is marked as false, that means it 
     cozy-monitor uninstall home
     cozy-monitor install home
 
+### Npm errors
+
+Cozy is based on Node.js applications. Node.js apps download their dependencies from the NPM registry. Sometimes this registry is not stable. So if you encounter NPM related errors, try to run the installation again.
+
 ### ARM processors
 
 #### Node.js
