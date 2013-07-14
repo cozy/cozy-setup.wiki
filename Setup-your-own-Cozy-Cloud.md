@@ -38,14 +38,14 @@ Install packages required for building, configuring and starting the Cozy stack:
 ### Install CouchDB (database)
 
     apt-get install erlang-nox erlang libicu-dev libcurl4-openssl-dev curl
-    wget http://apache.mirrors.multidist.eu/couchdb/1.2.1/apache-couchdb-1.2.1.tar.gz
-    tar -xzvf apache-couchdb-1.2.1.tar.gz
-    cd apache-couchdb-1.2.1
+    wget http://apache.crihan.fr/dist/couchdb/source/1.3.0/apache-couchdb-1.3.0.tar.gz
+    tar -xzvf apache-couchdb-1.3.0.tar.gz
+    cd apache-couchdb-1.3.0
     ./configure 
     make
     make install
-    rm -rf apache-couchdb-1.2.1
-    rm -rf apache-couchdb-1.2.1.tar.gz
+    rm -rf apache-couchdb-1.3.0
+    rm -rf apache-couchdb-1.3.0.tar.gz
 
     adduser couchdb --home /usr/local/var/lib/couchdb
     chown -R couchdb:couchdb /usr/local/etc/couchdb
