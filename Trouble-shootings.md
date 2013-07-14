@@ -19,40 +19,15 @@ Check that everything is set to true. If Home is marked as false, that means it 
     cozy-monitor uninstall home
     cozy-monitor install home
 
-### Raspberry installation and Node.js (ARM processors)
+### ARM processors
 
- Node.js require a specific configuration to be built on an ARM processor. So to make it work a specific package is required ([source](http://oskarhane.com/raspberry-pi-install-node-js-and-npm/)). Run the following command on the target server:
+#### Node.js
 
-    #!/bin/bash
- 
-    # Make a new dir where you'll put the binary
-    sudo mkdir /opt/node
- 
-    # Get it
-    wget http://nodejs.org/dist/v0.8.17/node-v0.8.17-linux-arm-pi.tar.gz
- 
-    # unpack
-    tar xvzf node-v0.8.17-linux-arm-pi.tar.gz
- 
-    # Copy to the dir you made as the first step
-    sudo cp -r node-v0.8.17-linux-arm-pi/* /opt/node
- 
-    # Make symbolic links
-    ln -s /opt/node/bin/node  /usr/bin/node
-    ln -s /opt/node/bin/npm  /usr/bin/npm
-    ln -s /opt/node/bin/node  /usr/local/bin/node
-    ln -s /opt/node/bin/npm  /usr/local/bin/npm
+Node.js require a specific configuration to be built on an ARM processor. Actually the version that is setup only support Raspberry Pi like processors.
 
-    #Test
-    node -v
-    npm -v
- 
-Then modify the fabfile downloaded to insall cozy by commenting [this line](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L66).
+#### Nginx
 
-After that that you can try again running the Cozy installation with this command (user is your root/sudoer and ip is the IP address of your raspberry) :
-
-    fab -H user@ip install 
-
+We didn't find yet a good solution to setup Nginx on a Raspberry. We are still working on it. If you want to help us about this issue, feel free to contribute!
 
 ### Cozy Controller not started
 
