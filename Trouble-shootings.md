@@ -27,7 +27,7 @@ Cozy is based on Node.js applications. Node.js apps download their dependencies 
 
 #### Node.js
 
-Node.js require a specific configuration to be built on an ARM processor. Actually the version that is setup only support Raspberry Pi like processors.
+Node.js require a specific configuration to be built on an ARM processor. Actually the version that is setup only supports Raspberry Pi like processors (ARMv6).
 
 #### Nginx
 
@@ -44,13 +44,6 @@ and check if the cozy-monitor is using port 9002
     $sudo netstat -plunt | grep 9002
     tcp        0      0 0.0.0.0:9002            0.0.0.0:*               LISTEN      997/node
 
-
-
-### CouchDB and Debian 6 (Squeeze)
-
-The couchdb installation requires a specific version of spidermonkey. To use the right version with Debian 6, change the [line 169](https://github.com/mycozycloud/cozy-setup/blob/master/fabfile.py#L169) with: 
-
-    'libmozjs-dev',
 
 ### CouchDB password
 
