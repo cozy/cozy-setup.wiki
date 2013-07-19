@@ -5,31 +5,30 @@
 First, you need to install required technologies: 
 * [[Node.js|http://nodejs.org/]]
 * [[Coffeescript|http://coffeescript.org/#installation]]
-
 ```
 npm install -g coffee-script
 ```
-* [[Brunch|http://brunch.io/]]
-
+* [[Brunch|http://brunch.io/]] to manage compilations
 ```
 npm install -g brunch
 ```
-
-We have created a CLI tool to ease your life when developing applications for CozyCloud: the [[Cozy Manager|https://github.com/mycozycloud/cozy-manager/]] ([[documentation|https://github.com/mycozycloud/cozy-manager/wiki]]). To install it, just run the following command:
-
+* Download VirtualBox, a free and open-source software Vagrant uses to power virtual machines at [[https://www.virtualbox.org/wiki/Downloads]] and install it.
+Ubuntu users just run the following command:
+```
+apt-get install virtualbox
+```
+* Download the latest version of Vagrant (a tool to easily manage VMs as a developer) at [[http://downloads.vagrantup.com/]] and install it.
+Ubuntu users just run the following command:
+```
+apt-get install vagrant
+```
+* cozy : We have created a CLI tool to ease your life when developing applications for CozyCloud: the [[Cozy Manager|https://github.com/mycozycloud/cozy-manager/]] ([[documentation|https://github.com/mycozycloud/cozy-manager/wiki]]). To install it, just run the following command:
 ```
 npm install cozy -g
 ```
+
 Then build the environment:
 
-* Download VirtualBox, a free and open-source software Vagrant uses to power virtual machines at [[https://www.virtualbox.org/wiki/Downloads]] and install it.
-* Download the latest version of Vagrant (a tool to easily manage VMs as a developer) at [[http://downloads.vagrantup.com/]] and install it.
-
-For ubuntu users, it's even simpler:
-```
-apt-get install virtualbox ruby gem
-gem install vagrant
-```
 Open a terminal and create a folder to hold the virtual machine.
 ```
 mkdir cozy-dev && cd cozy-dev
