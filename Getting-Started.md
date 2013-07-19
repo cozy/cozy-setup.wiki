@@ -27,7 +27,7 @@ apt-get install vagrant
 npm install cozy -g
 ```
 
-Then build the environment:
+Then build the development environment:
 
 Open a terminal and create a folder to hold the virtual machine.
 ```
@@ -35,8 +35,12 @@ mkdir cozy-dev && cd cozy-dev
 ```
 
 The [[CozyManager|https://github.com/mycozycloud/cozy-manager]] wraps virtual machine management so you don't have to bother with Vagrant:
+* Download and build the cozy development environmnet (about 15') 
 ```
 cozy dev:init
+```
+* Launch it and check everything works.
+```
 cozy dev:start
 cozy dev:vm-status
 ```
