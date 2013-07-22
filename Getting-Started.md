@@ -17,11 +17,7 @@ Ubuntu users just run the following command:
 ```
 apt-get install virtualbox
 ```
-* Download the latest version of Vagrant (a tool to easily manage VMs as a developer) at [[http://downloads.vagrantup.com/]] and install it.
-Ubuntu users just run the following command:
-```
-apt-get install vagrant
-```
+* Download the latest version of [[Vagrant|http://www.vagrantup.com/]] (a tool to easily manage VMs as a developer) at [[http://downloads.vagrantup.com/]] and install it.
 * cozy : We have created a CLI tool to ease your life when developing applications for CozyCloud: the [[Cozy Manager|https://github.com/mycozycloud/cozy-manager/]] ([[documentation|https://github.com/mycozycloud/cozy-manager/wiki]]). To install it, just run the following command:
 ```
 npm install cozy -g
