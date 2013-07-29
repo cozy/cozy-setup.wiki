@@ -3,7 +3,7 @@ Vous devez dans un premier installer l'environnement de développement Cozy. Le 
 
 Ensuite, suivez les opérations suivantes pour obtenir un squelette d'application prêt à l'emploi :
 ```
-cd cozy-dev //le dossier cozy-dev est celui dans lequel vous avez créé la machine virtuelle lors du "getting started" 
+cd cozy-dev # le dossier cozy-dev est celui dans lequel vous avez créé la machine virtuelle lors du "getting started" 
 git clone https://github.com/jsilvestre/cozy-template-api.git cozy-votrenom
 cd cozy-votrenom/
 rm -rf .git/
