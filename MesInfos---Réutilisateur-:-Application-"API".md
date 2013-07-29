@@ -71,7 +71,7 @@ L'authentification est gérée par le code du template de base, vous n'avez pas 
 
 Il existe un moyen très simple : écouter l'événement "reutilisateurnameconfig.update" dans l'api-manager qui est déclenché lorsque l'utilisateur entre ses identifiants dans le client.
 Dans le "callback", vous pouvez alors déclencher des requêtes sur le Data System à votre guise pour envoyer les données sur votre plateforme.
-La partie doctype de l'événement ("reutilisateurnameconfig") est composée de la valeur de l'attribut que vous avez précisée plus haut (attribut "reutilisateurID") suffixée de "conf".
+La partie doctype de l'événement ("reutilisateurnameconfig") est composée de la valeur de l'attribut que vous avez précisée plus haut (attribut "reutilisateurID") suffixée de "config".
 
 Un exemple se trouve dans [le code par défaut](https://github.com/jsilvestre/cozy-template-api/blob/master/server/lib/api-manager.coffee#L29-L41) l'api-manager.
 
