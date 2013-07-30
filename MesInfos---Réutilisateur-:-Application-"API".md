@@ -12,7 +12,7 @@ git commit -am "Initial commit"
 npm install
 ```
 
-**Mise en place du jeu de données de test**
+**Mise en place du jeu de données de test. @TODO: n'est pas prêt à ce jour !**
 
 Le jeu de données de test, qu'on appellera "fixtures" prend la forme d'un script à exécuter quand vous souhaitez purger/remplir la base de données.
 Pour l'utiliser, rien de plus simple :
@@ -41,7 +41,9 @@ La partie "requêtage" de votre API est dans deux parties :
 * vous devez ensuite définir un traitement à effectuer sur ces données (dans la plupart des cas, l'envoi à votre API).
 
 ### Déclaration des événements à écouter
-La partie "écoute" se réalise via l'attribut ["events"](https://github.com/jsilvestre/cozy-template-api/blob/master/server/lib/api-manager.coffee#L14). Vous déclarez une suite d'élément de la forme suivante : "{nomDuDoctype}.{typeDEvénement}": "{callback}"
+La partie "écoute" se réalise via l'attribut ["events"](https://github.com/jsilvestre/cozy-template-api/blob/master/server/lib/api-manager.coffee#L14). Vous déclarez une suite d'élément de la forme suivante :
+
+"{nomDuDoctype}.{typeDEvénement}": "{callback}"
 
 * {nomDuDoctype} est le nom du doctype qui vous intéresse (par exemple : notes, alarm, ...)
 * {typeDEvénement} une valeur parmi : create, update, delete. Indiquez "*" pour capter tous les événements
@@ -73,7 +75,7 @@ Il existe un moyen très simple : écouter l'événement "reutilisateurnameconfi
 Dans le "callback", vous pouvez alors déclencher des requêtes sur le Data System à votre guise pour envoyer les données sur votre plateforme.
 La partie doctype de l'événement ("reutilisateurnameconfig") est composée de la valeur de l'attribut que vous avez précisée plus haut (attribut "reutilisateurID") suffixée de "config".
 
-Un exemple se trouve dans [le code par défaut](https://github.com/jsilvestre/cozy-template-api/blob/master/server/lib/api-manager.coffee#L29-L41) l'api-manager.
+Un exemple se trouve dans [le code par défaut](https://github.com/jsilvestre/cozy-template-api/blob/master/server/lib/api-manager.coffee#L29-L41) de l'api-manager.
 
 **Comment manipuler le Data System pour obtenir les données qui m'intéressent ?**
 
