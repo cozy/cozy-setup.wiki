@@ -12,7 +12,7 @@ npm install -g coffee-script
 ```
 npm install -g brunch
 ```
-* Download VirtualBox, a free and open-source software Vagrant uses to power virtual machines at [[https://www.virtualbox.org/wiki/Downloads]] and install it.
+* Download VirtualBox, a free and open-source software Vagrant uses to power virtual machines at [[https://www.virtualbox.org/wiki/Downloads]] (NB: **get the 4.2.12 version since there is a bug between vagrant and virtualbox in the superior versions**) and install it.
 Ubuntu users just run the following command:
 ```
 apt-get install virtualbox
