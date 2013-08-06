@@ -5,6 +5,7 @@
 First, you need to install required technologies: 
 * [[Node.js|http://nodejs.org/]]
 * [[Coffeescript|http://coffeescript.org/#installation]]
+* Ruby v1.9 or higher
 ```
 npm install -g coffee-script
 ```
