@@ -33,6 +33,8 @@ Node.js require a specific configuration to be built on an ARM processor. Actual
 
 We didn't find yet a good solution to setup Nginx on a Raspberry. We are still working on it. If you want to help us about this issue, feel free to contribute!
 
+Here is a good tutorial to install Nginx on your Raspberry Pi: http://virtualitblog.blogspot.fr/2013/05/install-nginx-141-raspberry-pi.html
+
 ### Cozy Controller not started
 
 If you get ECONNRESET when installing apps using the cozy-monitor, check if the cozy-controller is correctly started
