@@ -1,6 +1,11 @@
 # Update workflow
 
-## Full update
+## Easy way
+
+     fab -H user@ip update_stack 
+     fab -H user@ip update_all_apps
+   
+## Manual update
 ```bash
 sudo cozy-monitor light-update data-system
 sudo cozy-monitor light-update home
