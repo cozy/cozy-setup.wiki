@@ -26,3 +26,7 @@ environment=NODE_ENV="production"
 redirect_stderr=true
 user=root
 ```
+If it doesn't work, you might try to : 
+```bash
+rm /usr/local/cozy/autostart/logreader-xxxxxxx.json
+````
