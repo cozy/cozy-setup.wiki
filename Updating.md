@@ -16,14 +16,6 @@ sudo supervisorctl start cozy-controller
 sudo cozy-monitor light-update <app>
 ```
 
-## Common workflow
-```bash
-sudo supervisorctl stop cozy-controller
-sudo pkill -9 node
-sudo supervisorctl start cozy-controller
-```
-
-
 ## 20/09/2013
 With the new data-system (which blocks unauthorized requests), cozy-controller configuration should be change. Configuration file, **/etc/supervisor/conf.d/cozy-controller.conf**, should be equal to :
 ```bash
