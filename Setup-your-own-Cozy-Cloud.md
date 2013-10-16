@@ -2,7 +2,7 @@
 
 To setup Cozy Cloud on a remote server, download the fabfile and run it:
 
-    apt-get install python python-pip
+    apt-get install python python-pip python-dev software-properties-common
     sudo pip install fabric fabtools
     wget https://raw.github.com/mycozycloud/cozy-setup/master/fabfile.py
     fab -H user@ip:port install
