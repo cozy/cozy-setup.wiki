@@ -1,5 +1,8 @@
 Welcome to the Cozycloud documentation.
 
+WARNING: this documentation is deprecated. You should refer to http://cozy.io instead
+*************************************************************************************
+
 If you have any technical issues/inquiries or simply want to speak about Cozy cloud you can check out our IRC channel (#cozycloud at freenode.net).
 
 ### Self-Hosting
