@@ -29,6 +29,14 @@ Cozy is based on Node.js applications. Node.js apps download their dependencies 
 
 Node.js require a specific configuration to be built on an ARM processor. Actually the version that is setup only supports Raspberry Pi like processors (ARMv6).
 
+### Node.js and Sheevaplug
+
+To compile node for Sheevaplug:
+
+    ./configure --without-snapshot
+    make CFLAGS+=-march=armv5t CXXFLAGS+=-march=armv5t
+    make install CFLAGS+=-march=armv5t CXXFLAGS+=-march=armv5t
+
 #### Nginx
 
 We didn't find yet a good solution to setup Nginx on a Raspberry. We are still working on it. If you want to help us about this issue, feel free to contribute!
