@@ -1,3 +1,7 @@
+**Warning**: This page is outdated. Please go to [cozy.io](http://cozy.io/hack/getting-started/) to read the most recent version.
+*****************************************************************************************************
+
+
 ## Your first application
 
 ### 0. Setup the development environment
