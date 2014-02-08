@@ -1,6 +1,7 @@
 Welcome to the Cozycloud documentation.
 
 WARNING: this documentation is deprecated. You should refer to http://cozy.io instead
+Up to date documentation: [Hack](http://cozy.io/hack/) or [Host](http://cozy.io/host/install.html)
 *************************************************************************************
 
 If you have any technical issues/inquiries or simply want to speak about Cozy cloud you can check out our IRC channel (#cozycloud at freenode.net).
