@@ -1,3 +1,5 @@
+Deprecated, see [cozy.io install section](http://cozy.io/host/install.html) for up to date information
+
 ## Quick install for Debian Ubuntu (with scripts)
 
 To setup Cozy Cloud on a remote server, download the fabfile and run it:
