@@ -1,1 +1,1 @@
-* moved to [[https://github.com/cozy/cozy-setup/wiki/Setup-your-own-Cozy-Cloud]]
+* moved to [Setup your own Cozy Cloud](https://github.com/cozy/cozy-setup/wiki/Setup-your-own-Cozy-Cloud)
