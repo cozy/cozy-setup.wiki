@@ -1,31 +1,82 @@
-Welcome to the Cozycloud documentation.
+List of installed packages:
 
-WARNING: this documentation is deprecated. You should refer to http://cozy.io instead
-Up to date documentation: [Hack](http://cozy.io/hack/) or [Host](http://cozy.io/host/install.html)
-*************************************************************************************
+*Debian*
 
-If you have any technical issues/inquiries or simply want to speak about Cozy cloud you can check out our IRC channel (#cozycloud at freenode.net).
+* couchdb >= 1.2
+* nodejs >= 0.10
+* python
+* python-dev
+* python-setuptools
+* python-pip
+* openssl
+* libssl-dev
+* libxml2-dev
+* libxslt1-dev
+* build-essential
+* git
+* imagemagick
+* postfix
+* sqlite3 (that one is almost useless)
 
-### Self-Hosting
-Since we haven't finalized yet the installation process, you might encounter issues when installing Cozycloud. 
-* [[Trouble Shootings]]
-* [[Setup your own Cozy Cloud]] (advanced)
-* [Tutorial 1](http://www.generation-linux.fr/index.php?post/2013/05/14/Lib%C3%A9rons-le-cloud-avec-Cozy) (Generation-Linux, French), [Tutorial 2](http://idealogeek.fr/2013/installation-cozy-cloud/) (Idealogeek, French), [Tutorial 3](http://doc.ubuntu-fr.org/cozycloud?&#installation_depuis_un_script) (Ubuntu documentation, French)
-* [[Updating]] (last update: 20/09/2013)
+*NPM*
 
-### Build your Cozy Cloud application
-If you have good ideas and you know (or want to learn!) Javascript and NodeJS, follow our guides to quickly start your first application.
+* cozy-monitor
+* cozy-controller
+* coffee-script
 
-* [[Getting Started]] in less than 30 minutes
-* [[Tutorial : The Bookmark Application]]
-* [[How to persist data, index or files in the database]]
-* [[The application's manifest]]
-* [[Common Application Architecture]]
-* [[Helpful Resources]]
-* [[Existing Apps]]
+*Cozy Apps*
 
-### Architecture
+* cozy-data-system
+* cozy-proxy
+* cozy-home
 
-Cozycloud is made of a stack of various softwares. Get on how we've built it.
+List of users created:
 
-* [[Cozy Architecture]]
+* couchdb
+* cozy
+* cozy-data-indexer
+* cozy-data-system
+* cozy-proxy
+* cozy-home
+
+Expected files:
+
+* *etc/cozy/couchdb.login* login / password to access to CouchDB database owned by root.
+* */etc/cozy/controller.token* auth token to access to controller owned by cozy-home.
+
+The fabfile also setups Nginx. In that case certificates are required
+
+* */etc/cozy/server.crt*
+* */etc/cozy/server.key*
+
+And */etc/nginx/conf.d/cozy.conf* should be filled with:
+
+```
+    listen %(port)s;
+    server_name %(server_name)s;
+
+    ssl_certificate /etc/cozy/server.crt;
+    ssl_certificate_key /etc/cozy/server.key;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout  10m;
+    ssl_protocols  SSLv3 TLSv1;
+    ssl_ciphers  ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv3:+EXP;
+    ssl_prefer_server_ciphers   on;
+    ssl on;
+
+    gzip_vary on;
+    client_max_body_size 1024M;
+
+    location / {
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+        proxy_redirect http:// https://;
+        proxy_pass %(proxy_url)s;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    access_log /var/log/nginx/%(server_name)s.log;
+}
+```
