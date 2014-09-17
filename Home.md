@@ -37,7 +37,7 @@ Indexer should be installed from Git with its python virtual environment. Expect
 
 */usr/local/cozy-data-indexer*
 
-### List of users created
+### List of created users
 
 * couchdb
 * cozy
