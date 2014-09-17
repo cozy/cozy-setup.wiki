@@ -46,11 +46,13 @@ Indexer should be installed from Git with its python virtual environment. Expect
 * cozy-proxy
 * cozy-home
 
-Expected files:
+### Expected files
 
 * *etc/cozy/couchdb.login* login / password to access to CouchDB database owned by root.
 * */etc/cozy/controller.token* auth token to access to controller owned by cozy-home.
 * Supervisorctl confs for starting *CouchDB*, *Cozy Controller* and *Cozy Indexer*.
+
+### Nginx
 
 The fabfile also setups Nginx. In that case certificates are required
 
