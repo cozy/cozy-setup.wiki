@@ -1,10 +1,11 @@
-List of installed packages:
+### List of installed packages
 
 *Debian*
 
 * couchdb >= 1.2
 * nodejs >= 0.10
 * python
+* python-supervisord
 * python-dev
 * python-setuptools
 * python-pip
@@ -30,7 +31,13 @@ List of installed packages:
 * cozy-proxy
 * cozy-home
 
-List of users created:
+### Indexer
+
+Indexer should be installed from Git with its python virtual environment. Expected location:
+
+*/usr/local/cozy-data-indexer*
+
+### List of users created
 
 * couchdb
 * cozy
@@ -43,6 +50,7 @@ Expected files:
 
 * *etc/cozy/couchdb.login* login / password to access to CouchDB database owned by root.
 * */etc/cozy/controller.token* auth token to access to controller owned by cozy-home.
+* Supervisorctl confs for starting *CouchDB*, *Cozy Controller* and *Cozy Indexer*.
 
 The fabfile also setups Nginx. In that case certificates are required
 
