@@ -1,3 +1,5 @@
+**Warning: except this page all other page of the wiki are deprecated.**
+
 ### List of installed packages
 
 *Debian*
