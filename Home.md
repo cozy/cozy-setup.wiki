@@ -1,4 +1,4 @@
-**Warning: except this page all other page of the wiki are deprecated.**
+**Warning: except this page all pages of the wiki are deprecated.**
 
 ### List of installed packages
 
