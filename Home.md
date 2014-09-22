@@ -33,6 +33,16 @@
 * cozy-proxy
 * cozy-home
 
+*Running Daemons*
+
+* couchdb
+* supervisord
+* cozy-controller
+* cozy-data-indexer
+* cozy-data-system
+* cozy-proxy
+* cozy-home
+
 ### Indexer
 
 Indexer should be installed from Git with its python virtual environment. Expected location:
