@@ -71,7 +71,7 @@ The fabfile also setups Nginx. In that case certificates are required
 * */etc/cozy/server.crt*
 * */etc/cozy/server.key*
 
-And */etc/nginx/conf.d/cozy.conf* should be filled with:
+And */etc/nginx/conf.d/cozy.conf* should be filled with (where port and server name variables must be replaced with your values) :
 
 ```
     listen %(port)s;
