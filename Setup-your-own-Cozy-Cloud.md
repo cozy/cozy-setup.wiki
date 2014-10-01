@@ -1,4 +1,4 @@
-Deprecated, see [cozy.io install section](http://cozy.io/host/install.html) for up to date information
+# Deprecated, see [cozy.io install section](http://cozy.io/host/install.html) for up to date information
 
 ## Quick install for Debian Ubuntu (with scripts)
 
@@ -40,7 +40,7 @@ Install packages required for building, configuring and starting the Cozy stack:
 ### Install CouchDB (database)
 
     apt-get install erlang-nox erlang libicu-dev libcurl4-openssl-dev curl
-    wget http://apache.crihan.fr/dist/couchdb/source/1.3.0/apache-couchdb-1.3.0.tar.gz
+    wget http://apache.crihan.fr/dist/couchdb/source/1.6.1/apache-couchdb-1.6.1.tar.gz
     tar -xzvf apache-couchdb-1.3.0.tar.gz
     cd apache-couchdb-1.3.0
     ./configure 
