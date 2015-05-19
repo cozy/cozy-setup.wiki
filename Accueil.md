@@ -4,7 +4,7 @@
 
 **Toutes les discussions autour du wiki se déroulent sur le forum officiel de cozy, section français <https://forum.cozy.io/c/francais>**
 
-Sommaire **ce sommaire est un premier jet, les rubriques seront à modifier ou à remplir par les motivés**
+## Sommaire
 
 * Cozy c'est quoi ?
 * Les différents modes d'installation
