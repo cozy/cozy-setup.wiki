@@ -1,5 +1,5 @@
 # Home / Accueil
-** Accueil pour les francophones, par ici => <https://github.com/cozy/cozy-setup/wiki/Accueil> **
+**Accueil pour les francophones, par ici => <https://github.com/cozy/cozy-setup/wiki/Accueil>**
 
 
 ### List of installed packages
