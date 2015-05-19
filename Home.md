@@ -11,7 +11,7 @@
     * From an image
     * Virtual machine
     * The Docker way
-* Packages, users and config files
+* [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
 
 
 
