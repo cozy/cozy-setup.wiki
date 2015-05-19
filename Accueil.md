@@ -12,3 +12,4 @@
     * Par image
     * Par virualisation
     * Par docker
+* Paquets, utilisateurs et fichiers de configuration
