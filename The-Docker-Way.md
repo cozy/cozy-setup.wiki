@@ -1,11 +1,11 @@
 So you want to install cozy the Docker way.
 
-This page intend to give you a clear and easy walktrought to a personnal and reliable cozy install, thought a superficial knowledge of Docker is advised : for that, just go trought the 0 to 4 steps of their tutorial, it should be enought to start <https://www.docker.com/tryit/>.
+This page intend to give you a clear and easy walkthrought to a personnal and reliable cozy install, thought a superficial knowledge of Docker is advised : for that, just go trought the 0 to 4 steps of their tutorial, it should be enought to start <https://www.docker.com/tryit/>.
 
-# introduction (skip if you already know Docker well enought)
+# introduction (skip if you already know Docker well enough)
 ## What is Docker ?
 
-In very simple terms, it allows to run a software in an isolate environment on a linux system, without eating all your ressources (Virtualisation take more ressources). For a more precise description it's here <https://www.docker.com/whatisdocker/>
+In very simple term, it allows to run a software in an isolate environment on a linux system, without eating all your ressources (Virtualisation take more ressources). For a more precise description it's here <https://www.docker.com/whatisdocker/>
 
 ## Why Docker ?
 
@@ -15,11 +15,11 @@ When you want something light, and don't want to break your ubuntu installation 
 ## Why not Docker ?
 
 It's a bit harder to use than a basic virtualisation (like Virtualbox), thought more efficient.
-If your hardware is really weak, you might want to do a basic install or an image install instead (like raspeberry Pi)
+If your hardware is really weak, you might want to do a basic install or an image install instead (like Raspberry Pi)
 
 # Let's install docker !
 
-Here we assume you already have a running debia-based system running on your computer, preferably Ubutun 15.04 or better. And that you know how to open a terminal. If you don't, look in your distrib for a way to install Docker, or do it the [hard way](https://docs.docker.com/installation/#installation).
+Here we assume you already have a running debian-based system running on your computer, preferably Ubuntu 15.04 or better. And that you know how to open a terminal. If you don't, look in your distrib for a way to install Docker, or do it the [hard way](https://docs.docker.com/installation/#installation).
 
 `sudo apt-get install docker.io`
 *don't forget ".io" at the end, the "docker" package is something else*
@@ -29,7 +29,7 @@ Make sure your docker version is >= 1.4
 `docker version`
 should give you at least "Client version: 1.4.0" or better. Else the*
 `docker exec`
-command won't work witch we'll heavyly rely apon.
+command won't work which we'll heavily rely on.
 
 # Let's Cozy !
 
@@ -50,7 +50,7 @@ When the install is done, you can launch it via this command (tip : script it) :
 
 *Wait, what am I doing here ???*
 
-Well, you start, as a superuser `sudo` docker, witch `run`, as a deamon `-d`, the `cozy/full` image you just made.
+Well, you start, as a superuser `sudo` docker, which `run`, as a deamon `-d`, the `cozy/full` image you just made.
 
 *What about -p and --volume ?*
 
@@ -62,7 +62,7 @@ Well, you start, as a superuser `sudo` docker, witch `run`, as a deamon `-d`, th
 
 `top`
 
-won't show you "openssl" on the firsts lines anymore. (quit with "q").
+won't show you "openssl" on the first lines anymore. (quit with "q").
 
 *Is everything ok ?*
 
