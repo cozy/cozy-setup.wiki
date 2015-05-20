@@ -5,24 +5,22 @@
 
 ## Summary
 
-* What is Cozy ?
-* Ways to install it
+* **What is Cozy ?**
+* **Ways to install it**
     * On the host/your computer
     * From an image
     * Virtual machine
     * The Docker way
-* [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
-* Available softwares for Cozy
+* **Available softwares for Cozy**
     * Officials : 
         * Contacts
         * Email
         * Files
         * Sync
-
     * Independent developers
         * Quickmarks (successor of Bookmarks)
         * Konnectors
         * Kresus (mainly for french banks for now)
-
-* Development Area
+* **Development Area**
+    * [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
     * How to connect an Android app to your Cozy?
