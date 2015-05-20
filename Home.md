@@ -12,10 +12,17 @@
     * Virtual machine
     * The Docker way
 * [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
+* Available softwares for Cozy
+    * Officials : 
+        * Contacts
+        * Email
+        * Files
+        * Sync
 
-### Development
+    * Independent developers
+        * Quickmarks (successor of Bookmarks)
+        * Konnectors
+        * Kresus (mainly for french banks for now)
 
-* How to connect an Android app to your Cozy?
-
-
-
+* Development Area
+    * How to connect an Android app to your Cozy?
