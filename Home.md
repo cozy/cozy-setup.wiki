@@ -10,7 +10,7 @@
     * On the host/your computer
     * From an image
     * Virtual machine
-    * The Docker way
+    * [The Docker way](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way)
 * **Available softwares for Cozy**
     * Officials : 
         * Contacts
