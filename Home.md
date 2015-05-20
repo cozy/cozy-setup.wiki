@@ -13,5 +13,9 @@
     * The Docker way
 * [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
 
+### Development
+
+* How to connect an Android app to your Cozy?
+
 
 
