@@ -112,7 +112,7 @@ On clean way to backup is to use the replication of your couchdb and backup the 
 
 The name of the database is "couchdb". If you like, learn more here <http://couchdb.apache.org/>.
 
-To talk to the database we'll use the `curl` command followed by a few stuff.
+To talk to the database we'll use the `curl` command followed by a few stuff, and the Futon web interface.
 
 #### - It Never Listen !
 The couchdb daemon run IN the "moncozy" container.
