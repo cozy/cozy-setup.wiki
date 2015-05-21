@@ -114,7 +114,7 @@ The name of the database is "couchdb". If you like, learn more here <http://couc
 
 To talk to the database we'll use the `curl` command followed by a few stuff.
 
-#### It Never Listen !
+#### - It Never Listen !
 The couchdb daemon run IN the "moncozy" container.
 
 But this lazy database won't listen to us ! (it only listen to 127.0.0.1 by default)
@@ -138,7 +138,7 @@ Success ! It gives you `{"couchdb":"Welcome"...`
 
 Yup. On an open access couchdb putting 0.0.0.0 like we did up there is bad. Thought in a docker, it can only be accessed from the host, so it's ok. Just secure your host.
 
-#### c - Set the other couchdb
+#### - Set the other couchdb
 
 We'll start here another container.
 In this wiki we'll put it on the same host, though you might want to work something to put your save couchdb  on another remote computer (so if your hard drive burn you won't lose your data).
@@ -152,7 +152,7 @@ This again : `docker inspect couchdb | grep IPAddress`
 
 Secure it a bit by logging on http://[IP_of_couchdb]:5985/_utils/ and setting a user/password.
 
-#### d - Make them talk
+#### - Make them talk
 
 Navigate with your favorite browser on <http://[IP_of_moncozy]:5984/_utils/replicator.html>
 
@@ -167,7 +167,7 @@ If it works you should see something in "Event". If not after a few seconds, som
 
 `sudo docker exec moncozy tail -n 50 /var/log/couchdb/couch.log` (also do it for couchdb if needs be)
 
-#### e - backup and restore the database file
+#### - backup and restore the database file
 
 Here we'll backup the database file, but only the one from couchdb.
 
@@ -225,4 +225,6 @@ Remove them AND their filesystem (or their ghost filesystem will haunt your hard
 
 *Hem, I want to restart from scratch but include my old database. What do I do ?*
 
-[This wiki is under construction, please come back later to find the next parts]
+You do everything again.
+If you made a few scripts on the way it's really fast and easy.
+To restore don't forget to restore the file => couchdb THEN make the replication process
