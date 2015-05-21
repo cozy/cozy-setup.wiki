@@ -175,7 +175,7 @@ Why ? Because it's easier to backup and restore as you control the password. (on
 
 So let's backup : 
 
-`docker exec moncozy cp -a /var/lib/couchdb/cozy.couch /media/backup/`
+`docker exec moncozy cp -a /var/lib/couchdb/cozy.couch /media/backup/cozy.couch`
 
 So here we get archive-mode `-a` the cozy.couch file, and put it in the HOST directory /home/cozy/backup
 
@@ -183,6 +183,46 @@ So here we get archive-mode `-a` the cozy.couch file, and put it in the HOST dir
 
 Yup. We're working IN the container, here. And when we started the moncozy container, we asked him to mount the host directory /home/cozy/backup on the /media/backup path.
 
-So after that command, you'll find your cozy.couch database in /home/cozy/backup. If you want to set another path, do it when you start the container, [here](.
+So after that command, you'll find your cozy.couch database in /home/cozy/backup. If you want to set another path, do it when you start the container, [here](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#2---launch-it-).
+
+Restore it : 
+`docker exec moncozy cp -a /media/backup/cozy.couch /var/lib/couchdb/cozy.couch`
+
+here we are :-) You will have to make the link again after that.
+
 # IV - Learn restart and reset.
+
+## 1 - Restart
+
+*Hey, I had to reboot, and my server is done, do I run the "run" command again ?*
+
+NO.
+
+Your containers are still here. They are just stopped, not dead.
+So just restart them :
+ 
+`docker start moncozy couchdb`
+
+And everything should be back.
+
+## 2 - reset
+
+*Hey, I want to start from scratch again, do I run the "run" command again ?*
+
+NO. Uh... yes. Uh... a bit of both.
+
+First you have to clean your old containers.
+List them : 
+
+`docker ps`
+
+If you have not mess up too much, there should only be "moncozy" and "couchdb"
+Remove them AND their filesystem (or their ghost filesystem will haunt your hardrive forever. Almost. At least take a lot of place until you dig in docker's filesystems)
+
+`docker rm -v moncozy couchdb`
+
+## 3 - restore
+
+*Hem, I want to restart from scratch but include my old database. What do I do ?*
+
 [This wiki is under construction, please come back later to find the next parts]
