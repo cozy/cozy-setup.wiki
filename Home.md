@@ -14,15 +14,15 @@
 * **Available applications for Cozy**
     * Officials : 
         * Contacts
-        * Email
+        * Email client
         * Files
         * Sync
     * Independent developers
         * Quickmarks (successor of Bookmarks)
-        * [Konnectors](https://github.com/frankrousseau/konnectors)
-        * [Kresus](https://github.com/bnjbvr/kresus) (mainly for french banks for now)
-        * [Haste](https://github.com/clochix/haste-server), a port of the [identically named project](https://github.com/seejohnrun/haste-server)
-        * [Ghost](https://github.com/cozy-labs/cozy-ghost), a port of the [identically named project](https://github.com/TryGhost/Ghost)
+        * [Konnectors](https://github.com/frankrousseau/konnectors), an app for scrapping and retrieving documents from external providers into your cozy.
+        * [Kresus](https://github.com/bnjbvr/kresus), an personal finances management system (mainly for french banks for now).
+        * [Haste](https://github.com/clochix/haste-server), a port of the [identically named project](https://github.com/seejohnrun/haste-server), that is, a pastebin-like.
+        * [Ghost](https://github.com/cozy-labs/cozy-ghost), a port of the [identically named project](https://github.com/TryGhost/Ghost), that is, a blog management system.
 * **Development Area**
     * [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
     * How to connect an Android app to your Cozy?
