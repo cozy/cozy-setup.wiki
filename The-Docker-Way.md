@@ -130,7 +130,7 @@ Now let's find the ip of your container :
 
 And see if couchdb works
 
-`curl \[ipofmoncozy\]:5984`
+`curl [ipofmoncozy]:5984`
 
 Success ! It gives you `{"couchdb":"Welcome"...`
 
@@ -138,7 +138,7 @@ Success ! It gives you `{"couchdb":"Welcome"...`
 
 Yup. On an open access couchdb putting 0.0.0.0 like we did up there is bad. Thought in a docker, it can only be accessed from the host, so it's ok. Just secure your host.
 
-#### Set the other couchdb
+#### c - Set the other couchdb
 
 We'll start here another container.
 In this wiki we'll put it on the same host, though you might want to work something to put your save couchdb  on another remote computer (so if your hard drive burn you won't lose your data).
@@ -150,16 +150,16 @@ This container is well educated and already listen to the outer world (no need t
 
 This again : `docker inspect couchdb | grep IPAddress`
 
-Secure it a bit by logging on http://\[IP_of_couchdb\]:5985/_utils/ and setting a user/password.
+Secure it a bit by logging on http://[IP_of_couchdb]:5985/_utils/ and setting a user/password.
 
-#### Make them talk
+#### d - Make them talk
 
 Navigate with your favorite browser on <http://[IP_of_moncozy]:5984/_utils/replicator.html>
 
 You can log here (bottom right of the page) using moncozy's database login/pass, which you can find this way :
 `sudo docker exec moncozy cat /etc/cozy/couchdb.login`
 
-Once logged, select "local database" => Cozy, on the left part, and select "remote database" on the left and type : http://\[user_I_just_made\]:\[password_I_just_set\]@\[IP_of_couchdb\]:5984/cozy
+Once logged, select "local database" => Cozy, on the left part, and select "remote database" on the left and type : http://[user_I_just_made]:[password_I_just_set]@[IP_of_couchdb]:5984/cozy
 
 *Tip : make it "continuous" if you want a perfect real-time mirroring !*
 
@@ -167,5 +167,22 @@ If it works you should see something in "Event". If not after a few seconds, som
 
 `sudo docker exec moncozy tail -n 50 /var/log/couchdb/couch.log` (also do it for couchdb if needs be)
 
+#### e - backup and restore the database file
+
+Here we'll backup the database file, but only the one from couchdb.
+
+Why ? Because it's easier to backup and restore as you control the password. (on the moncozy container, each time you re-create it, the password change, which can be messy when restoring)
+
+So let's backup : 
+
+`docker exec moncozy cp -a /var/lib/couchdb/cozy.couch /media/backup/`
+
+So here we get archive-mode `-a` the cozy.couch file, and put it in the HOST directory /home/cozy/backup
+
+*Whaaaaat ? I don't see this path in the command you gave me !*
+
+Yup. We're working IN the container, here. And when we started the moncozy container, we asked him to mount the host directory /home/cozy/backup on the /media/backup path.
+
+So after that command, you'll find your cozy.couch database in /home/cozy/backup. If you want to set another path, do it when you start the container, [here](.
 # IV - Learn restart and reset.
 [This wiki is under construction, please come back later to find the next parts]
