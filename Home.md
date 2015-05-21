@@ -11,7 +11,7 @@
     * From an image
     * Virtual machine
     * [The Docker way](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way)
-* **Available softwares for Cozy**
+* **Available applications for Cozy**
     * Officials : 
         * Contacts
         * Email
@@ -19,8 +19,10 @@
         * Sync
     * Independent developers
         * Quickmarks (successor of Bookmarks)
-        * Konnectors
-        * Kresus (mainly for french banks for now)
+        * [Konnectors](https://github.com/frankrousseau/konnectors)
+        * [Kresus](https://github.com/bnjbvr/kresus) (mainly for french banks for now)
+        * [Haste](https://github.com/clochix/haste-server), a port of the [identically named project](https://github.com/seejohnrun/haste-server)
+        * [Ghost](https://github.com/cozy-labs/cozy-ghost), a port of the [identically named project](https://github.com/TryGhost/Ghost)
 * **Development Area**
     * [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
     * How to connect an Android app to your Cozy?
