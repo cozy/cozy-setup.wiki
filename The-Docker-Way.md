@@ -2,7 +2,7 @@ So you want to install cozy the Docker way.
 
 This page intend to give you a clear and easy walkthrought to a personnal and reliable cozy install, thought a superficial knowledge of Docker is advised : for that, just go trought the 0 to 4 steps of their tutorial, it should be enought to start <https://www.docker.com/tryit/>.
 
-# introduction (skip if you already know Docker well enough)
+# I - Introduction (skip if you already know Docker well enough)
 ## What is Docker ?
 
 In very simple term, it allows to run a software in an isolate environment on a linux system, without eating all your ressources (Virtualisation take more ressources). For a more precise description it's here <https://www.docker.com/whatisdocker/>
@@ -17,7 +17,7 @@ When you want something light, and don't want to break your ubuntu installation 
 It's a bit harder to use than a basic virtualisation (like Virtualbox), thought more efficient.
 If your hardware is really weak, you might want to do a basic install or an image install instead (like Raspberry Pi)
 
-# Let's install docker !
+# II - Let's install docker !
 
 Here we assume you already have a running debian-based system running on your computer, preferably Ubuntu 15.04 or better. And that you know how to open a terminal. If you don't, look in your distrib for a way to install Docker, or do it the [hard way](https://docs.docker.com/installation/#installation).
 
@@ -31,7 +31,7 @@ should give you at least "Client version: 1.4.0" or better. Else the*
 `docker exec`
 command won't work which we'll heavily rely on.
 
-# Let's Cozy !
+# III - Let's Cozy !
 
 *Yes, already.*
 ## Install
@@ -44,7 +44,7 @@ You *could* use a pre-packed image pulled from docker, but it's not really good 
 
 ## Launch it !
 
-When the install is done, you can launch it via this command (tip : script it) : 
+When the install is done, you can launch it via this command (*tip : script it !*) : 
 
 `sudo docker run -d -p 80:80 -p 443:443 -p 5984:5984 --name=moncozy --volume=/home/cozy/backup:/media/backup cozy/full`
 
@@ -73,8 +73,32 @@ But don't start playing yet, you might want to prepare backup and auto-signed ce
 
 *Here Docker people might want Dockerfiles or other stuff. To keep it simple, we won't. Unless you want to.*
 
-### make a nice auto-signed certificate
-It will allow you to have a true certificate you can import on your devices or web browser to avoid error message and man-in-the-middle attacks.
-`sudo docker exec
+### Make a nice auto-signed certificate
 
+It will allow you to have a true certificate you can import on your devices or web browser to avoid error message and man-in-the-middle attacks.
+
+There are six commands to run to do that. (*tip : script it !*)
+
+`sudo docker exec moncozy openssl dhparam -out /etc/cozy/dh2048.pem -outform PEM -2 2048`
+
+`sudo docker exec moncozy openssl genrsa -out /etc/cozy/server.key 2048`
+
+*Wait, what am I...* You're starting openssl in the "moncozy" container to do crypto stuff.
+
+`sudo docker exec -it moncozy openssl req -new -x509 -days 3650 -key /etc/cozy/server.key -out /etc/cozy/server.crt`
+
+*Hey, what about `-it` ?*
+
+It allows you to answer a few question, where you can (as you wish) leave everything blank.
+**EXCEPT** "Common Name (e.g. server FQDN or YOUR name) []:" where you **MUST** put your host Domain Name Server, or IP. If you don't, you won't be able to use your certificate on your devices or web browser easily (if you leave it blank it default to localhost). 
+
+`sudo docker exec moncozy chmod 640 /etc/cozy/server.key`
+
+`sudo docker exec moncozy nginx stop`
+
+`sudo docker exec moncozy nginx start`
+
+
+Phew ! Your Nginx server just restarted and is now using the correct certificate !
+You can check that browsing your host address (which might be <https://localhost/> if you are not working on a remote server). Firefox will shown you an alert, just click "technical details" to check that. It must show you an error message saying "Certificate is self-signed" but NOT "Certificate is only valid for localhost" only (try this again)
 [This wiki is under construction, please come back later to find the next parts]
