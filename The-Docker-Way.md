@@ -100,5 +100,24 @@ It allows you to answer a few question, where you can (as you wish) leave everyt
 
 
 Phew ! Your Nginx server just restarted and is now using the correct certificate !
-You can check that browsing your host address (which might be <https://localhost/> if you are not working on a remote server). Firefox will shown you an alert, just click "technical details" to check that. It must show you an error message saying "Certificate is self-signed" but NOT "Certificate is only valid for localhost" only (try this again)
+You can check that browsing your host address (which might be <https://localhost/> if you are not working on a remote server). Firefox will shown you an alert, just click "technical details" to check that. It must show you an error message saying "Certificate is self-signed" but NOT "Certificate is only valid for localhost" only [try this again](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#make-a-nice-auto-signed-certificate).
+
+
+### Set backup.
+On clean way to backup is to use the replication of your couchdb and backup the database file.
+
+*wait what ?*
+
+\*Sigh\* we will see how to link the place cozy store all important data (the database) to another place (another database) **and** how to copy the file where the database put its data to put it wherever you want.
+
+The name of the database is "couchdb". If you like, learn more here <http://couchdb.apache.org/>.
+
+To talk to the database we'll use the `curl` command followed by a few stuff.
+
+#### First, open the ports
+The couchdb daemon run IN the "moncozy" container. We already opened the ports [here](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#launch-it-)
+
+
+
+# IV - Learn restart and reset.
 [This wiki is under construction, please come back later to find the next parts]
