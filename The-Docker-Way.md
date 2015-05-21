@@ -3,16 +3,16 @@ So you want to install cozy the Docker way.
 This page intend to give you a clear and easy walkthrought to a personnal and reliable cozy install, thought a superficial knowledge of Docker is advised : for that, just go trought the 0 to 4 steps of their tutorial, it should be enought to start <https://www.docker.com/tryit/>.
 
 # I - Introduction (skip if you already know Docker well enough)
-## What is Docker ?
+## 1 - What is Docker ?
 
 In very simple term, it allows to run a software in an isolate environment on a linux system, without eating all your ressources (Virtualisation take more ressources). For a more precise description it's here <https://www.docker.com/whatisdocker/>
 
-## Why Docker ?
+## 2 - Why Docker ?
 
 *because it's cool*
 When you want something light, and don't want to break your ubuntu installation when you mess up with your cozy install.
 
-## Why not Docker ?
+## 3 - Why not Docker ?
 
 It's a bit harder to use than a basic virtualisation (like Virtualbox), thought more efficient.
 If your hardware is really weak, you might want to do a basic install or an image install instead (like Raspberry Pi)
@@ -34,7 +34,7 @@ command won't work which we'll heavily rely on.
 # III - Let's Cozy !
 
 *Yes, already.*
-## Install
+## 1 - Install
 
 You *could* use a pre-packed image pulled from docker, but it's not really good for personnal or production usage. So let's use the nice command provided [here](http://cozy.io/en/host/install.html#docker-image) : 
 
@@ -42,7 +42,7 @@ You *could* use a pre-packed image pulled from docker, but it's not really good 
 
 *here you go grab a coffee because it takes a while to complete*
 
-## Launch it !
+## 2 - Launch it !
 
 When the install is done, you can launch it via this command (*tip : script it !*) : 
 
@@ -69,11 +69,11 @@ won't show you "openssl" on the first lines anymore. (quit with "q").
 Yes if you see a nice welcome page on <http://localhost/> (or on your host adress).
 But don't start playing yet, you might want to prepare backup and auto-signed certificates first.
 
-## The config part
+## 3 - The config part
 
 *Here Docker people might want Dockerfiles or other stuff. To keep it simple, we won't. Unless you want to.*
 
-### Make a nice auto-signed certificate
+### a - Make a nice auto-signed certificate
 
 It will allow you to have a true certificate you can import on your devices or web browser to avoid error message and man-in-the-middle attacks.
 
@@ -103,7 +103,7 @@ Phew ! Your Nginx server just restarted and is now using the correct certificate
 You can check that browsing your host address (which might be <https://localhost/> if you are not working on a remote server). Firefox will shown you an alert, just click "technical details" to check that. It must show you an error message saying "Certificate is self-signed" but NOT "Certificate is only valid for localhost" only [try this again](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#make-a-nice-auto-signed-certificate).
 
 
-### Set backup.
+### b - Set backup.
 On clean way to backup is to use the replication of your couchdb and backup the database file.
 
 *wait what ?*
@@ -118,18 +118,17 @@ To talk to the database we'll use the `curl` command followed by a few stuff.
 The couchdb daemon run IN the "moncozy" container. We already opened the ports [here](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#launch-it-) with the `-p` option.
 
 But this lazy database won't listen to us ! (it only listen to 127.0.0.1 by default)
-
-try `curl localhost:5984` give you `curl: (56) Recv failure:`
-
 Let's make it listen : 
 
 `sudo docker exec sed -i "s/127.0.0.1/0.0.0.0/g" /etc/couchdb/default.ini`
 
 `sudo docker exec supervisorctl restart couchdb`
 
-And try again
+And try
 
-`curl localhost:5984` give you `{"couchdb":"Welcome"...`
+`curl localhost:5984`
+
+Success ! It gives you `{"couchdb":"Welcome"...`
 
 *Yay ?*
 
@@ -145,8 +144,21 @@ In this wiki we'll put it on the host as well, though you might want to put it o
 It will automatically download, install then run this unofficial image with couchdb on it, listening to the 5985 port.
 This container is well educated and already listen to the outer world (no need to edit the /etc/couchdb/default.ini file).
 
-Secure it by loging on http://
+Secure it a bit by logging on http://localhost:5985/_utils/ and setting a user/password.
 
+#### Make them talk
+
+Navigate with your favorite browser on <http://localhost:5985/_utils/replicator.html>
+- change localhost by your host address if necessary.
+- Click "fix this" on the bottom right to fix the Admin party. Which is not secure. At All. Fix this. Now.
+
+
+You can get moncozy's database login/pass with this command : 
+`sudo docker exec moncozy cat /etc/cozy/couchdb.login`
+
+Then log to <http://localhost:5984/_utils/replicator.html>, select "local database" => Cozy, on the left part, and select "remote database" on the left and type : http://\[user_I_just_made\]:\[password_I_just_set\]\moncozypassword\]@localhost:5985/cozy
+
+If it works you should see something in "Event" if not after a few seconds, something's wrong...
 
 # IV - Learn restart and reset.
 [This wiki is under construction, please come back later to find the next parts]
