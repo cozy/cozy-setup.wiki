@@ -114,9 +114,38 @@ The name of the database is "couchdb". If you like, learn more here <http://couc
 
 To talk to the database we'll use the `curl` command followed by a few stuff.
 
-#### First, open the ports
-The couchdb daemon run IN the "moncozy" container. We already opened the ports [here](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#launch-it-)
+#### It Never Listen !
+The couchdb daemon run IN the "moncozy" container. We already opened the ports [here](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#launch-it-) with the `-p` option.
 
+But this lazy database won't listen to us ! (it only listen to 127.0.0.1 by default)
+
+try `curl localhost:5984` give you `curl: (56) Recv failure:`
+
+Let's make it listen : 
+
+`sudo docker exec sed -i "s/127.0.0.1/0.0.0.0/g" /etc/couchdb/default.ini`
+
+`sudo docker exec supervisorctl restart couchdb`
+
+And try again
+
+`curl localhost:5984` give you `{"couchdb":"Welcome"...`
+
+*Yay ?*
+
+More or less. This works, but is not really secure, as the database can be accessed (but not logged on) by any computer who can ping your host on 5984 port. \[Fix me ?\]. So make sure nobody from the outside world can access this port. Securing this kind of access goes beyond this wiki intends, though you can take a look on [couchdb doc](http://docs.couchdb.org/en/1.6.1/) to secure it via https or just [tunnel it through ssh](http://www.revsys.com/writings/quicktips/ssh-tunnel.html).
+
+#### Set the other couchdb
+
+We'll start here another container with another couchdb witch will listen to another port.
+In this wiki we'll put it on the host as well, though you might want to put it on another remote computer (so if your hard drive burn you won't lose your data).
+
+`sudo docker run -d -p 5985:5984 --volume=/home/cozy/backup:/media/backup --name=couchdb klaemo/couchdb`
+
+It will automatically download, install then run this unofficial image with couchdb on it, listening to the 5985 port.
+This container is well educated and already listen to the outer world (no need to edit the /etc/couchdb/default.ini file).
+
+Secure it by loging on http://
 
 
 # IV - Learn restart and reset.
