@@ -46,7 +46,7 @@ You *could* use a pre-packed image pulled from docker, but it's not really good 
 
 When the install is done, you can launch it via this command (*tip : script it !*) : 
 
-`sudo docker run -d -p 80:80 -p 443:443 -p 5984:5984 --name=moncozy --volume=/home/cozy/backup:/media/backup cozy/full`
+`sudo docker run -d -p 80:80 -p 443:443 --name=moncozy --volume=/home/cozy/backup:/media/backup cozy/full`
 
 *Wait, what am I doing here ???*
 
@@ -54,7 +54,7 @@ Well, you start, as a superuser `sudo` docker, which `run`, as a deamon `-d`, th
 
 *What about -p and --volume ?*
 
-`-p` redirect cozy's port to your computer. You can indicate different ports if your port 80, 443, or 5984 are already in use. For example: `-p 6500:443`
+`-p` redirect cozy's port to your computer. You can indicate different ports if your port 80 or 443 are already in use. For example: `-p 6500:443`
 
 `--volume` mount a directory from the host IN the cozy container. Helps with backup. The directory will be created if missing.
 
@@ -115,7 +115,7 @@ The name of the database is "couchdb". If you like, learn more here <http://couc
 To talk to the database we'll use the `curl` command followed by a few stuff.
 
 #### It Never Listen !
-The couchdb daemon run IN the "moncozy" container. We already opened the ports [here](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#launch-it-) with the `-p` option.
+The couchdb daemon run IN the "moncozy" container.
 
 But this lazy database won't listen to us ! (it only listen to 127.0.0.1 by default)
 Let's make it listen : 
@@ -124,41 +124,48 @@ Let's make it listen :
 
 `sudo docker exec supervisorctl restart couchdb`
 
-And try
+Now let's find the ip of your container : 
 
-`curl localhost:5984`
+`docker inspect moncozy | grep IPAddress`
+
+And see if couchdb works
+
+`curl \[ipofmoncozy\]:5984`
 
 Success ! It gives you `{"couchdb":"Welcome"...`
 
 *Yay ?*
 
-More or less. This works, but is not really secure, as the database can be accessed (but not logged on) by any computer who can ping your host on 5984 port. \[Fix me ?\]. So make sure nobody from the outside world can access this port. Securing this kind of access goes beyond this wiki intends, though you can take a look on [couchdb doc](http://docs.couchdb.org/en/1.6.1/) to secure it via https or just [tunnel it through ssh](http://www.revsys.com/writings/quicktips/ssh-tunnel.html).
+Yup. On an open access couchdb putting 0.0.0.0 like we did up there is bad. Thought in a docker, it can only be accessed from the host, so it's ok. Just secure your host.
 
 #### Set the other couchdb
 
-We'll start here another container with another couchdb witch will listen to another port.
-In this wiki we'll put it on the host as well, though you might want to put it on another remote computer (so if your hard drive burn you won't lose your data).
+We'll start here another container.
+In this wiki we'll put it on the same host, though you might want to work something to put your save couchdb  on another remote computer (so if your hard drive burn you won't lose your data).
 
-`sudo docker run -d -p 5985:5984 --volume=/home/cozy/backup:/media/backup --name=couchdb klaemo/couchdb`
+`sudo docker run -d --volume=/home/cozy/backup:/media/backup --name=couchdb klaemo/couchdb`
 
-It will automatically download, install then run this unofficial image with couchdb on it, listening to the 5985 port.
-This container is well educated and already listen to the outer world (no need to edit the /etc/couchdb/default.ini file).
+It will automatically download, install then run this unofficial image with couchdb on it.
+This container is well educated and already listen to the outer world (no need to edit the /etc/couchdb/default.ini file this time).
 
-Secure it a bit by logging on http://localhost:5985/_utils/ and setting a user/password.
+This again : `docker inspect couchdb | grep IPAddress`
+
+Secure it a bit by logging on http://\[IP_of_couchdb\]:5985/_utils/ and setting a user/password.
 
 #### Make them talk
 
-Navigate with your favorite browser on <http://localhost:5985/_utils/replicator.html>
-- change localhost by your host address if necessary.
-- Click "fix this" on the bottom right to fix the Admin party. Which is not secure. At All. Fix this. Now.
+Navigate with your favorite browser on <http://[IP_of_moncozy]:5984/_utils/replicator.html>
 
-
-You can get moncozy's database login/pass with this command : 
+You can log here (bottom right of the page) using moncozy's database login/pass, which you can find this way :
 `sudo docker exec moncozy cat /etc/cozy/couchdb.login`
 
-Then log to <http://localhost:5984/_utils/replicator.html>, select "local database" => Cozy, on the left part, and select "remote database" on the left and type : http://\[user_I_just_made\]:\[password_I_just_set\]\moncozypassword\]@localhost:5985/cozy
+Once logged, select "local database" => Cozy, on the left part, and select "remote database" on the left and type : http://\[user_I_just_made\]:\[password_I_just_set\]@\[IP_of_couchdb\]:5984/cozy
 
-If it works you should see something in "Event" if not after a few seconds, something's wrong...
+*Tip : make it "continuous" if you want a perfect real-time mirroring !*
+
+If it works you should see something in "Event". If not after a few seconds, something is wrong, you'll have data here if you like to understand what's wrong : 
+
+`sudo docker exec moncozy tail -n 50 /var/log/couchdb/couch.log` (also do it for couchdb if needs be)
 
 # IV - Learn restart and reset.
 [This wiki is under construction, please come back later to find the next parts]
