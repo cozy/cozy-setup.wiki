@@ -46,15 +46,15 @@ You *could* use a pre-packed image pulled from docker, but it's not really good 
 
 When the install is done, you can launch it via this command (*tip : script it !*) : 
 
-`sudo docker run -d -p 80:80 -p 443:443 --name=moncozy --volume=/home/cozy/backup:/media/backup cozy/full`
+`sudo docker run --restart=always -d -p 80:80 -p 443:443 --name=moncozy --volume=/home/cozy/backup:/media/backup cozy/full`
 
 *Wait, what am I doing here ???*
 
 Well, you start, as a superuser (`sudo`) docker, which `run`, as a deamon (`-d`), the `cozy/full` image you just made.
 
-*What about -p and --volume ?*
+*What about -p, --restart=always and --volume ?*
 
-`-p` redirect cozy's port to your computer. You can indicate different ports if your port 80 or 443 are already in use. For example: `-p 6500:443`.
+`-p` redirect cozy's port to your computer. You can indicate different ports if your port 80 or 443 are already in use. For example: `-p 6500:443`. `--restart=always` ask docker to always restart the container if it crash or if the host restart.
 
 `--volume` mount a directory from the host IN the cozy container. Helps with backup. The directory will be created if missing.
 
