@@ -1,4 +1,4 @@
-Kresus est une application de suivis de ses comptes bancaires.
+Kresus est une application de suivi de ses comptes bancaires.
 
 Elle est actuellement principalement à destination des banques françaises.
 
