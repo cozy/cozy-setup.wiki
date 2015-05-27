@@ -1,6 +1,6 @@
 Kresus est une application de suivi de ses comptes bancaires.
 
-Elle est actuellement principalement à destination des clients banques françaises.
+Elle est actuellement principalement à destination des clients de banques françaises.
 
 Fonctionnalités principales :  
 
