@@ -1,6 +1,6 @@
 **Note : cette page va progressivement être traduite en français. Si vous y changez des choses, merci de le signaler également sur la [page en anglais](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way), afin qu'un membre de la communauté puisse répercuter le changement la-bas.**
 
-Donc vous voulez utiliser Docker.
+Alors comme ça vous voulez utiliser Docker ?
 
 Le but de cette page est de vous fournir un moyen clair et simple d'installer Cozy (de façon fiable et stable) sous Docker. Cependant, une connaissance superficielle de Docker est souhaitable. Pour cela, les étapes 0 à 4 de leur [tutoriel](https://www.docker.com/tryit/) est amplement suffisant.
 
