@@ -22,8 +22,8 @@
         * Sync
     * Tierces :
         * Quickmarks (Successeur de Bookmarks)
-        * [Konnectors](https://github.com/frankrousseau/konnectors), pour récupérer des documents de diverses sources (twitter, fournisseur internet, etc.)
-        * [Kresus](https://github.com/bnjbvr/kresus)[Wiki !](https://github.com/cozy/cozy-setup/wiki/Kresus), application de banque personnelle, basée sur cozy-pfm et qui permet d'effectuer des analyses poussées de son historique d'opérations
+        * [Konnectors](https://github.com/cozy-labs/konnectors), pour récupérer des documents de diverses sources (twitter, fournisseur internet, etc.)
+        * [Kresus](https://github.com/bnjbvr/kresus) [Wiki !](https://github.com/cozy/cozy-setup/wiki/Kresus), application de banque personnelle, basée sur cozy-pfm et qui permet d'effectuer des analyses poussées de son historique d'opérations
         * [Haste](https://github.com/clochix/haste-server), un portage du [projet du même nom](https://github.com/seejohnrun/haste-server), qui est un genre de [pastbin](http://fr.wikipedia.org/wiki/Pastebin).
         * [Ghost](https://github.com/cozy-labs/cozy-ghost), un portage du [projet du même nom](https://github.com/TryGhost/Ghost), qui est un système de management de blog.
 
