@@ -79,7 +79,7 @@ But don't start playing yet, you might want to prepare **backup** and **auto-sig
 
 It will allow you to have a true certificate you can import on your devices or web browser to avoid error message and man-in-the-middle attacks.
 
-There are six commands to run to do that. (*tip : script it !*)
+There are five commands to run to do that. (*tip : script it !*)
 
 `sudo docker exec moncozy openssl dhparam -out /etc/cozy/dh2048.pem -outform PEM -2 2048`
 
@@ -96,9 +96,7 @@ It allows you to answer a few question, where you can (as you wish) leave everyt
 
 `sudo docker exec moncozy chmod 640 /etc/cozy/server.key`
 
-`sudo docker exec moncozy nginx stop`
-
-`sudo docker exec moncozy nginx start`
+`sudo docker exec moncozy supervisorctl restart nginx`
 
 
 Phew ! Your Nginx server just restarted and is now using the correct certificate !
