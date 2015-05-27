@@ -45,29 +45,29 @@ Vous *pourriez* utiliser une image pré-fabriquée, issue des dépôts Docker. C
 
 *Pause café n°1 : ça va prendre un bout de temps.*
 
-## 2 - Launch it !
+## 2 - Lancez-le ! (pas trop fort).
 
-When the install is done, you can launch it via this command (*tip : script it !*) : 
+Quand l'installation est terminée, vous pouvez démarrer le **container "moncozy"** via cette commande (*astuce : scriptez-la !*) : 
 
 `sudo docker run --restart=always -d -p 80:80 -p 443:443 --name=moncozy --volume=/home/cozy/backup:/media/backup cozy/full`
 
-*Wait, what am I doing here ???*
+*Oula ! Qu'est-ce que je fait ???*
 
-Well, you start, as a superuser (`sudo`) docker, which `run`, as a deamon (`-d`), the `cozy/full` image you just made.
+Alors, vous démarrez un container nommé `--name=`moncozy, en tant que superutilisateur (`sudo`) docker, qui lance `run`, en tant que démon (`-d`), l'image `cozy/full` que vous venez de fabriquer.
 
-*What about -p, --restart=always and --volume ?*
+*Oui mais -p, --restart=always et --volume ?*
 
-`-p` redirect cozy's port to your computer. You can indicate different ports if your port 80 or 443 are already in use. For example: `-p 6500:443`. `--restart=always` ask docker to always restart the container if it crash or if the host restart.
+`-p` redirige les ports utilisés par cozy vers l'hôte. Vous pouvez indiquer d'autres ports si ceux-ci sont déjà utilisés Par exemple: `-p 6500:443`. `--restart=always` demande à docker de tenter à tout prix de redémarrer le container s'il crash ou que l'hôte redémare.
 
-`--volume` mount a directory from the host IN the cozy container. Helps with backup. The directory will be created if missing.
+`--volume` monte un répertoire de l'hôte DANS le container "moncozy". Ca aide pour les sauvegardes. Les répertoires correspondants sont créés automatiquement s'ils n'existent pas.
 
-/!\ The first launch might take a while (openssl is creating a new certificate), so grab another cofee. You can go to the next part when
+/!\ Le premier démarrage peux prendre longtemps (selon votre puissance de calcul) car Cozy crée un premier certificat SSL. Allez vous faire un autre cagé. Vous pouvez passer à l'étape suivante quand
 
 `top`
 
-won't show you "openssl" on the first lines anymore. (quit with "q").
+ne montre plus "openssl" dans les premières lignes. (quittez avec "q").
 
-*Is everything ok ?*
+*Est-ce que tout va bien ?*
 
 Yes if you see a nice welcome page on <http://localhost/> (or on your host adress).
 But don't start playing yet, you might want to prepare **backup** and **auto-signed certificates** first.
