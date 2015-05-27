@@ -96,9 +96,7 @@ It allows you to answer a few question, where you can (as you wish) leave everyt
 
 `sudo docker exec moncozy chmod 640 /etc/cozy/server.key`
 
-`sudo docker exec moncozy nginx stop`
-
-`sudo docker exec moncozy nginx start`
+`sudo docker exec moncozy supervisorctl restart nginx`
 
 
 Phew ! Your Nginx server just restarted and is now using the correct certificate !
