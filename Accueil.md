@@ -11,7 +11,7 @@
     * Sur l'hôte
     * Par image
     * Par virualisation
-    * [Par docker (eng)](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way)
+    * [Par docker (en cours de traduction)](https://github.com/cozy/cozy-setup/wiki/La-fa%C3%A7on-%22Docker%22)
 * [Paquets, utilisateurs et fichiers de configuration (eng)](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
 
 * **Applications Cozy**
