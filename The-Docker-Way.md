@@ -1,3 +1,5 @@
+**This page is hoped to mirror the french one. If you change something here, please notify it on [the french page](https://github.com/cozy/cozy-setup/wiki/La-fa%C3%A7on-%22Docker%22) so a french community member might translate it later**
+
 So you want to install cozy the Docker way.
 
 This page intend to give you a clear and easy walkthrought to a personnal and reliable cozy install, thought a superficial knowledge of Docker is advised : for that, just go trought the 0 to 4 steps of their tutorial, it should be enought to start <https://www.docker.com/tryit/>.
