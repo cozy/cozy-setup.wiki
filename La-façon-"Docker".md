@@ -4,45 +4,46 @@ Donc vous voulez utiliser Docker.
 
 Le but de cette page est de vous fournir un moyen clair et simple d'installer Cozy (de façon fiable et stable) sous Docker. Cependant, une connaissance superficielle de Docker est souhaitable. Pour cela, les étapes 0 à 4 de leur [tutoriel](https://www.docker.com/tryit/) est amplement suffisant.
 
-# I - Introduction (skip if you already know Docker well enough)
-## 1 - What is Docker ?
+# I - Introduction à Docker (les initiés peuvent sauter cette partie)
+## 1 - Qu'est-ce que Docker ?
 
-In very simple term, it allows to run a software in an isolate environment on a linux system, without eating all your ressources (Virtualisation take more ressources). For a more precise description it's here <https://www.docker.com/whatisdocker/>
+De façon très basique, Docker permet de faire tourner un logiciel dans un environnement isolé, sur un hôte linux, sans en manger toutes les ressources (la Virtualisation est beaucoup plus gourmande). Pour plus d'infos c'est par là : <https://www.docker.com/whatisdocker/>
 
-## 2 - Why Docker ?
+## 2 - Pourquoi Docker ?
 
-*Because it's cool.*
+*Parceque c'est cool.*
 
-When you want something light, and don't want to break your ubuntu installation when you mess up with your cozy install.
+Parceque vous voulez quelque chose de léger et que vous ne voulez pas casser votre Ubuntu en bidouillant Cozy.
 
-## 3 - Why not Docker ?
+## 3 - Pourquoi **pas** Docker ?
 
-It's a bit harder to use than a basic virtualisation (like Virtualbox), thought more efficient.
+C'est un peu plus compliqué qu'une simple virtualisation (ex. Virtualbox), mais plus efficace.
 
-If your hardware is really weak, you might want to do a basic install or an image install instead (like Raspberry Pi)
+Si votre materiel est vraiment limité, vous préfererez probablement passer par une installation basique, ou par une image (comme pour le Raspberry Pi).
 
-# II - Let's install docker !
+# II - Allons-y ! (Installation)
 
-Here we assume you already have a running debian-based system running on your computer, preferably Ubuntu 15.04 or better. And that you know how to open a terminal. If you don't, look in your distrib for a way to install Docker, or do it the [hard way](https://docs.docker.com/installation/#installation).
+Ici nous partirons du principe que vous avez déjà une distribution basée sur debian tournant sur votre système. De préférence Ubuntu 15.04 ou plus. Et que vous savez ouvrir un terminal. Sinon, vous devrez trouver un moyen d'installer docker dans votre distribution ou le faire [façon bourrin(https://docs.docker.com/installation/#installation).
 
 `sudo apt-get install docker.io`
 
-**don't forget ".io" at the end, the "docker" package is something else**
+**n'oubliez surtout pas ".io" à la fin. Le packet "docker" n'est pas du tout ce qu'on recherche.**
 
-Make sure your docker version is >= 1.4 : 
+Assurez-vous d'avoir la bonne version de Docker (>= 1.4) : 
 
-`docker version` should give you at least "Client version: 1.4.0" or better. Else the `docker exec` which we'll heavily rely on, won't work.
+`docker version` doit donc afficher "Client version: 1.4.0" ou plus. Si ce n'est pas le cas, la commande `docker exec`, que nous allons **beaucoup** utiliser ici ne marchera pas.
 
-# III - Let's Cozy !
+# III - Cozytons !
 
-*Yes, already.*
-## 1 - Install
+*Oui, déjà.*
 
-You *could* use a pre-packed image pulled from docker, but it's not really good for personnal or production usage. So let's use the nice command provided [here](http://cozy.io/en/host/install.html#docker-image) : 
+## 1 - Installation
+
+Vous *pourriez* utiliser une image pré-fabriquée, issue des dépôts Docker. C'est rapide, mais pas génial pour un usage personnel (notamment niveau sécurité). Nous utiliserons donc la jolie commande [ici présente](http://cozy.io/en/host/install.html#docker-image) :
 
 `sudo docker build -t cozy/full github.com/cozy-labs/cozy-docker`
 
-*Here you go grab a coffee because it takes a while to complete.*
+*Pause café n°1 : ça va prendre un bout de temps.*
 
 ## 2 - Launch it !
 
