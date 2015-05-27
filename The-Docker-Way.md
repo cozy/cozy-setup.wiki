@@ -52,7 +52,7 @@ When the install is done, you can launch it via this command (*tip : script it !
 
 *Wait, what am I doing here ???*
 
-Well, you start, as a superuser (`sudo`) docker, which `run`, as a deamon (`-d`), the `cozy/full` image you just made.
+Well, you start a container `--name`d "moncozy", as a superuser (`sudo`) docker, which `run`, as a deamon (`-d`), the `cozy/full` image you just made.
 
 *What about -p, --restart=always and --volume ?*
 
