@@ -77,7 +77,7 @@ But don't start playing yet, you might want to prepare **backup** and **auto-sig
 
 ### a - Make a nice auto-signed certificate
 
-It will allow you to have a true certificate you can import on your devices or web browser to avoid error message and man-in-the-middle attacks.
+It will allow you to have a true certificate you can import on your devices (ex. Android with [CAdroid](https://play.google.com/store/apps/details?id=at.bitfire.cadroid&hl=en) or web browser to avoid error message and man-in-the-middle attacks.
 
 There are five commands to run to do that. (*tip : script it !*)
 
