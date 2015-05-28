@@ -69,41 +69,40 @@ ne montre plus "openssl" dans les premières lignes. (quittez avec "q").
 
 *Est-ce que tout va bien ?*
 
-Yes if you see a nice welcome page on <http://localhost/> (or on your host adress).
-But don't start playing yet, you might want to prepare **backup** and **auto-signed certificates** first.
+Oui si une jolie page vous accueille sur <http://localhost/> (ou bien sur l'adresse de votre hôte).
+Mais ne cozytez pas tout de suite. Vous voulez probablement préparer la **sauvegarde** et **les certificats auto-signés** d'abord.
 
-## 3 - The config part
+## 3 - La config.
 
-*Here Docker people might want Dockerfiles or other stuff. To keep it simple, we won't. Unless you want to.*
+*Ici le peuple Docker voudra des Dockerfiles ou équivalent. Pour garder les choses simples et facilement configurable, nous n'en parlerons pas. Sauf si bien sûr quelqu'un veux rajouter un chapitre là-dessus.*
 
-### a - Make a nice auto-signed certificate
+### a - Faire un joli certificat auto-signé.
 
-It will allow you to have a true certificate you can import on your devices or web browser to avoid error message and man-in-the-middle attacks.
+Cette partie vous permettra d'avoir un vrai certificat auto-signé bien configuré, que vous pourrez importer sur vos appareils (ex. Android avec [CAdroid](https://play.google.com/store/apps/details?id=at.bitfire.cadroid&hl=fr)) ou votre navigateur web sans message d'erreur ou risque d'attaque type "l'homme au milieu".
 
-There are six commands to run to do that. (*tip : script it !*)
+Il y a pour cela cinq commandes à lancer. (*Astuce : scriptez-les !*)
 
 `sudo docker exec moncozy openssl dhparam -out /etc/cozy/dh2048.pem -outform PEM -2 2048`
 
 `sudo docker exec moncozy openssl genrsa -out /etc/cozy/server.key 2048`
 
-*Wait, what am I...* You're starting openssl in the "moncozy" container to do crypto stuff.
+*Attend attend, je fais qu...* vous démarrez openssl dans le container "moncozy" pour faire des trucs de cryptographie.
 
 `sudo docker exec -it moncozy openssl req -new -x509 -days 3650 -key /etc/cozy/server.key -out /etc/cozy/server.crt`
 
-*Hey, what about `-it` ?*
+*Euh, et `-it` c'est quoi ?*
 
-It allows you to answer a few question, where you can (as you wish) leave everything blank.
-**EXCEPT** `Common Name (e.g. server FQDN or YOUR name) []:` where you **MUST** put your host Domain Name Server, or IP. If you don't, you won't be able to use your certificate on your devices or web browser easily (if you leave it blank it default to localhost). 
+Ca permet de répondre à quelques questions dans le terminal. Vous pouvez laisser tout vide **SAUF** `Common Name (e.g. server FQDN or YOUR name) []:` où vous **DEVEZ** mettre l'adresse web de votre hôte (ex : adresse.moncozy.com). Si vous laissez cette question sans réponse, il mettre "localhost" par défaut, et donc il sera impossible d'importer votre certificat sur votre appareil. Et votre navigateur vous affichera encore plus de mise en garde.
 
 `sudo docker exec moncozy chmod 640 /etc/cozy/server.key`
 
 `sudo docker exec moncozy supervisorctl restart nginx`
 
 
-Phew ! Your Nginx server just restarted and is now using the correct certificate !
-You can check that browsing your host address (which might be <https://localhost/> if you are not working on a remote server).
+Enfin ! Votre serveur Nginx viens de redémarrer et utilise désormais le bon certificat !
+Vous pouvez le vérifier en navigant vers l'adresse de votre hôte (qui peut être <https://localhost/> si vous ne travaillez sur un accès externe).
 
-Firefox will shown you an alert, just click "technical details" to check that. It must show you an error message saying "Certificate is self-signed" only, but NOT "Certificate is only valid for localhost". If it does, [try this again](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#make-a-nice-auto-signed-certificate).
+Firefox (ou autre) va alors vous montrer un message d'alerte. Cliquez "Détails techniques" pour vérifier. Le SEUL message d'erreur doit être "Certificate is self-signed" only, but NOT "Certificate is only valid for localhost". If it does, [try this again](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#make-a-nice-auto-signed-certificate).
 
 
 ### b - Set backup.
