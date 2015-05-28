@@ -102,7 +102,7 @@ Ca permet de répondre à quelques questions dans le terminal. Vous pouvez laiss
 Enfin ! Votre serveur Nginx viens de redémarrer et utilise désormais le bon certificat !
 Vous pouvez le vérifier en navigant vers l'adresse de votre hôte (qui peut être <https://localhost/> si vous ne travaillez sur un accès externe).
 
-Firefox (ou autre) va alors vous montrer un message d'alerte. Cliquez "Détails techniques" pour vérifier. Le SEUL message d'erreur doit être "Certificate is self-signed" only, but NOT "Certificate is only valid for localhost". If it does, [try this again](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#make-a-nice-auto-signed-certificate).
+Firefox (ou autre) va alors vous montrer un message d'alerte. Cliquez "Détails techniques" pour vérifier. Le SEUL message d'erreur doit être "Le certificat n'est pas sûr car il est auto-signé." mais PAS "Ce certificat n'est valide que pour localhost". Si c'est le cas, [retour à la case départ](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#make-a-nice-auto-signed-certificate).
 
 
 ### b - Set backup.
