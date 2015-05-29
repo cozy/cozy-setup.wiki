@@ -201,7 +201,7 @@ Here we are :-) You might have to restore the replication, or restart the `couch
 
 NO.
 
-Your containers are still here. They are just stopped. **Not** dead.
+Your containers are still here. And they should have restarted as well if you used the `--restart` option. If not, they are just stopped. **Not** dead.
 So just restart them :
  
 `docker start moncozy couchdb`
