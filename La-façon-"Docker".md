@@ -121,9 +121,9 @@ Le processus démon de CouchDB tourne DANS le container "moncozy", bien au chaud
 
 Forçons-le à écouter en changeant 127.0.0.1 par 0.0.0.0 dans le fichier de conf de couchDB : 
 
-`sudo docker exec sed -i "s/127.0.0.1/0.0.0.0/g" /etc/couchdb/default.ini`
+`sudo docker exec moncozy sed -i "s/127.0.0.1/0.0.0.0/g" /etc/couchdb/default.ini`
 
-`sudo docker exec supervisorctl restart couchdb`
+`sudo docker exec moncozy supervisorctl restart couchdb`
 
 Ensuite, trouvons l'IP du container :
 
