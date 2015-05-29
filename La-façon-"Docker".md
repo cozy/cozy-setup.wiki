@@ -105,129 +105,128 @@ Vous pouvez le vérifier en navigant vers l'adresse de votre hôte (qui peut êt
 Firefox (ou autre) va alors vous montrer un message d'alerte. Cliquez "Détails techniques" pour vérifier. Le SEUL message d'erreur doit être "Le certificat n'est pas sûr car il est auto-signé." mais PAS "Ce certificat n'est valide que pour localhost". Si c'est le cas, [retour à la case départ](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#make-a-nice-auto-signed-certificate).
 
 
-### b - Set backup.
-On clean way to backup is to use the replication of your couchdb and backup the database file.
+### b - Sauvegarder et restaurer.
+Une bonne façon de sauvegarder ses données est d'utiliser la fonction de réplication de la dase de donnée couchdb avec une autre base de donnée couchdb puis de sauvegarder le fichier de base de donnée.
 
-*Wait what ?*
+*Pardon ?*
 
-\*Sigh\* we will see how to link the place cozy store all important data (the database) to another place (another database) **and** how to copy the file where the database put its data to put it wherever you want.
+\*Soupir\* On va lier l'endroit où sont stockées les données de Cozy (sa base de donnée) avec un autre endroit de stockage de données (une autre base de donnée) **puis** on va copier le fichier qu'utilise la seconde base de donnée pour le mettre où vous voulez.
 
-The name of the database is "couchdb". If you like, learn more [here](http://couchdb.apache.org/).
+Le nom de la base de donnée est "couchdb". Plus d'infos [ici](http://couchdb.apache.org/).
 
-To talk to the database we'll use the `curl` command followed by a few stuff, and the Futon web interface.
+Pour parler à la base de donnée nous utiliserons la commande `curl` suivie de quelques instructions, ainsi que l'interface web Futon.
 
-#### - It Never Listen !
-The couchdb daemon run IN the "moncozy" container, comfy there, but won't listen to us ! (it only listen to 127.0.0.1 by default).
+#### - Il n'écoute jamais !
+Le processus démon de CouchDB tourne DANS le container "moncozy", bien au chaud. Mais il n'écoute pas ! (par défaut il n'écoute que 127.0.0.1).
 
-Let's make it listen : 
+Forçons-le à écouter en changeant 127.0.0.1 par 0.0.0.0 dans le fichier de conf de couchDB : 
 
 `sudo docker exec sed -i "s/127.0.0.1/0.0.0.0/g" /etc/couchdb/default.ini`
 
 `sudo docker exec supervisorctl restart couchdb`
 
-Now let's find the ip of your container : 
+Ensuite, trouvons l'IP du container :
 
 `docker inspect moncozy | grep IPAddress`
 
-And see if couchdb works
+Et vérifions que couchDB fonctionne.
 
 `curl [ipofmoncozy]:5984`
 
-Success ! It gives you `{"couchdb":"Welcome"...`
+Bravo ! Il vous a répondu `{"couchdb":"Welcome"...` Sinon, il y a un problème.
 
 *Yay ?*
 
-Yup. On an open access couchdb putting 0.0.0.0 like we did up there is bad. Thought in a docker, it can only be accessed from the host, so it's ok. Just secure your host.
+Oui. Ouvrir un accès libre à couchdb en mettant 0.0.0.0 n'est pas très sécurisé, mais le container docker ne pouvant être accédé que depuis l'hôte, ça va. Il suffit juste de sécuriser l'hôte.
 
-#### - Set the other couchdb
+#### - L'autre CouchDB
 
-We'll start here another couchdb in a docker container.
-In this wiki we'll put it on the same host, though you might want to work something to put your backup couchdb  on another remote computer (so if your hard drive burn you won't lose your data).
+Ici nous allons démarrer une autre CouchDB tournant sous Docker. Ici un 2e container appelé "couchdb".
+Dans ce wiki nous le mettrons sur le même hôte. Cependant vous voudrez mettre votre seconde base de donnée à un autre endroit afin de ne pas tout perdre si vous brûlez votre disque dur.
 
 `sudo docker run -d --volume=/home/cozy/backup:/media/backup --name=couchdb klaemo/couchdb`
 
-It will automatically download, install then run this **unofficial image** with couchdb on it.
-This container is well educated and already listen to the host (no need to edit the /etc/couchdb/default.ini file this time).
+Cette commande télécharge, installe et lance automatiquement l'image **non officielle** contenant CouchDB.
+Ce container est bien élevé et écoute déjà l'hôte. Pas besoin de bidouiller sa config cette fois-ci (dans `/etc/couchdb/default.ini`).
 
-This again : `docker inspect couchdb | grep IPAddress`
+Et on recommence à chercher l'IP : `docker inspect couchdb | grep IPAddress`
 
-Secure it a bit by logging on <http://[IP_of_couchdb]:5985/_utils/> and setting a user/password.
+Sécurisez couchdb en vous connectant à <http://[IP_de_couchdb]:5985/_utils/> et en configurant un utilisateur et un mot de passe.
 
-#### - Make them talk
+#### - Qu'ils se parlent enfin.
 
-Navigate with your favorite browser on <http://[IP_of_moncozy]:5984/_utils/replicator.html>
+A l'aide de votre navigateur préféré allez sur <http://[IP_de_moncozy]:5984/_utils/replicator.html>
 
-You can log here (bottom right of the page) using moncozy's database login/pass, which you can find this way :
+Ici vous pourrez vous connecter (en bas à droite) avec l'identifiant et le mot de passe du CouchDB de "moncozy". Vous les trouverez à l'aide de cette commande :
+
 `sudo docker exec moncozy cat /etc/cozy/couchdb.login`
 
-Once logged, select "local database" => Cozy, on the left part, and select "remote database" on the left and type : `http://[user_I_just_made]:[password_I_just_set]@[IP_of_couchdb]:5984/cozy`
+Une fois connecté, sélectionnez "local database" => Cozy, sur la partie gauche, et "remote database" sur la droite. Entrez : `http://[nom_d'utilisateur_couchdb]:[mdp_couchdb]@[IP_de_couchdb]:5984/cozy`
 
-*Tip : make it "continuous" if you want a perfect real-time mirroring !*
+*Astuce : rendez-ça "continuous" si vous voulez un miroir en temps réel !*
 
-If it works you should see something in "Event". If not after a few seconds, something is wrong. Find debugging data here :  
+Si ça marche, vous verrez quelque chose apparaitre dans "Event". Si rien ne s'affiche au bout de quelque secondes, quelque chose ne va pas. Trouvez quoi en tapant ça :
 
 `sudo docker exec moncozy tail -n 50 /var/log/couchdb/couch.log` 
 
-Also do it for couchdb if needs be.
+Vous pouvez répéter cette commande de débogage pour le container couchdb si nécessaire.
 
-#### - backup and restore the database file
+#### - Sauvegarder et restaurer le fichier de la base de donnée.
 
-Here we'll backup the database file, but only the one from couchdb.
+Ici nous allons sauvegarder le fichier de la base de donnée. Nous ne travaillerons que depuis le container "couchdb".
 
-Why ? Because it's easier to backup and restore when you control the password. (each time you re-create the cozy container from scratch, the password change, which can be messy when restoring the `cozy.couch` file).
+Pourquoi ? Parcequ'il est plus facile de sauvegarder et de restaurer ce fichier quand vous contrôlez les mots de passe. En effet, chaque vous que vous re-créez le container cozy depuis 0, le nom d'utilisateur et le mot de passe changent, ce qui peux compliquer les choses quand vous restaurez le fichier `cozy.couch`.
 
-So let's backup : 
+Sauvegardons : 
 
 `docker exec moncozy cp -a /var/lib/couchdb/cozy.couch /media/backup/cozy.couch`
 
-So here we copy, archive-mode `-a` the `cozy.couch` file, and put it in the **host** directory `/home/cozy/backup`
+Donc ici nous copions, en mode archive `-a` le fichier `cozy.couch` et le mettons dans le répertoire `/home/cozy/backup` de **l'hôte**.
 
-*Whaaaaat ? I don't see this path in the command you gave me !*
+*Quoiiiiii ? Mais ce répertoire n'apparait pas dans la ligne de commande !*
 
-Yup. We're working IN the container, here. And when we started the moncozy container, we asked him to mount the host directory `/home/cozy/backup` on the `/media/backup` path.
+En effet. Nous travaillons ici DANS le container couchdb. Or, quand nous l'avons lancé, nous lui avons demandé de monter le répertoire de l'hôte `/home/cozy/backup` sur le répertoire `/media/backup` du container couchdb.
 
-So after that command, you'll find your `cozy.couch` database in `/home/cozy/backup`. If you want to set another path, do it when you start the container, [here](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#2---launch-it-).
+Donc après cette commande vous trouverez le fichier de la base de donnée `cozy.couch` dans `/home/cozy/backup`. Si vous voulez le mettre dans un autre répertoire, vous devrez le prévoir au démarrage du container, [ici](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#2---launch-it-).
 
-Restore it : 
+Restaurons : 
 `docker exec moncozy cp -a /media/backup/cozy.couch /var/lib/couchdb/cozy.couch`
 
-Here we are :-) You might have to restore the replication, or restart the `couchdb` after that. [testing needed]
+Et voila ! Vous aurez peut-être besoin de ré-activer la réplication, voire de redémarrer couchdb après ça [tests plus approfondis nécessaires].
 
-# IV - Learn restart and reset.
+# IV - Apprenez à redémarrer et à tout remettre à zéro.
 
-## 1 - Restart
+## 1 - Redémarrer.
 
-*Hey, I had to reboot, and my server is down, do I run the "run" command again ?*
+*Hey, j'ai du redémarrer l'hôte, dois-je lancer la commande "run" à nouveau ?*
 
-NO.
+NON.
 
-Your containers are still here. They are just stopped. **Not** dead.
-So just restart them :
+Vos containers sont toujours là, et ont du redémarrer automatiquement si vous avez bien mis la fonction `--restart` au moment de lancer le container pour la première fois. Sinon redémarrez-les comme ça : 
  
 `docker start moncozy couchdb`
 
-And everything should be back.
+Et tout doit être revenu.
 
-## 2 - Reset
+## 2 - Remise à zéro.
 
-*Hey, I want to start from scratch again, do I run the "run" command again ?*
+*Hey, je veux TOUT recommencer à zéro, est-ce que je lance à nouveau la commande "run" ?*
 
-**NO**. Uh... yes. Uh... a bit of both ?
+**NON**. Euh... oui... euh... un peu des deux ?
 
-First you have to clean your old containers.
-List them : 
+D'abord, purgeons les anciens containers :
+Listons-les :
 
 `docker ps`
 
-If you have not mess up too much, there should only be "moncozy" and "couchdb"
-Remove them AND their filesystem (with `-v`), or their ghost filesystem will haunt your hardrive forever. Almost. At least take a lot of place until you dig in docker's filesystems.
+Si vous n'avez pas fait trop de bêtises, il ne devrait ici y avoir que "moncozy" et "couchdb" et leurs identifiants. Retirez-les AVEC leurs fichiers systèmes (avec `-v`), ou leur fantôme hantera votre ordinateur pour toujours. Ou presque. En fait ils prendrons surtout beaucoup de place jusqu'à ce que vous alliez fouiner dans les fichiers systèmes de Docker.
 
 `docker rm -v moncozy couchdb`
 
-## 3 - restore
+## 3 - Restauration
 
-*Hem, I want to restart from scratch but include my old database. What do I do ?*
+*Hem, je veux repartir de zéro, mais en restaurant ma vieille base de donnée, qu'est-ce que je fait ?*
 
-You do everything again.
-If you made a few scripts on the way it's really fast and easy.
-To restore don't forget to [restore](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#--backup-and-restore-the-database-file) the file => couchdb THEN make the replication process
+Vous recommencez tout à nouveau.
+Si vous avez fait quelques scripts la première fois, c'est rapide et facile.
+N'oubliez pas de [restaurer le fichier de base de donnée](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way#--backup-and-restore-the-database-file) VERS couchdb PUIS d'appliquer le processus de réplication.
