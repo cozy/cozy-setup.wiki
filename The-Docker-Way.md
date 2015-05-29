@@ -121,9 +121,9 @@ The couchdb daemon run IN the "moncozy" container, comfy there, but won't listen
 
 Let's make it listen : 
 
-`sudo docker exec sed -i "s/127.0.0.1/0.0.0.0/g" /etc/couchdb/default.ini`
+`sudo docker exec moncozy sed -i "s/127.0.0.1/0.0.0.0/g" /etc/couchdb/default.ini`
 
-`sudo docker exec supervisorctl restart couchdb`
+`sudo docker exec moncozy supervisorctl restart couchdb`
 
 Now let's find the ip of your container : 
 
