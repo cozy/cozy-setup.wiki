@@ -153,6 +153,8 @@ Et on recommence à chercher l'IP : `docker inspect couchdb | grep IPAddress`
 
 Sécurisez couchdb en vous connectant à <http://[IP_de_couchdb]:5985/_utils/> et en configurant un utilisateur et un mot de passe.
 
+Ensuite cliquez sur "Create Database …" et créez une base appellée "cozy". Elle servira juste après.
+
 #### - Qu'ils se parlent enfin.
 
 A l'aide de votre navigateur préféré allez sur <http://[IP_de_moncozy]:5984/_utils/replicator.html>
