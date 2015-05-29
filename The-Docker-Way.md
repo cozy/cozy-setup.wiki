@@ -153,6 +153,8 @@ This again : `docker inspect couchdb | grep IPAddress`
 
 Secure it a bit by logging on <http://[IP_of_couchdb]:5985/_utils/> and setting a user/password.
 
+Then "create a new database" named cozy. It will soon be in use.
+
 #### - Make them talk
 
 Navigate with your favorite browser on <http://[IP_of_moncozy]:5984/_utils/replicator.html>
@@ -166,7 +168,7 @@ Once logged, select "local database" => Cozy, on the left part, and select "remo
 
 If it works you should see something in "Event". If not after a few seconds, something is wrong. Find debugging data here :  
 
-`sudo docker exec moncozy tail -n 50 /var/log/couchdb/couch.log` 
+`sudo docker exec moncozy tail -n 50 /var/log/couchdb/couch.log`
 
 Also do it for couchdb if needs be.
 
