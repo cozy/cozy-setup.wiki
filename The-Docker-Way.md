@@ -160,7 +160,7 @@ Navigate with your favorite browser on <http://[IP_of_moncozy]:5984/_utils/repli
 You can log here (bottom right of the page) using moncozy's database login/pass, which you can find this way :
 `sudo docker exec moncozy cat /etc/cozy/couchdb.login`
 
-Once logged, select "local database" => Cozy, on the left part, and select "remote database" on the left and type : `http://[user_I_just_made]:[password_I_just_set]@[IP_of_couchdb]:5984/cozy`
+Once logged, select "local database" => Cozy, on the left part, and select "remote database" on the right and type : `http://[user_I_just_made]:[password_I_just_set]@[IP_of_couchdb]:5984/cozy`
 
 *Tip : make it "continuous" if you want a perfect real-time mirroring !*
 
