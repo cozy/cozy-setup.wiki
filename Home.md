@@ -10,7 +10,7 @@
     * On the host/your computer
     * From an image
     * Virtual machine
-    * [The Docker way](https://github.com/cozy/cozy-setup/wiki/The-Docker-Way)
+    * [The Docker way](https://github.com/cozy/cozy-setup/wiki/2.4.-The-Docker-Way)
 * **Available applications for Cozy**
     * Officials : 
         * Contacts
@@ -24,5 +24,5 @@
         * [Haste](https://github.com/clochix/haste-server), a port of the [identically named project](https://github.com/seejohnrun/haste-server), that is, a pastebin-like.
         * [Ghost](https://github.com/cozy-labs/cozy-ghost), a port of the [identically named project](https://github.com/TryGhost/Ghost), that is, a blog management system.
 * **Development Area**
-    * [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/Packages,-users-and-config-files)
+    * [Packages, users and config files](https://github.com/cozy/cozy-setup/wiki/4.-Packages,-users-and-config-files)
     * How to connect an Android app to your Cozy?
