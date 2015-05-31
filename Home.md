@@ -1,5 +1,5 @@
 # Home / Accueil
-**Accueil pour les francophones, par ici => <https://github.com/cozy/cozy-setup/wiki/Accueil>**
+**Accueil pour les francophones, par ici => <https://github.com/cozy/cozy-setup/wiki/*Accueil>**
 
 *This wiki is being re-written from scratch, any help is welcome ! :-) Any discussions about pages here : <https://forum.cozy.io/c/discuss>*
 
