@@ -19,7 +19,7 @@
         * Sync
     * Independent developers
         * Quickmarks (successor of Bookmarks)
-        * [Konnectors](https://github.com/frankrousseau/konnectors), an app for scrapping and retrieving documents from external providers into your cozy.
+        * [Konnectors](https://github.com/cozy-labs/konnectors), an app for scrapping and retrieving documents from external providers into your cozy.
         * [Kresus](https://github.com/bnjbvr/kresus), a personal finance managemer (mainly for French banks).
         * [Haste](https://github.com/clochix/haste-server), a port of the [identically named project](https://github.com/seejohnrun/haste-server), that is, a pastebin-like.
         * [Ghost](https://github.com/cozy-labs/cozy-ghost), a port of the [identically named project](https://github.com/TryGhost/Ghost), that is, a blog management system.
