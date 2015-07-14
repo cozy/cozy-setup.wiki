@@ -12,13 +12,17 @@
     * Virtual machine
     * [The Docker way](https://github.com/cozy/cozy-setup/wiki/2.4.-The-Docker-Way)
 * **Available applications for Cozy**
-    * Officials : 
+    * Official : 
         * Contacts
         * Email client
+        * Calendars
+        * Photos
         * Files
         * Sync
     * Independent developers
-        * Quickmarks (successor of Bookmarks)
+        * [Zero Feeds](https://github.com/pierrerousseau/zero-feeds), a feed reader
+        * [Quickmarks](https://github.com/pierrerousseau/quickmarks), a bookmark manager.
+        * [Weather](https://github.com/pierrerousseau/owm), to display weather condition anywhere in the world.
         * [Konnectors](https://github.com/cozy-labs/konnectors), an app for scrapping and retrieving documents from external providers into your cozy.
         * [Kresus](https://github.com/bnjbvr/kresus), a personal finance managemer (mainly for French banks).
         * [Haste](https://github.com/clochix/haste-server), a port of the [identically named project](https://github.com/seejohnrun/haste-server), that is, a pastebin-like.
